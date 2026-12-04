@@ -29,11 +29,21 @@ function development() {
     // Rebuild the bundle once at bootup
     webpack(devConfig).watch({}, (err, stats) => {
         if (err) {
-            console.error(err.message, err.details);
+            console.error(err.stack || err.message || err);
+            if (err.details) {
+                console.error(err.details);
+            }
+            return;
+        }
+
+        if (!stats) {
+            console.error('Webpack did not return compilation stats.');
+            return;
         }
 
         if (stats.hasErrors()) {
             console.error(stats.toString({ all: false, errors: true, colors: true }));
+            return;
         }
 
         if (stats.hasWarnings()) {

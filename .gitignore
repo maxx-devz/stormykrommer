@@ -1,3 +1,5 @@
 secrets.stencil.json
 node_modules
 parsed
+.stencil
+npm-debug.log*

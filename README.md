@@ -3,6 +3,21 @@
 
 Stencil's Cornerstone theme is the building block for BigCommerce theme developers to get started quickly developing premium quality themes on the BigCommerce platform.
 
+## Local development (Stormy Kromer)
+
+This customized Cornerstone 6.13.0 theme uses the globally installed BigCommerce Stencil CLI. Do not install a legacy Stencil CLI as a project dependency. Current Stencil CLI 10.x requires Node.js 24 or later; Node 24 LTS is a conservative alternative if Node 26 exposes dependency-specific issues.
+
+From the theme root, after switching to the intended development branch:
+
+1. Run `node -v` and `stencil -V` to confirm the runtime and CLI.
+2. If necessary, install Stencil CLI globally: `npm install -g @bigcommerce/stencil-cli@10.1.2`.
+3. Remove an old `node_modules` directory, if present. Run `npm install` (or `npm ci` once a verified lockfile has been committed).
+4. If not already initialized, run `stencil init` and enter the store URL and your own Stencil token locally. Never commit the token or `secrets.stencil.json`.
+5. Run `npm run buildDev` to isolate JavaScript compilation, then `stencil start` to preview the theme locally.
+6. Run `stencil bundle` to validate the theme without uploading it. If Sass errors occur, inspect the first error and optionally run `stencil scss-autofix --dry` to review proposed changes before applying anything.
+
+Do not use `stencil push` until the local preview and regression checks have passed and deployment has been approved. A successful Webpack build alone does not verify Sass compilation, store authentication, or storefront behavior. Keep the existing custom layouts and generated assets intact until a successful local build.
+
 ### Stencil Utils
 [Stencil-utils](https://github.com/bigcommerce/stencil-utils) is our supporting library for our events and remote interactions.
 
