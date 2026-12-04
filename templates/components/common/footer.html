@@ -1,0 +1,337 @@
+{{#if banners.bottom}}
+    <div class="banners" data-banner-location="bottom">
+        {{#each (limit banners.bottom_metadata 1)}}
+            <div class="banner" data-event-type="promotion" data-entity-id="{{this.id}}" data-name="{{this.banner-name}}" data-position="{{this.location}}" data-name="{{this.banner-name}}">
+                <div data-event-type="promotion-click">
+                    {{{this.content}}}
+                </div>
+            </div>
+        {{/each}}
+    </div>
+{{/if}}
+<footer class="footer">    
+    <div class="aoc-container">
+        <div class="aoc-grid aoc-grid-4">
+            <div class="aoc-col">
+                <div class="footer-logo">
+                    <a title="Footer homepage link" href="/">
+                        <img class="lazyload" 
+                            src="{{cdn 'img/loading.svg'}}"
+                            data-src="{{cdn '/assets/img/aoc-files/img/logo-footer.png'}}"
+                            alt="footer logo"
+                            title="footer logo">
+                    </a>
+                    
+                    <a class="tel-foot" href="tel:888-455-2253">888-455-2253</a>
+                    <span class="info-foot-domain">info@stormykromer.com</span>
+                    <span class="tg tg-first">Stormy Kromer</span>
+                    <span class="tg tg-second">1238 Wall Street</span>
+                    <span class="tg tg-last">Ironwood, MI 49938</span>
+                    <div class="socialLinks-box">
+                        <ul class="socialLinks socialLinks--alt">
+                        <li class="socialLinks-item" style="font-size:11px;">
+                            <a class="icon icon--facebook"
+                            href="https://www.facebook.com/StormyKromer/"
+                            target="_blank"
+                            rel="noopener"
+                            title="FACEBOOK"
+                            >
+                                <span class="aria-description--hidden">FACEBOOK</span>
+                                <i class="icon" role="presentation">
+                                    <svg role="presentation" aria-hidden="true"><use href="#icon-facebook"/></svg>
+                                </i>
+                            </a>
+                        </li>
+                        <li class="socialLinks-item" style="font-size:11px;">
+                            <a class="icon icon--facebook"
+                            href="https://www.instagram.com/stormykromerofficial/"
+                            target="_blank"
+                            rel="noopener"
+                            title="INSTAGRAM"
+                            >
+                                <span class="aria-description--hidden">INSTAGRAM</span>
+                                <i class="icon" role="presentation">
+                                    <svg role="presentation" aria-hidden="true"><use href="#icon-instagram"/></svg>
+                                </i>
+                            </a>
+                        </li>
+                        <li class="socialLinks-item" style="font-size:11px;">
+                            <a class="icon icon--facebook"
+                            href="https://www.youtube.com/user/StormyKromer"
+                            target="_blank"
+                            rel="noopener"
+                            title="YOUTUBE"
+                            >
+                                <span class="aria-description--hidden">YOUTUBE</span>
+                                <i class="icon" role="presentation">
+                                    <svg role="presentation" aria-hidden="true"><use href="#icon-youtube"/></svg>
+                                </i>
+                            </a>
+                        </li>
+                        <li class="socialLinks-item" style="font-size:11px;">
+                            <a class="icon icon--x"
+                            href="https://twitter.com/i/flow/login?redirect_after_login=%2FStormyKromer"
+                            target="_blank"
+                            rel="noopener"
+                            title="X"
+                            >
+                                <span class="aria-description--hidden">X</span>
+                                <i class="icon" role="presentation">
+                                    <svg role="presentation" aria-hidden="true"><use href="#icon-x"/></svg>
+                                </i>
+                            </a>
+                        </li>
+                        <li class="socialLinks-item" style="font-size:11px;">
+                            <a class="icon icon--tiktok"
+                            href="https://www.tiktok.com/@stormykromer"
+                            target="_blank"
+                            rel="noopener"
+                            title="tiktok"
+                            >
+                                <span class="aria-description--hidden">TIKTOK</span>
+                                <i class="fa-brands fa-tiktok" role="presentation"></i>
+                            </a>
+                        </li>
+                        <li class="socialLinks-item" style="font-size:11px;">
+                            <a class="icon icon--tiktok"
+                            href="mailto:info@stormykromer.com"
+                            rel="noopener"
+                            title="envelope"
+                            >
+                                <span class="aria-description--hidden">EMAIL</span>
+                                <i class="icon" role="presentation">
+                                    <svg role="presentation" aria-hidden="true"><use href="#icon-envelope"/></svg>
+                                </i>
+                            </a>
+                        </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>  
+
+            <div class="aoc-col text-right">
+                <div class="footer-customer-care">
+                    <h2>CUSTOMER CARE</h2>
+                    <h2 class="hidden-elem-plus plus-customer-care">+</h2>
+                    <ul>
+                        <li>
+                            <a title="telephone number" href="tel:18884552253">888.455.2253.</a>
+                        </li>
+                        <li>
+                            <a title="Contact US link" href="/contact-us/">Contact Us</a>
+                        </li>
+                        <li>
+                            <a title="Cap Size link" href="/know-your-cap-size/">Cap Size</a>
+                        </li>
+                        <li>
+                            <a title="Register Your Cap link" href="/register-your-cap/">Register Your Cap</a>
+                        </li>
+                        <li>
+                            <a title="Shipping link" href="/faq/#shipping">Shipping</a>
+                        </li>
+                        <li>
+                            <a class="returns-faq" title="Returns link" href="/faq/#returns">Returns</a>
+                        </li>
+                        <li>
+                            <a title="Warranty link" href="/our-lifetime-warranty/">Warranty</a>
+                        </li>
+                        <li>
+                            <a title="FAQ link" href="/faq/">FAQ</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="aoc-col text-right">
+                <div class="footer-company">
+                    <h2>COMPANY</h2>
+                    <h2 class="hidden-elem-plus plus-company">+</h2>
+                    <ul>
+                        <li>
+                            <a title="About Us page link" href="/our-story/">About Us</a>
+                        </li>
+                        <!--<li class="newPageLink">-->
+                        <!--    <a title="Kromer Country page link" href="https://kromercountry.com/?_gl=1*185f85i*_ga*MjAwOTc3MzY0OC4xNzExOTMwODg4*_ga_JL34PPN1G8*MTcxNTMyMzMxMC41MC4xLjE3MTUzMjUxNTMuMzcuMC4xMzIwNjIzNTcz" target="_blank" rel="noopener noreferrer" -->
+                        <!--    aria-label="Kromer Country, opens in a new tab, external site">-->
+                        <!--        Kromer Country-->
+                        <!--        <i class="fa-solid fa-arrow-up-right-from-square"></i>-->
+                        <!--    </a>-->
+                        <!--</li>-->
+                        <li>
+                            <a title="Factory Tour page link" href="/factory-tour/">Factory Tour & Store</a>
+                        </li>
+                        <li>
+                            <a title="Corporate Sales page link" href="/corporatesales">Corporate Sales</a> 
+                        </li>
+                        <li class="newPageLink">
+                            <a 
+                            title="Pro Page page link"
+                            href="https://www.guidefitter.com/insiders/stormykromer?utm_source=stormykromer&utm_medium=web&utm_campaign=landing_page" 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            aria-label="Pro Sales, opens in a new tab, external site"
+                            >
+                            Pro Sales
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a title="Find a Retailer page link" href="/retail-finder/">Find a Retailer</a>
+                        </li>
+                        <li class="newPageLink">
+                            <a 
+                            title="Careers page link"
+                            href="https://jacquart.hirescore.com/"
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            aria-label="Careers, opens in a new tab, external site"
+                            >
+                                Careers
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a title="Terms page link" href="/terms-and-conditions/">Terms</a>
+                        </li>
+                        <li>
+                            <a title="Privacy page link" href="/privacy-policy/">Privacy Policy</a>
+                        </li>
+                        <li>
+                            <a title="Accessibility Statement page link" href="/accessibility-statement/">Accessibility Statement</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="aoc-col text-right">
+                <div class="footer-company footer-shop">
+                    <h2>SHOP</h2>
+                    <h2 class="hidden-elem-plus plus-shop">+</h2>
+                    <ul>
+                        <li>
+                            <a title="New listings page link" href="/newarrivals/">New</a>
+                        </li>
+                        <li>
+                            <a title="Men listings page link" href="/mens/">Men</a>
+                        </li>
+                        <li>
+                            <a title="Women listings page link" href="/womens/">Women</a>
+                        </li>
+                        <li>
+                            <a title="Kids listings page link" href="/kids/">Kids</a>
+                        </li>
+                        <li>
+                            <a title="Pet listings page link" href="/pet/">Pet</a>
+                        </li>
+                        <li>
+                            <a title="Home & Gifts listings page link" href="/gift-home/">Home & Gifts</a>
+                        </li>
+                        <li>
+                            <a title="Outlet listings page link" href="/sale/">Outlet</a>
+                        </li>
+                        <li>
+                            <a title="Gift Certificates listings page link" href="/giftcertificates.php/">Gift Certificates</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!--
+        {{#if theme_settings.show_powered_by}}
+            <div class="footer-copyright">
+                <p class="powered-by">{{lang 'footer.powered_by'}} <a href="https://www.bigcommerce.com?utm_source=merchant&amp;utm_medium=poweredbyBC" rel="nofollow">BigCommerce</a></p>
+            </div>
+        {{/if}}
+        -->
+        {{#if theme_settings.show_copyright_footer}}
+            <div class="footer-copyright">
+                <p class="powered-by">&copy; {{moment format="YYYY"}} {{settings.store_name}}. All Rights Reserved </p>
+            </div>
+        {{/if}}
+    </div>  
+    {{{region name="ssl_site_seal--global"}}}
+</footer>  
+
+
+
+<script>
+    const accordionTrigger = document.querySelector('.plus-customer-care');
+    const listTrigger = document.querySelector('.footer-customer-care');
+
+    accordionTrigger.addEventListener('click', () => {
+        listTrigger.classList.toggle('is-active');
+    });
+
+    const accordionTrigger2 = document.querySelector('.plus-company');
+    const listTrigger2 = document.querySelector('.footer-company');
+
+    accordionTrigger2.addEventListener('click', () => {
+        listTrigger2.classList.toggle('is-active');
+    });
+
+    const accordionTrigger3 = document.querySelector('.plus-shop');
+    const listTrigger3 = document.querySelector('.footer-shop');
+
+    accordionTrigger3.addEventListener('click', () => {
+        listTrigger3.classList.toggle('is-active');
+    });
+</script>
+
+<script>
+    (function () {
+    var HEADER_OFFSET = 135; // adjust to match your fixed header height
+    var TARGET_PATH = '/faq/'; // the page where #returns lives
+    var TARGET_HASH = 'returns';
+
+    function scrollToTarget() {
+        var target = document.getElementById(TARGET_HASH);
+        if (!target) return;
+
+        var top = target.getBoundingClientRect().top + window.pageYOffset - HEADER_OFFSET;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+    }
+
+    function handleClick(e) {
+        var isOnTargetPage =
+        window.location.pathname === TARGET_PATH ||
+        window.location.pathname === TARGET_PATH.replace(/\/$/, '');
+
+        if (isOnTargetPage) {
+        // Same page — scroll directly
+        e.preventDefault();
+        scrollToTarget();
+        }
+        // Different page — let the href navigate naturally to /faq/#returns,
+        // the arrival handler below will scroll on load
+    }
+
+    function handleArrival() {
+        if (window.location.hash === '#' + TARGET_HASH) {
+        // Small delay to let the page render before scrolling
+        setTimeout(scrollToTarget, 100);
+        }
+    }
+
+    function init() {
+        var link = document.querySelector('a.returns-faq[href="/' + TARGET_HASH + '/#' + TARGET_HASH + '"], a.returns-faq[href="/faq/#' + TARGET_HASH + '"]');
+        if (!link) {
+        link = document.querySelector('a.returns-faq');
+        }
+        if (link) {
+        link.addEventListener('click', handleClick);
+        }
+
+        // Handle arriving on /faq/#returns from another page
+        handleArrival();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+    })();
+</script> 
+
+

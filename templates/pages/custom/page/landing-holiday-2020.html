@@ -1,0 +1,101 @@
+{{#partial "page"}}
+
+<main class="holiday-guide page-{{get 'pageid' (last breadcrumbs) }}" data-pageid="{{get 'pageid' (last breadcrumbs) }}">
+
+    <section class="sk-holiday-hero setBackground" data-background="{{cdn '/assets/img/Gift-group1.jpg'}}">
+
+        <div class="container w900">
+
+            <h1>Holiday Gift Guides</h1>
+            <p>Shop our collection of holiday gifts for everyone on your gift list – men, women, kids, even pets! Shop by price too, all for gifts built to last.</p>
+
+        </div>
+
+        <div class="overlay"></div>
+
+    </section>
+
+    <section class="holiday-grid">
+
+      <!--<div class="container w1480">-->
+      <!--  {{!---->
+      <!--  <a href="\new\">-->
+      <!--    <img style="width: 100%; height: auto; max-width: 1440px;" src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/holiday-2023.png" alt="New Arrivals" />-->
+      <!--  </a>-->
+      <!--  --}}-->
+      <!--  <a href="https://online.flippingbook.com/view/795891638/" class="fbo-embed" data-fbo-id="482ca9dbd6" data-fbo-ratio="3:2" data-fbo-lightbox="yes" data-fbo-width="100%" data-fbo-height="auto" data-fbo-version="1" style="max-width: 100%">2024 Holiday Gift Guide</a><script async defer src="https://online.flippingbook.com/EmbedScriptUrl.aspx?m=redir&hid=795891638"></script>-->
+      <!--</div>-->
+
+      <div class="container w1480">
+
+        <a href="\gifts-for-him\" class="grid-item">
+            <img src="{{cdn '/assets/img/Gifts-Him.jpg'}}" alt="Stormy Kromer Gifts for Him" />
+          </a>
+
+          <a href="\gifts-for-her\" class="grid-item">
+            <img src="{{cdn '/assets/img/Gifts-Her.jpg'}}" alt="Stormy Kromer Gifts for Her" />
+          </a>
+
+          <a href="\gifts-for-kids\" class="grid-item">
+            <img src="{{cdn '/assets/img/Gifts-Kids.jpg'}}" alt="Stormy Kromer Gifts for Kids" />
+          </a>
+
+          <a href="\under-200\" class="grid-item">
+            <img src="{{cdn '/assets/img/Gifts200.jpg'}}" alt="Stormy Kromer Gifts under $200" />
+          </a>
+
+          <a href="\under-100\" class="grid-item">
+            <img src="{{cdn '/assets/img/Gifts100.jpg'}}" alt="Stormy Kromer Gifts under $100" />
+          </a>
+
+          <a href="\under-50\" class="grid-item">
+            <img src="{{cdn '/assets/img/Gifts50.jpg'}}" alt="Stormy Kromer Gifts under $50" />
+          </a>
+
+          <a href="/gifts-for-employees/" class="grid-item">
+            <img src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/employgifts1.jpg?t=1794817658" alt="Stormy Kromer Gifts for Employees" />
+          </a>
+
+          <a href="\stocking-stuffers\" class="grid-item">
+            <img src="{{cdn '/assets/img/Stocking-stuffers2.jpg'}}" alt="Stormy Kromer Stocking Stuffers" />
+          </a>
+      </div>
+
+    </section>
+
+    <section id="shipping-cutoff" class="shipping-cutoff setBackground" data-background="{{cdn '/assets/img/Red-background.jpg'}}">
+      <div class="container w800">
+          <h2>Shipping Cut Off Dates</h2>
+          <p> Polar vortexes, white-out conditions, and sub-zero temps don't phase us at Stormy Kromer, but they can slow package delivery. We encourage everyone to order early to ensure delivery before the holidays. Deadlines are weather permitting and using the best data we have regarding delivery times. Please note these deadlines are for <strong>domestic orders only</strong> - international orders and APO/FPO/DPO orders should be placed as soon as possible for holiday delivery.</p>
+        </div>
+        <div class="container w560 clearfix">
+            <div class="cutoff-dates">
+
+                <div class="title-line">
+                    <span class="subhead">Order by</span>
+                    <h3 class="h1">Dec. 17th</h3>
+                </div>
+
+                <p>for Ground</p>
+
+            </div>
+
+            <div class="cutoff-dates">
+
+                <div class="title-line">
+                    <span class="subhead">Order by</span>
+                    <h3 class="h1">Dec. 22nd</h3>
+                </div>
+
+                <p>for Next Day Air</p>
+
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+{{/partial}}
+
+{{> layout/base}}

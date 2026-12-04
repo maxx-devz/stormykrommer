@@ -1,0 +1,135 @@
+<style>
+    .g-recaptcha > div {
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 24px;
+    }
+</style>
+
+<div class="account">
+  <div class="account-body">
+
+      <!--<form id="formCapRegistration" name="formCapRegistration" onsubmit="return false;">-->
+
+      <!--    <div class="form-row form-row--half">-->
+      <!--        <div class="form-field">-->
+      <!--            <label class="form-label" for="fName">First Name</label>-->
+      <!--            <input class="form-input" type="text" id="fName" name="fName" required>-->
+      <!--            <label class="form-label float-label-left"><small>Required</small></label>-->
+      <!--        </div>-->
+      <!--        <div class="form-field">-->
+      <!--            <label class="form-label" for="lName">Last Name</label>-->
+      <!--            <input class="form-input" type="text" id="lName" name="lName" required>-->
+      <!--            <label class="form-label float-label-left"><small>Required</small></label>-->
+      <!--        </div>-->
+      <!--    </div>-->
+
+      <!--    <div class="form-field">-->
+      <!--        <label class="form-label" for="address">Address</label>-->
+      <!--        <input class="form-input" type="text" id="address" name="address" required>-->
+      <!--        <label class="form-label float-label-left"><small>Required</small></label>-->
+      <!--    </div>-->
+
+      <!--    <div class="form-row">-->
+      <!--        <div class="form-row--half">-->
+      <!--            <div class="form-field">-->
+      <!--                <label class="form-label" for="city">City</label>-->
+      <!--                <input class="form-input" type="text" id="city" name="city" required>-->
+      <!--                <label class="form-label float-label-left"><small>Required</small></label>-->
+      <!--            </div>-->
+      <!--        </div>-->
+
+      <!--        <div class="form-row--quarter">-->
+      <!--            <div class="form-field">-->
+      <!--                <label class="form-label" for="state">State/Providence</label>-->
+      <!--                <input class="form-input" type="text" id="state" name="state" required>-->
+      <!--                <label class="form-label float-label-left"><small>Required</small></label>-->
+      <!--            </div>-->
+      <!--        </div>-->
+      <!--        <div class="form-row--quarter">-->
+      <!--            <div class="form-field">-->
+      <!--                <label class="form-label" for="zip">Zip/Postal Code</label>-->
+      <!--                <input class="form-input" type="text" id="zip" name="zip" required>-->
+      <!--                <label class="form-label float-label-left"><small>Required</small></label>-->
+      <!--            </div>-->
+      <!--        </div>-->
+      <!--    </div>-->
+
+      <!--    <div class="form-row form-row--half">-->
+      <!--        <div class="form-field">-->
+      <!--            <label class="form-label" for="phone">Phone Number</label>-->
+      <!--            <input class="form-input" type="tel" id="phone" name="phone" required pattern="^\+?[0-9]{10,15}$" title="Enter a valid phone number (10-15 digits, optional + at the start)">-->
+      <!--            <label class="form-label float-label-left"><small>Required</small></label>-->
+      <!--        </div>-->
+      <!--        <div class="form-field">-->
+      <!--            <label class="form-label" for="email">Email Address</label>-->
+      <!--            <input class="form-input" type="email" id="email" name="email" required pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" title="Enter a valid email address (e.g., example@domain.com)">-->
+      <!--            <label class="form-label float-label-left"><small>Required</small></label>-->
+      <!--        </div>-->
+      <!--    </div>-->
+
+      <!--    <div class="form-field serial-number">-->
+      <!--        <label class="form-label" for="serialNumber">Serial Number <small class="hint">Found on the tag under the size label</small></label>-->
+      <!--        <input class="form-input" type="number" id="serialNumber" name="serialNumber" required>-->
+      <!--        <label class="form-label float-label-left"><small>Required</small></label>-->
+      <!--    </div>-->
+
+      <!--    <div class="form-row form-row--half">-->
+      <!--        <div class="form-field">-->
+      <!--            <label class="form-label" for="purchaseDate">Purchase Date</label>-->
+      <!--            <input class="form-input datePicker" type="date" id="purchaseDate" name="purchaseDate" required>-->
+      <!--            <input type="hidden" name="purchaseDateR" value="">-->
+      <!--            <label class="form-label float-label-left"><small>Required</small></label>-->
+      <!--        </div>-->
+      <!--        <div class="form-field">-->
+      <!--            <label class="form-label" for="purchasePrice">Purchase Price</label>-->
+      <!--            <input class="form-input" type="number" id="purchasePrice" name="purchasePrice" required min="0" step="0.01" placeholder="0.00">-->
+      <!--            <label class="form-label float-label-left"><small>Required</small></label>-->
+      <!--        </div>-->
+      <!--    </div>-->
+
+      <!--    <div class="form-field">-->
+      <!--        <label class="form-label" for="purchaseLocation">Where did you purchase the cap? <small class="hint">Include store name, city, and state</small></label>-->
+      <!--        <input class="form-input" type="text" id="purchaseLocation" name="purchaseLocation" required>-->
+      <!--        <label class="form-label float-label-left"><small>Required</small></label>-->
+      <!--    </div>-->
+
+          <!--<div class="formResponse"></div>-->
+
+          <!--<div class="alertBox" style="display:none;">-->
+          <!--    <div class="alertBox-column alertBox-icon">-->
+          <!--        <icon glyph="ic-success" class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"></path></svg></icon>-->
+          <!--    </div>-->
+          <!--    <div class="alertBox-column alertBox-message"></div>-->
+          <!--</div>-->
+          
+      <!--    <div class="g-recaptcha" data-sitekey="6LdOmdwqAAAAAB438ddF_m5NIxgR6EOrJmBSEHLR"></div>-->
+
+      <!--    <div class="form-field button-wrapper">-->
+              <!--<button type="submit" name="submit" class="button button--center button--primary button--large">-->
+              <!--    Register cap-->
+              <!--    <span class="dashed-rect-btn"></span>-->
+              <!--</button>-->
+              <!--<br/> <br/> <br/>-->
+      <!--        <strong>Please click register button only one time.</strong>-->
+      <!--    </div>-->
+
+      <!--</form>-->
+      
+      <div class="form-field button-wrapper">
+            <!--<button type="submit" name="submit" class="button button--center button--primary button--large">-->
+            <!--    Register cap-->
+            <!--    <span class="dashed-rect-btn"></span>-->
+            <!--</button> -->
+            <a href="https://auabtzc19hs.typeform.com/to/bRChKQYQ" target="_blank">
+            <button class="button button--center button--primary button--large">
+                Register cap
+                <span class="dashed-rect-btn"></span>
+            </button>  
+            </a>  
+      </div>
+
+      <p class="disclaimer">Note: The information provided here is for Stormy Kromer use only and will not be provided or sold to mailing list companies. Sorry, this policy is restricted to a one-time replacement.</p>
+
+  </div>
+</div>

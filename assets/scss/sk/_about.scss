@@ -1,0 +1,370 @@
+.about-page {
+  h2, h3 {
+    text-transform: uppercase;
+    color: $white;
+  }
+
+  &__main_section {
+    position: relative;
+    padding: 40px 10px;
+
+    @include breakpoint("xxxlarge") {
+      padding: 70px 0 140px 0;
+    }
+  }
+
+  &__main_section_bg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: .28;
+  }
+
+  &__our-company {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    text-align: center;
+    padding: 0 0 40px 0;
+
+    h2, h4 {
+      color: $black;
+    }
+
+    @include breakpoint("xsmall") {
+      text-align: left;
+    }
+
+    @include breakpoint("xxxlarge") {
+      padding-bottom: 70px;
+    }
+
+    &__left {
+      flex: 0 0 100%;
+
+      img {
+        max-height: 312px;
+        margin: 0 auto;
+        display: block;
+
+        @include breakpoint("xsmall") {
+          max-height: 500px;
+          margin: 0 0 0 auto;
+        }
+
+        @include breakpoint("small") {
+          max-height: 612px;
+        }
+      }
+
+      @include breakpoint("xsmall") {
+        flex: 0 0 calc(100% * (6/12));
+        padding-right: 30px;
+      }
+    }
+
+    &__right {
+      flex: 0 0 100%;
+      padding: 40px 0 0;
+
+      h3 {
+        margin-bottom: 0;
+        color: $black;
+        opacity: .5;
+      }
+
+      h2 { margin-top: 0; }
+
+      p {
+        width: 100%;
+        max-width: 440px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      @include breakpoint("xsmall") {
+        flex: 0 0 calc(100% * (6/12));
+        padding: 40px 15px;
+
+        p {
+          width: 100%;
+          max-width: none;
+        }
+      }
+
+      @include breakpoint("large") {
+
+        p {
+          padding-right: 140px;
+        }
+      }
+    }
+  }
+
+  &__three-col {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+
+    @include breakpoint("small") {
+      &--row1 .about-page__col {
+        margin-bottom: calc(60px / 3);
+      }
+    }
+  }
+
+  &__col {
+    flex: 0 0 100%;
+    background-color: $black;
+    text-align: center;
+    margin-bottom: 10px;
+
+    @include breakpoint(768px) {
+      flex: 0 0 calc(50% - 10px);
+    }
+
+    @include breakpoint("small") {
+      flex: 0 0 calc((100% / 3) - (60px / 3));
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    a:hover {
+      .about-page__card-heading::after {
+        background-color: stencilColor("color-secondary");
+        background-color: #bd1e2e;
+      }
+
+      .about-page__card-image::after {
+        opacity: .45;
+      }
+    }
+  }
+
+  &__col-video {
+    text-align: center;
+    margin-bottom: 40px;
+
+  }
+
+  &__card-heading {
+    position: relative;
+    z-index: 5;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -10px;
+      transform: translateX(-50%);
+      width: 100%;
+      height: 4px;
+      background-color: $white;
+    }
+  }
+
+  &__card-image {
+    position: relative;
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center center;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      background-color: $black;
+      opacity: .52;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+  }
+
+  &__card-video {
+    position: relative;
+    min-height: 270px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center center;
+    z-index: 80;
+    margin: 0 auto;
+
+    @include breakpoint(768px) {
+      min-height: 270px;
+      width: 90%;
+    }
+
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 5%;
+      left: 2.5%;
+      right: 0;
+      bottom: 0;
+      opacity: .45;
+      width: 100%;
+      z-index: 10;
+      border: solid 1px #ffffff;
+      width: 95%;
+      height: 90%;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+  }
+
+  &__card-content {
+    padding: 20px;
+    line-height: 30px;
+    color: $white;
+
+    @include breakpoint("medium") {
+      padding: 40px;
+    }
+
+    @include breakpoint("xxxlarge") {
+      padding: 50px 60px;
+    }
+  }
+
+  &__video-three-col {
+    display: grid;
+    grid-template-columns: repeat(1, 100%);
+    padding: 0px 30px;
+    grid-gap: 20px;
+    z-index: 80;
+    align-content: center;
+    justify-content: center;
+    position: relative;
+
+    @include breakpoint(768px) {
+      grid-template-columns: repeat(2, 50%);
+    }
+
+    @include breakpoint('medium') {
+      grid-template-columns: repeat(3, 33%);
+    }
+
+    h3 {
+      color: #000000;
+      text-align: center;
+      margin-top: 15px;
+      font-size: 18px;
+      z-index: 80;
+
+      @include breakpoint('medium') {
+        font-size: 20px;
+      }
+
+      span {
+        font-size: 14px;
+        display: block;
+        color: #4E5055;
+
+        @include breakpoint('medium') {
+          font-size: 16px;
+        }
+  
+      }
+
+    }
+
+  }
+
+}
+
+.employee-videos {
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  z-index: 80;
+  border-top: solid 1px #efefef;
+
+  @include breakpoint('xsmall') {
+    padding: 80px 0;
+  }
+
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("../img/white-bg-pattern.jpg");
+    opacity: 0.55;
+    width: 100%;
+    z-index: 10;
+  }
+
+  h2 {
+    color: black;
+    text-align: center;
+    position: relative;
+    z-index: 80;
+    margin-bottom: 40px;
+  }
+}
+
+.button--video-small {
+  width: 60px;
+  height: 60px;
+  line-height: 60px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  border-radius: 100%;
+  background: #ffffff;
+  z-index: 80;
+
+  &:hover {
+    opacity: .7;
+  }
+
+  .play {
+    border-style: solid;
+    border-width: 0.625em 0 0.625em 1em;
+    border-color: transparent transparent transparent #ab2430;
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+  }
+
+}

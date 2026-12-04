@@ -1,0 +1,163 @@
+<div class="productView">
+    <meta itemprop="brand" content="Stormy Kromer">
+    <meta itemprop="image" content="{{getImage product.main_image 'thumbnail'}}">
+    <meta itemprop="sku" content="{{product.sku}}">
+    <meta itemprop="gtin14" content="{{product.gtin}}">
+
+    {{inject 'cart' cart}}
+   {{!--
+    <p class="p-shipping-notice hide-tablet">
+      {{#if cart.sub_total.value "<" 99}}
+        <span class="no-free-shipping">{{concat "You are $" (concat (toFixed (subtract 99 cart.sub_total.value) 2) " away from free ground shipping.")}}</span>
+      {{else}}
+      <span class="free-shipping">Congrats, you've qualified for free ground shipping!</span>
+      {{/if}}
+    </p>
+    --}}
+    <div class="container w1640">
+
+        <div class="left-col productView-images-container">
+
+            <section class="productView-details productView-details-mobile">
+
+                <div class="productView-title-wrapper">
+
+                  <h1 class="productView-title h1" {{#if schema}}itemprop="name"{{/if}}>{{product.title}}</h1>
+
+                  <div class="productView-price">
+
+                      {{#if product.call_for_price}}
+                      <p>
+                        {{product.call_for_price}}
+                      </p>
+                      {{/if}}
+
+                      {{#or customer (if theme_settings.restrict_to_login '!==' true)}}
+                          {{> components/products/price price=product.price schema_org=schema}}
+                      {{else}}
+                          {{> components/common/login-for-pricing}}
+                      {{/or}}
+
+                  </div>
+
+                </div>
+
+                {{#each product.reviews.messages}}
+                    {{#if error}}
+                        {{> components/common/alert/alert-error error}}
+                    {{/if}}
+                    {{#if success}}
+                        {{> components/common/alert/alert-success success}}
+                    {{/if}}
+                {{/each}}
+
+                <div class="productView-review-wrapper">
+
+                    <div class="productView-rating">
+                      {{#if settings.show_product_rating}}
+                          {{> components/products/ratings rating=product.rating}}
+                      {{/if}}
+
+                      <span class="{{#if product.num_reviews '>' 0}}productView-anchor-reviews{{else}}productView-no-reviews{{/if}}">
+                          {{#if product.num_reviews '>' 0}}
+                              <a href="#product-reviews">
+                                  {{lang 'products.reviews.link_to_review' total=product.num_reviews}}
+                              </a>
+                          {{else}}
+                              {{lang 'products.reviews.link_to_review' total=product.num_reviews}}
+                              <br/>
+                              <span class="productView-reviewLink">
+                                <a href="{{product.url}}{{#if is_ajax}}#writeReview{{/if}}"
+                                    {{#unless is_ajax }}data-reveal-id="modal-review-form"{{/unless}}>
+                                    {{lang 'products.reviews.new'}}
+                                </a>
+                              </span>
+                          {{/if}}
+                      </span>
+                  </div><!-- .productView-rating -->
+
+                  {{#each product.custom_fields}}
+                    {{#if status '==' 'newcolors'}}
+                      <div class="new-color-tag">New Color(s) Available</div>
+                    {{/if}}
+                  {{/each}}
+
+                </div>
+
+            </section>
+
+            <section class="productView-images" data-image-gallery>
+
+              <ul class="image-gallery-tool">
+                <li class="productView-thumbnail productView-thumbnail-list">
+                    <img class="lazyload" src="{{theme_settings.transparent_image}}" data-src="{{getImage product.main_image 'product_size' (cdn ../theme_settings.default_image_product)}}" data-zoom="{{getImage product.main_image 'zoom_size' (cdn ../theme_settings.default_image_product)}}" alt="{{this.alt}}" title="{{this.alt}}">
+                </li>
+                {{#each (after product.images 1)}}
+                  {{#if @index "<" 5}}
+                    <li class="productView-thumbnail productView-thumbnail-list">
+                        <img class="lazyload" src="{{theme_settings.transparent_image}}" data-src="{{getImage this 'product_size' (cdn ../theme_settings.default_image_product)}}" data-zoom="{{getImage this 'zoom_size' (cdn ../theme_settings.default_image_product)}}" alt="{{this.alt}}" title="{{this.alt}}">
+                    </li>
+                  {{/if}}
+                {{/each}}
+              </ul>
+
+              <div class="image-gallery">
+                  <ul class="productView-thumbnails">
+                      <li class="productView-thumbnail">
+                          <figure class="productView-image" data-image-gallery-main>
+                          <img class="productView-image--default lazyload"
+                              data-sizes="auto"
+                              src="{{theme_settings.transparent_image}}"
+                              data-src="{{getImage product.main_image 'lightbox_size' (cdn theme_settings.default_image_product)}}"
+                              alt="{{product.main_image.alt}}" title="{{product.main_image.alt}}" data-main-image>
+                          </figure>
+                      </li>
+                  </ul>
+              </div>
+
+            </section>
+
+        </div>
+
+        <div class="right-col">
+            {{> components/products/product-content-masks}}
+        </div>
+
+    </div>
+
+</div>
+
+<section class="product-overview-block">
+
+  <div class="container w1640 clearfix">
+
+      {{#if product.videos.list.length}}
+      <div class="left-col">
+          {{> components/products/videos product.videos}}
+      </div>
+      {{/if}}
+
+      <div class="{{#if product.videos.list.length}}right-col{{else}}container w1280{{/if}}">
+          <div class="product-descriptions">
+              {{{snippet 'product_details'}}}
+
+              <div class="description-wrapper" {{#if schema}} itemprop="description"{{/if}}>
+                  <div id="tab-description" style="display: none;"></div>
+                  {{{ product.description }}}
+              </div>
+          </div>
+
+          {{#if product.warranty}}
+          <div class="accordion-wrapper">
+              <button class="accordion-standard">{{lang 'products.warranty'}}</button>
+              <div class="accordion-panel">
+                <p>{{{product.warranty}}}</p>
+              </div>
+          </div>
+          {{/if}}
+
+      </div>
+
+  </div>
+
+</section>

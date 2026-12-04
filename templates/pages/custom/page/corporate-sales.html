@@ -1,0 +1,109 @@
+{{#partial "page"}}
+
+<main class="landing-page-2022 page-{{get 'pageid' (last breadcrumbs) }}" data-pageid="{{get 'pageid' (last breadcrumbs) }}">
+
+<div class="video-wrapper">
+  <iframe 
+    src="https://www.youtube.com/embed/dXa76Cuq294?rel=0&controls=0&autoplay=1&loop=1&playlist=dXa76Cuq294&cc_load_policy=1&cc_lang_pref=en"
+    title="YouTube video player"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+  </iframe>
+</div>
+<section class="landing-three-col-2022" style="background-size: 100%; background-image: url({{cdn '/assets/img/fall-winter-landing/landing-texture.png'}});">
+  <div class="container w1570">
+    <div class="introduction w860 text-center">
+      <h2>Stormy Kromer Corporate & Group Sales</h2>
+      <span class="line"></span>
+
+      <p>Whether you are looking for the perfect gift for your team, clients, or members, the Stormy Kromer Corporate and Group Sales Program is here to help. We offer a wide variety of rugged caps, apparel, outerwear and accessories that can be customized with your logo, most of which are cut-and-sewn in America. Corporate pricing and custom embroidery available with as few as 36 pieces. Browse our Corporate Catalog below, and when you’re ready, just give us a few details about your project and we can start the process.</p>
+
+      <!-- <a href="https://auabtzc19hs.typeform.com/to/tCFa505o" target="_blank" style="margin: 40px auto 0 auto;" class="hp-button hp-button--red">
+        Get Started Today
+      </a> -->
+      <a href="https://auabtzc19hs.typeform.com/to/tCFa505o" target="_blank" style="margin: 40px auto 0 auto;" class="hp-button hp-button--red">
+        Get Started Today
+      </a>
+    </div>
+    
+    <div class="introduction w860 text-center">
+
+    <a href="https://online.flippingbook.com/view/898453825/" class="fbo-embed" data-fbo-id="2b723706bb" data-fbo-ratio="3:2" data-fbo-lightbox="yes" data-fbo-width="100%" data-fbo-height="auto" data-fbo-version="1" style="max-width: 100%">Fall_2024_Corporate_Retail</a><script async defer src="https://online.flippingbook.com/EmbedScriptUrl.aspx?m=redir&hid=981922624"></script>
+
+
+    <br/>
+    {{!--
+    <a href="https://online.flippingbook.com/view/1040424542/" target="_blank" style="margin: 40px auto 0 auto;">
+      View Corporate Catalog
+    </a>
+    --}}
+    </div>
+  </div>
+  <!-- <div class="container w860 text-center">
+    <a href="https://online.flippingbook.com/view/898453825/" style="margin: 40px auto 0 auto;" class="hp-button hp-button--red">
+      Get Started Today
+    </a>
+  </div> -->
+  <div class="container w860 text-center">
+    <a href="https://auabtzc19hs.typeform.com/to/tCFa505o" style="margin: 40px auto 0 auto;" class="hp-button hp-button--red">
+      Get Started Today
+    </a>
+  </div>
+</section>
+
+<section class="faq-block">
+  <div class="container w860">
+    <h2>Frequently Asked Questions</h2>
+    <h3>What is the minimum order size?</h3>
+    <p>Generally the minimum order is 36 pieces. But it can very in some cases depending on the item and availability. Please submit the form for accurate minimums and pricing</p>
+    <h3>Can I have my logo included on the caps or apparel?</h3>
+    <p>Yes. For a small added cost we can digitize your company logo and add it to most caps or apparel pieces. Please see <a href="/custom-embroidery-program/" target="_blank">this link</a> for current logo embroidery pricing.</p>
+    <h3>Where do you make your caps and apparel?</h3>
+    <p>Nearly all production for Stormy Kromer is done in the USA, with all of our iconic hats cut and sewn right here in Ironwood, Michigan. When we do require specialized machines or extra capacity for apparel pieces we turn to trusted partners in the US and around the globe.</p>
+    <h3>What is the usual lead time for a project?</h3>
+    <p>Generally between 4-8 weeks, but it can vary depending on the desired quantity, logo complexity and more. Please fill out the form and we can get you an accurate lead time for your project.</p>
+  </div>
+</section>
+
+<section class="full-width-block" style="background-image: url({{cdn '/assets/img/corporate/corporate-sales-footer.png'}});">
+  <div class="container w860 text-center">
+    <h2 style="color: #ffffff;">Reach Out Today to<br/> Get a Custom Quote</h2>
+
+    <a href="https://auabtzc19hs.typeform.com/to/tCFa505o" style="margin: 0 auto;" class="hp-button hp-button--red">
+      Shop Now
+    </a>
+  </div>
+  <div class="frame"></div>
+</section>
+
+</main>
+<style>
+  .video-wrapper {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 100px); 
+    aspect-ratio: 16 / 9; /* 10:4 aspect ratio */
+    overflow: hidden;
+  }
+
+  @media (max-width: 1090px) {
+    .video-wrapper {
+      height: auto;
+    }
+  }
+
+  .video-wrapper iframe {  
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    object-fit: cover;
+  }
+</style>
+
+
+{{/partial}}
+
+{{> layout/base}}

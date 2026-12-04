@@ -1,0 +1,187 @@
+{{#partial "page"}}
+
+{{!> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+
+{{inject 'breadcrumbs' breadcrumbs}}
+{{inject 'page' page}}
+
+<style>
+.hover-tip {
+  position: fixed;
+  z-index: 999999;
+  background: #1a1a1a;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .12s ease, transform .12s ease;
+}
+.hover-tip.visible { opacity: 1; transform: translateY(0); }
+.hover-tip::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  border: 5px solid transparent;
+}
+.hover-tip.arrow-down::after { top: 100%; border-top-color: #1a1a1a; }
+.hover-tip.arrow-up::after   { bottom: 100%; border-bottom-color: #1a1a1a; }
+</style>
+
+<main class="page page-factory page-hero page-{{get 'pageid' (last breadcrumbs) }}" data-pageid="{{get 'pageid' (last breadcrumbs) }}">
+
+    <section>
+
+        <div class="page-header setBackground" data-background="{{cdn '/assets/img/bg-internal.jpg'}}">
+
+            <div class="color-overlay"></div>
+
+            <div class="page-title">
+                
+                <h1 class="h1">{{ page.title }}</h1>
+            
+            </div>
+
+        </div>
+        
+        <div class="container w1280">
+	            
+          <div class="left-col">
+            {{{ page.content }}}
+          </div>
+
+          <aside>
+            <div id="TA_cdsratingsonlynarrow181" class="TA_cdsratingsonlynarrow" style="margin-bottom: 2em;">
+              <ul id="aRAD44TZ" class="TA_links iYe8tKqk">
+              <li id="7BjmLjHUr" class="TANT7STmYO"><a href="https://www.tripadvisor.com/" target="_blank"><img src="https://www.tripadvisor.com/img/cdsi/img2/branding/tripadvisor_logo_transp_340x80-18034-2.png" alt="TripAdvisor" /></a></li>
+              </ul>
+              </div>
+              <script type="text/javascript" src="https://www.jscache.com/wejs?wtype=cdsratingsonlynarrow&amp;uniq=181&amp;locationId=4310647&amp;lang=en_US&amp;border=true&amp;backgroundColor=white&amp;display_version=2"></script>
+              <p><iframe class="factory-tour-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2748.3486830614147!2d-90.14397178440885!3d46.46160097912539!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x52a9e63e90546e6b%3A0x9fc0a8494e05c4e1!2s1238%20Wall%20St%2C%20Ironwood%2C%20MI%2049938!5e0!3m2!1sen!2sus!4v1624020267000!5m2!1sen!2sus" width="600" height="450" allowfullscreen=""></iframe></p>
+              
+<div id="eventbrite-widget-container-294222065117"></div>
+
+<script src="https://www.eventbrite.com/static/widgets/eb_widgets.js"></script>
+
+<script type="text/javascript">
+    var exampleCallback = function() {
+        console.log('Order complete!');
+    };
+
+    window.EBWidgets.createWidget({
+        // Required
+        widgetType: 'checkout',
+        eventId: '294222065117',
+        iframeContainerId: 'eventbrite-widget-container-294222065117',
+
+        // Optional
+        iframeContainerHeight: 625,  // Widget height in pixels. Defaults to a minimum of 425px if not provided
+        onOrderComplete: exampleCallback  // Method called when an order has successfully completed
+    });
+</script>
+
+<script>
+    var script = document.createElement('script');
+    script.src = 'https://dashboard.accessiblecrew.com/sk-demo-eventbrite/eventbrite-alternative-select.js';
+    document.head.appendChild(script);
+</script>
+
+<script>
+(function () {
+  function init() {
+    var tip = document.createElement('div');
+    tip.className = 'hover-tip arrow-down';
+    tip.textContent = 'Opens in a new tab';
+    document.body.appendChild(tip);
+
+    function positionTooltip(link) {
+      var rect = link.getBoundingClientRect();
+      var tipRect = tip.getBoundingClientRect();
+
+      var top = rect.top - tipRect.height - 10;
+      var placeAbove = true;
+      if (top < 8) {
+        top = rect.bottom + 10;
+        placeAbove = false;
+      }
+
+      var left = rect.left;
+      var maxLeft = window.innerWidth - tipRect.width - 8;
+      if (left > maxLeft) left = Math.max(8, maxLeft);
+
+      tip.style.left = left + 'px';
+      tip.style.top = top + 'px';
+      tip.classList.toggle('arrow-down', placeAbove);
+      tip.classList.toggle('arrow-up', !placeAbove);
+    }
+
+    document.addEventListener('mouseover', function (e) {
+      var link = e.target.closest('a[target="_blank"]');
+      if (link) {
+        tip.classList.add('visible');
+        positionTooltip(link);
+      }
+    });
+
+    document.addEventListener('mouseout', function (e) {
+      var link = e.target.closest('a[target="_blank"]');
+      var stillInLink = e.relatedTarget && e.relatedTarget.closest('a[target="_blank"]');
+      if (link && !stillInLink) {
+        tip.classList.remove('visible');
+      }
+    });
+
+    window.addEventListener('scroll', function () {
+      var hovered = document.querySelector('a[target="_blank"]:hover');
+      if (hovered) positionTooltip(hovered);
+    }, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>  
+
+    </aside>
+
+    </div>
+
+    </section>
+</main>
+<div id="modal-factorytour" class="modal modal--large modal--video" data-reveal>
+    <a href="#" class="modal-close" aria-label="{{lang 'common.close'}}" role="button">
+        <span aria-hidden="true">&#215;</span>
+    </a>
+    <div class="modal-content">
+		<iframe width="1280" height="720" src="https://www.youtube.com/embed/3BB2zEe79HA?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <div class="loadingOverlay"></div>
+</div>
+<style>
+    .factory-tour-map{
+        max-width:100%;
+        margin:0 auto;
+    }
+    
+    @media screen and (max-width: 1079px) {
+        .page-factory .left-col{
+                float: none;
+                width: 100%;
+        }
+        .page-factory aside {
+            float: none;
+            width: 100%;
+        }
+    }
+</style>
+
+{{/partial}}
+
+{{> layout/base}}
+

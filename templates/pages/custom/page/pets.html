@@ -1,0 +1,59 @@
+{{#partial "page"}}
+
+<main class="page-{{get 'pageid' (last breadcrumbs) }} pet-lander" data-pageid="{{get 'pageid' (last breadcrumbs) }}">
+
+    <section class="sk-pet-hero setBackground" data-background="{{cdn '/assets/img/pets-landing.jpg'}}">
+        <div>
+            <div class="container">
+                <span class="subhead">Handcrafted in the USA</span>
+                <h3 class="h1 text-uppercase white-type-grunge">Stormy Kromer for Pets</h3>
+                <a href="/pet/" class="button button--center button--primary button--large">
+                    Explore Pet Gear
+                    <span class="dashed-rect-btn"></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="pet-line">
+        <img class="left-dog" src="{{cdn '/assets/img/left-dog.png'}}">
+        <img class="right-dog" src="{{cdn '/assets/img/right-dog.png'}}">
+        <div class="container w900 text-center">
+            <span class="subhead">Cool gear for all creatures great and small</span>
+            <h2 class="h1">Stormy Kromer for Pets</h2>
+        </div>
+        <div class="container w1280">
+            <ul class="productGrid" data-product-ids="330,332,337"></ul>
+        </div>
+    </section>
+
+    <section class="pet-gear">
+        <div class="left">
+            <div>
+                <div class="first-header">You Asked For Pet Gear</div>
+                <div class="second-header">Stormy Kromer Delivered</div>
+                <p>
+                    For over a century we've kept humans well-fitted with the world’s finest caps and clothing. But we know your families include furry members, too. Welcome to a line of pet gear built with the same made-in-the-USA quality, reimagined exclusively for your pets.
+                </p>
+            </div>
+        </div>
+        <div class="right"></div>
+    </section>
+
+    <section class="dog-bed">
+        <img class="left-dog" src="{{cdn '/assets/img/left-dog2.png'}}">
+        <img class="right-dog" src="{{cdn '/assets/img/right-dog2.png'}}">
+        <div class="container w900 text-center">
+            <span class="subhead">Keep Your Best Friend Happy</span>
+            <h2 class="h1">Classic Dog Bed</h2>
+        </div>
+        <div class="container w1280">
+            <ul class="productGrid" data-product-ids="331"></ul>
+        </div>
+    </section>
+
+</main>
+
+{{/partial}}
+
+{{> layout/base}}

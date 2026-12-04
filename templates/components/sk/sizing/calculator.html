@@ -1,0 +1,26 @@
+<div class="sizing-calc">
+  <p>To get your size, measure comfortably around your head where your cap will sit, with a tape measure. Take that number in inches, divide by 3.14 (pi) and round up to the nearest eighth. This is your cap size. See the chart for size conversions. You can also print out our hat sizer, <a href="https://store-3vdgh6wtox.mybigcommerce.com/product_images/uploaded_images/SizingTape.pdf" target="_blank">click here.</a></p>
+
+  <form id="getCapSize" onsubmit="return false;">
+      <div class="yourSize" style="display:none;">
+          <h2>
+              <svg class="icon icon-cap"><use xlink:href="#icon-hat"></use></svg>
+              Your cap size is <strong class="size"></strong>
+          </h2>
+          <h3>Our caps traditionally fit snug, if you prefer a looser fit, just size up one &frac18; inch to <strong class="sizeUp"></strong>.</h3>
+      </div>
+      <div class="form-row"> 
+          <div class="form-field">
+              <label class="form-label" for="fName">Circumference in inches</label>
+              <input class="form-input" type="number" step="0.01" id="circumference" name="circumference" placeholder="Circumference in inches" required>
+          </div>
+          <div class="form-field">
+              <button type="submit" name="submit" class="button button--center button--primary button--medium">
+                  Get Your Cap Size
+                  <span class="dashed-rect-btn"></span>
+              </button>
+          </div>
+      </div>
+  </form>
+</div>  
+ 

@@ -1,0 +1,45 @@
+<nav>
+    {{#if category.subcategories}}
+        <div id="facetedSearch" class="facetedSearch sidebarBlock">
+            <div id="facetedSearch-navListSub">
+
+                <div class="accordion accordion--navList">
+                    <div class="accordion-block">
+                        <div class="accordion-heading accordion-nav-clear-holder">
+                            <button type="button" class="accordion-navigation toggleLink is-open" data-collapsible="#facetedSearch-content--categorySub" aria-label="Color" aria-controls="facetedSearch-content--color" aria-expanded="true">
+                                <span class="accordion-title">
+                                    {{category.name}}
+                                </span>
+                                <span>
+                                    <svg class="icon accordion-indicator toggleLink-text toggleLink-text--off">
+                                        <use href="#icon-add"></use>
+                                    </svg>
+                                    <svg class="icon accordion-indicator toggleLink-text toggleLink-text--on">
+                                        <use href="#icon-remove"></use>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+
+                        <div id="facetedSearch-content--categorySub" class="accordion-content is-open mainCategory">
+                            <ul id="facetedSearch-navList--category" data-facet="category" class="navList" data-has-more-results="true">
+                                {{#each category.subcategories}}
+                                <li class="navList-action">
+                                    <a class="navList-action" href="{{url}}" title="{{name}}">{{name}}</a>
+                                </li>
+                                {{/each}}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    {{/if}}
+
+    {{#if category.faceted_search_enabled}}
+        {{> components/faceted-search/index category}}
+    {{else}}
+        {{> components/category/shop-by-price}}
+    {{/if}}
+</nav>

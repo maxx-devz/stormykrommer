@@ -1,0 +1,1158 @@
+{{inject 'outOfStockDefaultMessage' (lang 'products.out_of_stock_default_message')}}
+
+{{inject 'cart' cart}}
+{{!--
+<p class="p-shipping-notice hide-tablet">  
+    {{#if cart.sub_total.value "<" 99}}
+      <span class="no-free-shipping">{{concat "You are $" (concat (toFixed (subtract 99 cart.sub_total.value) 2) " away from free ground shipping.")}}</span>
+    {{else}}
+        <span class="free-shipping">Congrats, you've qualified for free ground shipping!</span>
+    {{/if}}
+</p>
+--}}
+
+<!--SHOW GUARANTEE AND BENEFITS-->
+{{assignVar 'showGuarantee' 0}}
+
+{{#contains (lowercase product.title) 'cap'}}
+    {{assignVar 'showGuarantee' 1}}
+{{/contains}}
+
+{{#contains (lowercase (join product.category ',')) 'caps'}}
+    {{assignVar 'showGuarantee' 1}}
+{{/contains}}
+
+{{#contains (lowercase (join product.category ',')) 'pet'}}
+    {{assignVar 'showGuarantee' 0}}
+{{/contains}}
+<!--SHOW GUARANTEE AND BENEFITS-->
+
+<div class="productView"
+    data-event-type="product"
+    data-entity-id="{{product.id}}"
+    data-name="{{product.title}}"
+    data-product-category="
+    {{#each product.category}}
+        {{#if @last}}{{this}}{{else}}{{this}}, {{/if}}
+    {{/each}}"
+    data-product-brand="{{product.brand.name}}"
+    data-product-price="
+    {{#or customer (unless settings.hide_price_from_guests)}}
+        {{#if product.price.with_tax}}
+            {{product.price.with_tax.value}}
+        {{else}}
+            {{product.price.without_tax.value}}
+        {{/if}}
+    {{else}}
+        {{lang 'common.login_for_pricing'}}
+    {{/or}}"
+    data-product-variant="single-product-option">
+
+    <div itemprop="brand" itemtype="https://schema.org/Brand" itemscope>
+        <meta itemprop="name" content="Stormy Kromer" />
+    </div>
+
+    <meta itemprop="image" content="{{getImage product.main_image 'thumbnail'}}">
+    <meta itemprop="sku" content="{{product.sku}}">
+    <meta itemprop="gtin14" content="{{product.gtin}}">
+
+    {{inject 'cart' cart}}
+
+    {{#each product.reviews.messages}}
+        {{#if error}}
+            {{> components/common/alert/alert-error error}}
+        {{/if}}
+        {{#if success}}
+            {{> components/common/alert/alert-success success}}
+        {{/if}}
+    {{/each}}
+
+    <div class="aoc-grid aoc-grid-2">
+        <div class="aoc-prod-col-sticky aoc-col">
+                        {{#each product.custom_fields}}
+                            {{#if name "PDP Icon"}}
+								<div style="position:absolute;top:0;right:0;max-width:90px;z-index: 99;">
+									<img class="lazyload" src="{{cdn 'img/loading.svg'}}" alt="cut and sewn in the U.S.A" data-src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{value}}" />
+							    </div>
+                            {{/if}}
+                        {{/each}}  
+            <section class="productView-images" data-image-gallery>
+                {{!--
+                    Note that these image sizes are coupled to image sizes used in /assets/js/theme/common/product-details.js
+                    for variant/rule image replacement
+                --}}
+                <!--
+                {{#if product.images.length '>' 1 }}
+                {{> components/carousel-content-announcement}}
+                {{/if}}
+                -->
+                {{#if product.images.length ">=" 6 }}
+                <ul class="productView-thumbnails" data-slick='{
+                        "infinite": false,
+                        "mobileFirst": true,
+                        "dots": false,
+                        "accessibility": false,
+                        "slidesToShow": 5,
+                        "slidesToScroll": 5,
+                        "vertical": true,
+                        "verticalSwiping": true                        
+                    }'>
+                {{else if product.images.length "==" 5}}
+                <ul class="productView-thumbnails" data-slick='{
+                    "infinite": false,
+                    "mobileFirst": true,
+                    "dots": false,
+                    "accessibility": false,
+                    "slidesToShow": 4,
+                    "slidesToScroll": 4,
+                    "vertical": true,
+                    "verticalSwiping": true                        
+                    }'>
+                {{else if product.images.length "==" 4}}
+                <ul class="productView-thumbnails" data-slick='{
+                    "infinite": false,
+                    "mobileFirst": true,
+                    "dots": false,
+                    "accessibility": false,
+                    "slidesToShow": 3,
+                    "slidesToScroll": 3,
+                    "vertical": true,
+                    "verticalSwiping": true                        
+                    }'>
+                {{else}}
+                <ul class="productView-thumbnails">
+                {{/if}}
+                    {{#each product.images}}
+                        <li class="productView-thumbnail">
+                            <a
+                                class="productView-thumbnail-link"
+                                href="{{getImageSrcset this (cdn ../theme_settings.default_image_product) 1x=../theme_settings.zoom_size}}"
+                                data-image-gallery-item
+                                data-image-gallery-new-image-url="{{getImageSrcset this (cdn ../theme_settings.default_image_product) 1x=../theme_settings.product_size}}"
+                                data-image-gallery-new-image-srcset="{{getImageSrcset this use_default_sizes=true}}"
+                                data-image-gallery-zoom-image-url="{{getImageSrcset this (cdn ../theme_settings.default_image_product) 1x=../theme_settings.zoom_size}}"
+                            >
+                            {{> components/common/responsive-img
+                                image=this
+                                fallback_size=../theme_settings.productview_thumb_size
+                                lazyload=../theme_settings.lazyload_mode
+                            }}
+                            </a>
+                        </li>
+                    {{/each}}
+                </ul>
+                <figure class="productView-image"
+                        data-image-gallery-main
+                        {{#if product.main_image}}
+                        data-zoom-image="{{getImageSrcset product.main_image (cdn theme_settings.default_image_product) 1x=theme_settings.zoom_size }}"
+                        {{/if}}
+                        >
+                    <div class="productView-img-container">
+                        {{!-- Remove the surrounding a-element if there is no main image. --}}
+                        {{#if product.main_image}}
+                            <!--
+                            <a href="{{getImageSrcset product.main_image (cdn theme_settings.default_image_product) 1x=theme_settings.zoom_size}}"
+                                target="_blank">
+                            -->
+                        {{/if}}
+                        {{> components/common/responsive-img
+                            image=product.main_image
+                            class="productView-image--default"
+                            fallback_size=theme_settings.product_size
+                            lazyload=theme_settings.lazyload_mode
+                            default_image=theme_settings.default_image_product
+                            otherAttributes="data-main-image"
+                        }}
+                        {{!-- Remove the surrounding a-element if there is no main image. --}}
+                        {{#if product.main_image}}
+                            <!--
+                            </a>
+                            -->
+                        {{/if}}
+                    </div>
+                </figure>
+            </section>
+        </div>
+    
+        <div class="aoc-col">
+
+            <section class="aoc-prod-col productView-details product-data">
+                <div class="productView-product">
+                    <div class="productView-rating">
+                        {{#if settings.show_product_rating}}
+                            {{> components/products/ratings rating=product.rating}}
+                            {{#if product.num_reviews '>' 0}}
+                                <span class="product-rating">
+                                    {{product.rating}} Rating
+                                </span>
+                                <a href="{{product.url}}{{#if is_ajax}}#product-reviews{{/if}}" id="productReview_link">
+                                    {{lang 'products.reviews.link_to_review' total=product.num_reviews}}
+                                </a>
+                            {{else}}
+                                <span>{{lang 'products.reviews.link_to_review' total=product.num_reviews}}</span>
+                            {{/if}}
+                        {{/if}}
+                        {{#if settings.show_product_reviews}}
+                            {{!--<a href="{{product.url}}{{#if is_ajax}}#write_review{{/if}}"
+                            class="productView-reviewLink productView-reviewLink--new"
+                            {{#unless is_ajax}}data-reveal-id="modal-review-form"{{/unless}}
+                            role="button"
+                            >--}}
+                            
+                            <a href="{{product.url}}#write_review"
+                            class="productView-reviewLink productView-reviewLink--new"
+                            {{#unless is_ajax}}data-reveal-id="modal-review-form"{{/unless}}
+                            role="button"
+                            >
+                            {{lang 'products.reviews.new'}}
+                            </a>
+                            {{#unless is_ajax}}
+                                {{> components/products/modals/writeReview}}
+                            {{/unless}}
+                        {{/if}}
+                    </div>
+                    <h1 class="productView-title" {{#if schema}}itemprop="name"{{/if}}>{{product.title}}</h1>
+                    {{!--
+                    {{#each categories}}
+                        {{#if children}}
+                            {{#each children}}
+                                {{#if children}}
+                                    {{#each children}}
+                                       {{#if name '==' "Men's Vests"}}
+                                            {{#if is_active}}
+                                                <h3 class="_first_row">GUARANTEED FOR LIFE</h3>
+                                            {{/if}}
+                                       {{/if}}
+                                    {{/each}}
+                                {{/if}}
+                            {{/each}}
+                        {{/if}}
+                    {{/each}}
+                    --}}
+                        <!-- {{#each breadcrumbs}}
+                            {{#if url '==' 'https://www.stormykromer.com/mens-caps/'}}
+                                <h3 class="_second_row men-caps">GUARANTEED FOR LIFE</h3>
+                            {{/if}}
+                            {{#if url '==' 'https://www.stormykromer.com/womens-caps/'}}
+                                <h3 class="_second_row women-caps">GUARANTEED FOR LIFE</h3>
+                            {{/if}}
+                        {{/each}} -->
+
+                        {{#if (getVar 'showGuarantee') '===' 1}}
+                            <h3 class="_second_row men-caps checkcaps">
+                                GUARANTEED FOR LIFE
+                            </h3>
+                        {{/if}}
+
+                        {{#if breadcrumbs}}
+                            <h3 class="_second_row">CRAFTED WITH CARE. BUILT TO LAST.</h3>
+                        {{/if}}
+                    <!-- <h3 class="_second_row">{{#each product.custom_fields}}{{#if name '==' 'AFTER PRODUCT TITLE'}}{{value}}{{/if}}{{/each}}</h3> -->
+                    {{#if product.brand}}
+                        <h2 class="productView-brand">
+                            <a href="{{product.brand.url}}"><span>{{product.brand.name}}</span></a>
+                        </h2>
+                    {{/if}}
+					
+
+                    {{#if product.call_for_price}}
+                        <p class="productView-price">
+                            <span>{{product.call_for_price}}</span>
+                        </p>
+                    {{/if}}
+                    <div class="productView-price">
+                        {{#or customer (unless settings.hide_price_from_guests)}}
+                            {{> components/products/price price=product.price}}
+                        {{else}}
+                            {{> components/common/login-for-pricing}}
+                        {{/or}}
+                    </div>
+
+
+                        <!--<div class="container-anniversary-sale">-->
+                        <!--    <div class="col-tag">-->
+                        <!--        <svg><use xlink:href="#icon-tag-sale"></use></svg>-->
+                        <!--        <span class="blurb-tag">-->
+                                   
+                        <!--        </span>-->
+                        <!--    </div>-->
+
+                        <!--    <div class="col-tag">-->
+                        <!--        <span class="l-tag">-->
+                                    
+                        <!--        </span>-->
+                        <!--    </div>-->
+
+                        <!--</div>--> 
+
+                                <div class="container-anniversary-sale">
+                                    <div class="col-tag">
+                                        <svg><use xlink:href="#icon-tag-sale"></use></svg>
+                                        <span class="blurb-tag">
+                                        </span>
+                                    </div>
+                        
+                                    <div class="col-tag">
+                                        <span class="l-tag">
+                                        </span>
+                                    </div>
+                                </div>
+                    <div class="container-check-circle">
+                        {{assignVar "isMadeToOrder" 'false'}}
+                        {{#each product.custom_fields}}
+                            {{#if name '==' "Made To Order"}}
+                                {{#if value '==' "true"}}
+                                    {{assignVar "isMadeToOrder" 'true'}}
+                                {{/if}}
+                            {{/if}}
+                        {{/each}}
+
+                        <div class="col-check {{#if entity_id '==' 830}} wolverine-cap-ps {{/if}}" style="display:none" id="bcdata-instock">
+                                <i class="fa fa-ban" id="outofstock" style="display:none;color:red;margin-right:8px;"></i>
+                                <svg id="instock-check" aria-hidden="true" role="img" aria-label="check"><use xlink:href="#icon-check-circle"></use></svg>
+                                <span class="check-blurb" id="blurb-stock">
+                                    {{#if (getVar "isMadeToOrder") '==' 'true'}}
+                                        Made to Order
+                                    {{else}}
+                                        In Stock!
+                                    {{/if}}
+                                </span>
+                        </div>
+                        <div class="col-check {{#if entity_id '==' 830}} wolverine-cap-ps {{/if}}" id="leaves-warehouse">
+                            <svg id="warehouse-check" aria-hidden="true" role="img" aria-label="check"><use xlink:href="#icon-check-circle"></use></svg>
+                                <span class="check-blurb">
+                                    {{#if (getVar "isMadeToOrder") '==' 'true'}}
+                                        Leaves Warehouse in 4-5 days
+                                    {{else}}
+                                        Leaves Warehouse in 1-2 Days
+                                    {{/if}}
+                                </span>
+                        </div>
+                    </div>
+
+                    <div class="line-seperator">
+                    </div>
+
+                    {{{region name="product_below_price"}}}
+                    {{product.detail_messages}}
+                    <!--
+                    <dl class="productView-info">
+                        <dt class="productView-info-name sku-label"{{#unless product.sku}} style="display: none;"{{/unless}}>{{lang 'products.sku'}}</dt>
+                        <dd class="productView-info-value" data-product-sku>{{product.sku}}</dd>
+                        
+                        <dt class="productView-info-name upc-label"{{#unless product.upc}} style="display: none;"{{/unless}}>{{lang 'products.upc'}}</dt>
+                        <dd class="productView-info-value" data-product-upc>{{product.upc}}</dd>
+                        {{#if product.condition}}
+                            <dt class="productView-info-name">{{lang 'products.condition'}}</dt>
+                            <dd class="productView-info-value">{{product.condition}}</dd>
+                        {{/if}}
+                        {{#if product.availability}}
+                            <dt class="productView-info-name">{{lang 'products.availability'}}</dt>
+                            <dd class="productView-info-value">{{product.availability}}</dd>
+                        {{/if}}
+                        {{#all product.weight theme_settings.show_product_weight}}
+                            <dt class="productView-info-name">{{lang 'products.weight'}}</dt>
+                            <dd class="productView-info-value" data-product-weight>{{product.weight}}</dd>
+                        {{/all}}
+                        {{#all product.width product.height product.depth theme_settings.show_product_dimensions}}
+                            <dt class="productView-info-name">{{lang 'products.width'}}</dt>
+                            <dd class="productView-info-value" data-product-width>
+                                {{product.width}}
+                                {{#if settings.measurements.length '==' 'Centimeters'}}
+                                ({{lang 'products.measurement.metric'}})
+                                {{else}}
+                                ({{lang 'products.measurement.imperial'}})
+                                {{/if}}
+                            </dd>
+                            <dt class="productView-info-name">{{lang 'products.height'}}</dt>
+                            <dd class="productView-info-value" data-product-height>
+                                {{product.height}}
+                                {{#if settings.measurements.length '==' 'Centimeters'}}
+                                ({{lang 'products.measurement.metric'}})
+                                {{else}}
+                                ({{lang 'products.measurement.imperial'}})
+                                {{/if}}
+                            </dd>
+                            <dt class="productView-info-name">{{lang 'products.depth'}}</dt>
+                            <dd class="productView-info-value" data-product-depth>
+                                {{product.depth}}
+                                {{#if settings.measurements.length '==' 'Centimeters'}}
+                                ({{lang 'products.measurement.metric'}})
+                                {{else}}
+                                ({{lang 'products.measurement.imperial'}})
+                                {{/if}}
+                            </dd>
+                        {{/all}}
+                        {{#if product.min_purchase_quantity}}
+                            <dt class="productView-info-name">{{lang 'products.min_purchase_quantity'}}</dt>
+                            <dd class="productView-info-value">{{lang 'products.purchase_units' quantity=product.min_purchase_quantity}}</dd>
+                        {{/if}}
+                        {{#if product.max_purchase_quantity}}
+                            <dt class="productView-info-name">{{lang 'products.max_purchase_quantity'}}</dt>
+                            <dd class="productView-info-value">{{lang 'products.purchase_units' quantity=product.max_purchase_quantity}}</dd>
+                        {{/if}}
+                        {{#if product.gift_wrapping_available}}
+                            <dt class="productView-info-name">{{lang 'products.gift_wrapping'}}</dt>
+                            <dd class="productView-info-value">{{lang 'products.gift_wrapping_available'}}</dd>
+                        {{/if}}
+                        {{#if product.shipping}}
+                            {{#if product.shipping.calculated}}
+                                <dt class="productView-info-name">{{lang 'products.shipping'}}</dt>
+                                <dd class="productView-info-value">{{lang 'products.shipping_calculated'}}</dd>
+                            {{else}}
+                                {{#if product.shipping.price.value '===' 0}}
+                                    <dt class="productView-info-name">{{lang 'products.shipping'}}</dt>
+                                    <dd class="productView-info-value">{{lang 'products.shipping_free'}}</dd>
+                                {{else}}
+                                    <dt class="productView-info-name">{{lang 'products.shipping'}}</dt>
+                                    <dd class="productView-info-value">{{lang 'products.shipping_fixed' amount=product.shipping.price.formatted}}</dd>
+                                {{/if}}
+                            {{/if}}
+                        {{/if}}
+
+                        {{#if settings.bulk_discount_enabled}}
+                            <div class="productView-info-bulkPricing">
+                                {{> components/products/bulk-discount-rates bulk_discount_rates=product.bulk_discount_rates}}
+                            </div>
+                        {{/if}}
+
+                        {{#if theme_settings.show_custom_fields_tabs '!==' true}}
+                            {{> components/products/custom-fields }}
+                        {{/if}}
+                    </dl>
+                    -->
+                </div>
+            </section>
+
+            <section class="aoc-prod-col productView-details product-options">
+                <div class="productView-options">
+                    {{#if product.release_date }}
+                        <p>{{product.release_date}}</p>
+                    {{/if}}
+                    <form class="form" method="post" action="{{product.cart_url}}" enctype="multipart/form-data"
+                        data-cart-item-add>
+                        <input type="hidden" name="action" value="add">
+                        <input type="hidden" name="product_id" value="{{product.id}}"/>
+                        {{#if product.cart_order_source}}
+                            <input type="hidden" name="cart_order_source" value="{{product.cart_order_source}}"/>
+                        {{/if}}
+                        <div data-product-option-change style="display:none;">
+                            {{inject 'showSwatchNames' theme_settings.show_product_swatch_names}}
+                            {{#each product.options}}
+                                {{{dynamicComponent 'components/products/options'}}}
+                            {{/each}}
+                        </div>
+
+                        {{#if product.event_date}}
+                            {{> components/products/event-date}}
+                        {{/if}}
+
+                        <div class="form-field form-field--stock{{#unless product.stock_level}} u-hiddenVisually{{/unless}}">
+                            <label class="form-label form-label--alternate">
+                                {{lang 'products.current_stock'}}
+                                <span data-product-stock>{{product.stock_level}}</span>
+                            </label>
+                        </div>
+
+                        <p class="p-shipping-notice show-tablet">
+                            {{#if cart.sub_total.value "<" 99}}
+                              <span class="no-free-shipping">{{concat "You are $" (concat (toFixed (subtract 99 cart.sub_total.value) 2) " away from free ground shipping.")}}</span>
+                            {{else}}
+                            <span class="free-shipping">Congrats, you've qualified for free ground shipping!</span>
+                            {{/if}}
+                        </p>
+                        
+                        {{#if product.can_purchase}}
+                            {{> components/products/add-to-cart with_wallet_buttons=true}}
+                        {{/if}}
+
+                        {{#if product.out_of_stock}}
+                            {{#if product.out_of_stock_message}}
+                                {{> components/common/alert/alert-error product.out_of_stock_message}}
+                            {{else}}
+                                {{> components/common/alert/alert-error (lang 'products.sold_out')}}
+                            {{/if}}
+                        {{/if}}
+                    </form>
+
+                    {{#if settings.show_wishlist}}
+                        {{> components/common/wishlist-dropdown}}
+                    {{/if}}
+                </div>
+                    <div class="container-shipping-info">
+                        <!-- {{#each product.custom_fields}}
+                            {{#if name '==' 'SHOW-Shipping $7.95 or Free Over $75'}}
+                                {{#if value '==' 'YES'}}
+                                <div class="col-ship">
+                                    <svg><use xlink:href="#icon-shipping-fast"></use></svg>
+                                    <span class="col-blurb">
+                                        Shipping $7.95 or Free Over $99
+                                    </span>
+                                </div>
+                                {{/if}}
+                            {{/if}}
+                        {{/each}} -->
+
+                            <!-- {{#if name '==' 'SHOW-Guaranteed for Life Learn more'}}
+                                {{#if value '==' 'YES'}}
+                                    <div class="col-ship">
+                                        <svg><use xlink:href="#icon-check-verified"></use></svg>
+                                        <span class="col-blurb">
+                                            Guaranteed for Life <a>Learn more</a>
+                                        </span>
+                                    </div>
+                                {{/if}}
+                            {{/if}} -->
+
+                            <!-- {{#if name '==' 'SHOW-No-Charge Insurance Policy Learn more'}}
+                                {{#if value '==' 'YES'}}
+                                    <div class="col-ship">
+                                        <svg><use xlink:href="#icon-dollar-circle"></use></svg>
+                                        <span class="col-blurb">
+                                        No-Charge Insurance Policy <a>Learn more</a>
+                                        </span>
+                                    </div>
+                                {{/if}}
+                            {{/if}} -->
+
+                                <div class="col-ship">
+                                    <svg aria-hidden="true"><use xlink:href="#icon-shipping-fast"></use></svg>
+                                    <span class="col-blurb">
+                                        Shipping $7.95 or Free Over $99
+                                    </span>
+                                </div>
+                                
+                                {{#if (getVar 'showGuarantee') '===' 1}}
+                                    <div class="col-ship col-ship-caps" id="{{product.title}}">
+                                        <svg aria-hidden="true"><use xlink:href="#icon-check-verified"></use></svg>
+                                        <span class="col-blurb">
+                                            Guaranteed for Life <a href="https://www.stormykromer.com/our-lifetime-warranty/">Learn more</a>
+                                        </span>
+                                    </div>
+                                {{/if}}
+
+                            <!-- {{#each breadcrumbs}} -->
+                                <!-- {{#if url '==' 'https://www.stormykromer.com/mens-caps/'}} -->
+                                <!-- {{/if}} -->
+                                <!-- {{#if url '==' 'https://www.stormykromer.com/womens-caps/'}}
+                                    <div class="col-ship">
+                                            <svg><use xlink:href="#icon-check-verified"></use></svg>
+                                            <span class="col-blurb">
+                                                Guaranteed for Life <a>Learn more</a>
+                                            </span>
+                                    </div>
+
+                                    <div class="col-ship">
+                                        <svg><use xlink:href="#icon-dollar-circle"></use></svg>
+                                        <span class="col-blurb">
+                                        No-Charge Insurance Policy <a>Learn more</a>
+                                        </span>
+                                    </div>
+                                {{/if}} -->
+                            <!-- {{/each}} -->
+
+                            {{#if (getVar 'showGuarantee') '===' 1}}
+                                <div class="col-ship col-ship-caps" id="{{product.title}}">
+                                    <svg aria-hidden="true"><use xlink:href="#icon-dollar-circle"></use></svg>
+                                    <span class="col-blurb">
+                                    No-Charge Insurance Policy <a href="https://www.stormykromer.com/register-your-cap/">Learn more</a>
+                                    </span>
+                                </div>
+                            {{/if}}
+                            
+                            {{#if (getVar 'showGuarantee') '===' 0}}
+                                <div class="col-ship col-ship-caps" id="{{product.title}}">
+                                    <img src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/stormy-support.png?t=1791512705" width="20" height="20" alt="" role="presentation"/>
+                                    <span class="col-blurb">
+                                        Real People. Ready to Help. 
+                                        <a
+                                            href="/contact-us/"
+                                            class="aoc-open-olark-chat"
+                                            role="button"
+                                            aria-label="Learn more about customer support (opens chat)"
+                                        >
+                                            Learn more
+                                        </a>
+                                    </span>
+                                </div>
+                                
+                                <!--Open Chat With Us-->
+                                <script>
+                                    document.addEventListener('click', function (event) {
+                                        const link = event.target.closest('a.aoc-open-olark-chat');
+                                        if (!link || typeof window.olark !== 'function') return;
+                                    
+                                        event.preventDefault();
+                                        window.olark('api.box.expand');
+                                    });
+                                    
+                                    document.addEventListener('keydown', function (event) {
+                                        if (
+                                            event.key === ' ' &&
+                                            event.target.matches('a.aoc-open-olark-chat')
+                                        ) {
+                                            event.preventDefault();
+                                            event.target.click();
+                                        }
+                                    });
+                                </script>
+                            {{/if}}
+
+                            <div class="col-ship 90-day-easy-return-exchange">
+                                <svg aria-hidden="true"><use xlink:href="#icon-replay"></use></svg>
+                                <span class="col-blurb">
+                                    90-Day Easy Return & Exchange
+                                </span>
+                            </div> 
+
+                        <!-- {{#each product.custom_fields}}
+                            {{#if name '==' 'SHOW-90-Day Easy Return & Exchange'}}
+                                {{#if value '==' 'YES'}}
+                                <div class="col-ship">
+                                    <svg><use xlink:href="#icon-replay"></use></svg>
+                                    <span class="col-blurb">
+                                        90-Day Easy Return & Exchange
+                                    </span>
+                                </div>
+                                {{/if}}
+                            {{/if}}
+                        {{/each}} -->
+                    </div>
+
+                {{#if product.videos.list.length}}
+                    {{> components/products/videos product.videos}}
+                {{/if}}
+
+                {{#if product.related_products}}
+                    <section class="aoc-section product-mobile-carousel" id="related-products">
+                    <h2 class="text-center black-text strong-h mb-15">MORE FROM THIS COLLECTION</h2>
+                    {{> components/products/carousel products=product.related_products columns=4 list="Related Products"}}
+                    </section>
+                {{/if}}
+
+                <section class="toggle descriptionContent">
+                    <div class="description-wrapper" {{#if schema}} itemprop="description"{{/if}}>
+                        {{{ product.description }}}
+                    </div>
+                </section>
+
+                <div class="klarna-block" style="margin: 20px auto 0px auto; text-align: center;">
+                    <klarna-placement
+                        data-id="5c46eb0e-d414-488e-bddc-a1017bbb61cb"
+                        data-total_amount="{{product.price.without_tax.value}}"
+                    ></klarna-placement>
+                    <!-- end Placement -->
+                </div>
+
+                <div class="bordered-top-2px aoc-flex aoc-flex-start">
+                    <div class="aoc-col">
+                        <h4 class="toggle-title">SHARE: </h4>
+                    </div>
+                    <div class="aoc-col">
+                        {{> components/common/share url=product.url}}
+                    </div>
+                </div>
+                
+            </section>
+            
+        </div>
+    </div>
+</div>
+
+<div id="previewModal" class="modal modal--large" data-reveal>
+    {{> components/common/modal/modal-close-btn }}
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-header-title"></div>
+    <div class="loadingOverlay"></div>  
+</div>
+
+
+<script type='text/javascript' src='https://bc-stencil-production.s3.amazonaws.com/mqdNSUwsStfmndnicx_T-aqC0XvmXc7YrDT-6Bpz-xKpwz9o-rJ65zURi1zXTR3MOcSyvehgmovnO-VAir6BFJm7K3qi4oDjvo_ThlqFPbYORibbjy8TMpC4OY07lOXwcrhKhDYaEqdq2OeXiT6oA904Nf2nKZSOPLvjsvC8DQjpw9T12zqu8pt6u7e15InbhYeBiDjUxU-FJhpDjdggS48FIXIF0z3ACTV176t6fLeL3qOk8qic2Z9o5_le_ap6AaB2XfJrZ3AduOlnjfAa4m_WVWFV53CC_IicfKDtUBHkBypZZXnOUqrAJnjAKbPggqhg5KeF-AhhlNveBcgeQsARYK6mX1M2kRlUCdHotWjJITZv_uj-oVUGG4ZhYH6-H463jS7tV9qg819TW4b1ddasQaLInBIA_B_c7LAZMghEmPmAnBI4ZuXe27uUEGRZnXPyepSSLji4KpguJMBOir73GAV2e6t1He0K6VoZ66v_4E4Tj_4xUI2sJCUomrpVUFVUUUZ-ir-6rTl6MMgErWoDyDKecolLzstmxd1n_g2aT9d5nxu-7y0q3BaPBNoXtTC4OsEgCezYi3SicASB00TlhkH_xUrt8gpiJvFFFTlRutWpvSRMHipmgpRwPwqHxIhDwUdTfLTCfixhxhe_R3iHRURrDITPU_JXLFZMAu46qrm-jgehcS7MB69SpddX-IUD9ufwcbOVLbdItD1UmHt-mtzYuatnCWGfBZVwlagH-bA2eACgWy2J'></script><script>
+function waitForSwatchesToSettle() {
+  let timeoutId = null;
+  let settledTimer = null;
+  let lastCount = 0;
+  const checkSwatches = () => {
+    const wrappers = document.querySelectorAll('[data-product-attribute="swatch"] .form-option-wrapper');
+    const currentCount = wrappers.length;
+
+    // If count hasn't changed for 300ms, assume it's done loading
+    if (currentCount === lastCount) {
+      if (!settledTimer) {
+        settledTimer = setTimeout(() => {
+          observer.disconnect();
+          setTimeout(() => {
+            const formsOption = document.querySelectorAll('[data-product-attribute="swatch"] .form-option-swatch .form-option-expanded');
+            formsOption.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            const windowW = window.innerWidth;
+            const elemPosXWidth = rect.left + el.clientWidth;
+            if(elemPosXWidth > windowW){
+                el.style.right = '0px';
+            }else{
+                el.style.left = '0px';
+            }
+            });
+          }, 1000); // Wait 2.5s AFTER settled
+        }, 300);
+      }
+    } else {
+      // Count changed, reset settle check
+      lastCount = currentCount;
+      if (settledTimer) {
+        clearTimeout(settledTimer);
+        settledTimer = null;
+      }
+    }
+  };
+
+  const observer = new MutationObserver(() => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(checkSwatches, 50); // Debounced check
+  });
+
+  observer.observe(document.querySelector('body'), {
+    childList: true,
+    subtree: true
+  });
+  // Also run check once in case it's already loaded
+  checkSwatches();
+}
+waitForSwatchesToSettle();
+</script>
+
+<script>
+const targetNode = document.getElementById('blurb-stock');
+
+if (targetNode) {
+  const observer = new MutationObserver((mutationsList) => {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'childList' || mutation.type === 'characterData') {
+        const text = targetNode.textContent.trim();
+        const leaves = document.querySelector('#leaves-warehouse');
+        if (text === 'Out of Stock!') {
+            leaves.style.display = "none";  
+        
+        }else{
+            leaves.style.display = "block";
+        }
+      }
+    }
+  });
+
+  observer.observe(targetNode, {
+    characterData: true,
+    childList: true,
+    subtree: true
+  });
+}
+</script>
+
+
+<!-- Hide add-to-cart & quantity controls when #blurb-stock reads "Out of Stock!" -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const addToCartWrap = document.querySelector('.add-to-cart-buttons');
+  const incrementForm = document.querySelector('.form-field--increments');
+  if (!addToCartWrap || !incrementForm) return;
+
+  function toggleByStock() {
+    const stockNode = document.getElementById('blurb-stock');
+    const alertNode = document.querySelector('.alertBox-message');
+
+    const stockText = stockNode ? stockNode.textContent.trim() : '';
+    const alertText = alertNode ? alertNode.textContent.trim() : '';
+
+    // If #blurb-stock is present, trust its text.
+    // If it's missing, fall back to the alertBox-message.
+    console.log("Stock Node:", stockNode);
+    const isOut = stockNode
+      ? stockText === 'Out of Stock!'
+      : alertText === 'The selected product combination is currently unavailable.';
+
+    addToCartWrap.style.display = isOut ? 'none' : '';
+    incrementForm.style.display = isOut ? 'none' : '';
+  }
+
+  // Run once on page load
+  toggleByStock();
+
+  // Observe the whole document so we catch:
+  //  • late arrival/removal of #blurb-stock
+  //  • text changes inside #blurb-stock or .alertBox-message
+  const observer = new MutationObserver(toggleByStock);
+  observer.observe(document.body, {
+    childList: true,
+    characterData: true,
+    subtree: true
+  });
+});
+</script>
+
+<script>
+(function () {
+  const CART_URL = '/cart.php';
+  const BUTTON_SELECTOR = '#form-action-addToCart';
+  const MODAL_ID = 'previewModal';
+  const isCartPage = window.location.pathname === '/cart.php';
+
+  let addToCartClicked = false;
+  let observer = null;
+  let fallbackTimer = null;
+
+  // Suppress modal + all overlays on all pages
+  const style = document.createElement('style');
+  style.id = 'bc-suppress-modal';
+  style.textContent = `
+    #previewModal,
+    .loadingOverlay,
+    .modal-backdrop,
+    [data-reveal-overlay],
+    .reveal-overlay,
+    #modal-overlay,
+    .modal-overlay,
+    body.has-activeModal::after,
+    body.has-activeModal::before {
+      display: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      background: transparent !important;
+      pointer-events: none !important;
+    }
+  `;
+  (document.head || document.documentElement).appendChild(style);
+
+  // Watch for dynamically injected overlay elements and kill them instantly
+  const overlayKiller = new MutationObserver(function (mutations) {
+    if (!addToCartClicked) return;
+    mutations.forEach(function (mutation) {
+      mutation.addedNodes.forEach(function (node) {
+        if (node.nodeType !== 1) return;
+        const isOverlay =
+          node.classList.contains('loadingOverlay') ||
+          node.classList.contains('modal-backdrop') ||
+          node.classList.contains('reveal-overlay') ||
+          node.hasAttribute('data-reveal-overlay') ||
+          node.id === 'modal-overlay';
+        if (isOverlay) {
+          node.style.setProperty('display', 'none', 'important');
+          node.style.setProperty('opacity', '0', 'important');
+          node.style.setProperty('background', 'transparent', 'important');
+        }
+      });
+    });
+  });
+
+  overlayKiller.observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+  });
+
+  function hideModalBackground() {
+    const existing = document.getElementById('bc-suppress-modal-background');
+    if (!existing) {
+      const s = document.createElement('style');
+      s.id = 'bc-suppress-modal-background';
+      s.textContent = 'html body .modal-background { display: none !important; }';
+      (document.head || document.documentElement).appendChild(s);
+    }
+    document.querySelectorAll('.modal-background').forEach(function (el) {
+      el.style.setProperty('display', 'none', 'important');
+    });
+  }
+
+  function redirectToCart() {
+    if (observer) { observer.disconnect(); observer = null; }
+    if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+    addToCartClicked = false;
+
+    // On all pages except /cart.php: hide modal-background after modal is gone, then redirect
+    if (!isCartPage) {
+      requestAnimationFrame(function () {
+        hideModalBackground();
+        requestAnimationFrame(function () {
+          window.location.href = CART_URL;
+        });
+      });
+    } else {
+      window.location.href = CART_URL;
+    }
+  }
+
+  function isModalOpen(el) {
+    if (!el) return false;
+    return el.classList.contains('open') || el.getAttribute('aria-hidden') === 'false';
+  }
+
+  function startObservingModal() {
+    const modal = document.getElementById(MODAL_ID);
+    if (isModalOpen(modal)) {
+      redirectToCart();
+      return;
+    }
+
+    observer = new MutationObserver(function () {
+      if (!addToCartClicked) return;
+      const modal = document.getElementById(MODAL_ID);
+      if (isModalOpen(modal)) {
+        redirectToCart();
+      }
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class', 'style', 'aria-hidden'],
+    });
+
+    fallbackTimer = setTimeout(function () {
+      if (addToCartClicked) redirectToCart();
+    }, 6000);
+  }
+
+    function init() {
+      const form = document.querySelector('form[data-cart-item-add]');
+    
+      if (!form) {
+        console.warn('[AddToCart Redirect] Form not found');
+        return;
+      }
+    
+      addToCartClicked = false;
+    
+      form.addEventListener('submit', function (e) {
+        addToCartClicked = true;
+        startObservingModal();
+      });
+    }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+ 
+<script>
+    (function () {
+  'use strict';
+
+  var SECTION_SELECTOR     = '.aoc-prod-col.productView-details.product-options';
+  var SWATCH_ATTR_SELECTOR = '[data-product-attribute="swatch"]';
+  var HINT_ID              = 'swatch-focus-hint';
+  var FOCUS_COLOR          = '#005fcc';
+
+  function injectStyles() {
+    var style = document.createElement('style');
+    style.textContent = [
+      '.form-radio:focus + .form-option-swatch {',
+      '  outline: 3px solid ' + FOCUS_COLOR + ';',
+      '  outline-offset: 3px;',
+      '  border-radius: 3px;',
+      '}',
+      '.form-radio:focus {',
+      '  outline: none;',
+      '}',
+      '.swatch-focus-hint {',
+      '  display: block;',
+      '  font-size: 0.8rem;',
+      '  color: #555;',
+      '  margin-top: 6px;',
+      '  min-height: 1.25em;',
+      '}',
+    ].join('\n');
+    document.head.appendChild(style);
+  }
+
+  function initSwatchGroup(swatchGroup) {
+    if (swatchGroup.dataset.a11yInit) return;
+    swatchGroup.dataset.a11yInit = 'true';
+
+    var radios = swatchGroup.querySelectorAll('.form-radio');
+    if (!radios.length) return;
+
+    var firstName = radios[0].getAttribute('name') || 'swatch';
+    var hintId = HINT_ID + '-' + firstName.replace(/\W+/g, '_');
+
+    var hint = document.createElement('span');
+    hint.className = 'swatch-focus-hint';
+    hint.setAttribute('role', 'status');
+    hint.setAttribute('aria-live', 'polite');
+    hint.setAttribute('aria-atomic', 'true');
+    hint.id = hintId;
+    swatchGroup.appendChild(hint);
+
+    radios.forEach(function (radio) {
+      var existing = (radio.getAttribute('aria-describedby') || '').trim();
+      radio.setAttribute(
+        'aria-describedby',
+        existing ? existing + ' ' + hintId : hintId
+      );
+    });
+
+    // --- Helper: read color name from the associated <label> element ---
+    function getLabelText(radio) {
+      var label = swatchGroup.querySelector('label[for="' + radio.id + '"]');
+      return (label && label.getAttribute('aria-label')) || 'This option';
+    }
+
+    // --- Set initial hint text on page load ---
+    var checkedOnLoad = swatchGroup.querySelector('.form-radio:checked');
+    if (checkedOnLoad) {
+      hint.textContent = getLabelText(checkedOnLoad) + ' selected.';
+    } else {
+      hint.textContent = 'Please select one of these options.';
+    }
+
+    // --- Roving tabindex ---
+    if (!checkedOnLoad) {
+      radios.forEach(function (radio, i) {
+        radio.setAttribute('tabindex', i === 0 ? '0' : '-1');
+      });
+    }
+
+    // --- Arrow key navigation ---
+    swatchGroup.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' &&
+            e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    
+        e.preventDefault();
+        e.stopPropagation(); // stop BC's duplicate listener 
+    
+        var list = Array.prototype.slice.call(radios);
+    
+        var checked = swatchGroup.querySelector('.form-radio:checked');
+        var idx = checked ? list.indexOf(checked) : -1; 
+        
+        var next;
+    
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            next = list[(idx + 1) % list.length];
+        } else {
+            next = list[(idx - 1 + list.length) % list.length];
+        }
+     
+        list.forEach(function (r) { r.setAttribute('tabindex', '-1'); });
+        next.setAttribute('tabindex', '0');
+    
+        // CRITICAL: set checked BEFORE focus so browser doesn't cycle through unchecked radios
+        next.focus();
+        next.click();
+        
+    }, true); // capture phase to beat BC's listener 
+
+    // --- Focus handler ---
+    function onFocus(e) {
+      var radio = e.target;
+      hint.textContent = radio.checked
+        ? getLabelText(radio) + ' is selected.'
+        : 'Please select one of these options.';
+    }
+
+    // --- Blur handler ---
+    function onBlur() {
+      setTimeout(function () {
+        if (!swatchGroup.querySelector('.form-radio:focus')) {
+          var stillChecked = swatchGroup.querySelector('.form-radio:checked');
+          hint.textContent = stillChecked
+            ? getLabelText(stillChecked) + ' selected.'
+            : 'Please select one of these options.';
+        }
+      }, 80);
+    }
+
+    // --- Change handler ---
+    function onChange(e) {
+      var radio = e.target;
+      hint.textContent = getLabelText(radio) + ' selected.';
+      radios.forEach(function (r) { r.setAttribute('tabindex', '-1'); });
+      radio.setAttribute('tabindex', '0');
+    }
+
+    radios.forEach(function (radio) {
+      radio.addEventListener('focus', onFocus);
+      radio.addEventListener('blur', onBlur);
+      radio.addEventListener('change', onChange);
+    });
+  }
+
+  function initAll(section) {
+    section.querySelectorAll(SWATCH_ATTR_SELECTOR).forEach(initSwatchGroup);
+  }
+
+  function waitForSwatches() {
+    var section = document.querySelector(SECTION_SELECTOR);
+    if (!section) return;
+
+    var optionContainer = section.querySelector('[data-product-option-change]');
+    if (!optionContainer) {
+      initAll(section);
+      return;
+    }
+
+    if (optionContainer.style.display !== 'none') {
+      initAll(section);
+    }
+
+    var observer = new MutationObserver(function (mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        var m = mutations[i];
+        if (m.type === 'attributes' && m.attributeName === 'style') {
+          if (optionContainer.style.display !== 'none') {
+            initAll(section);
+          }
+        }
+        if (m.type === 'childList') {
+          initAll(section);
+        }
+      }
+    });
+
+    observer.observe(optionContainer, {
+      attributes:      true,
+      attributeFilter: ['style'],
+      childList:       true,
+      subtree:         true,
+    });
+  }
+
+  injectStyles();
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', waitForSwatches);
+  } else {
+    waitForSwatches();
+  } 
+})();
+</script>
+
+<script>
+    (function () {
+      var TARGET_TITLE = 'Wool Scrap Mystery Box';
+     
+      function hideReturnBlurbIfWoolScrapBox() {
+        var titleEl = document.querySelector('h1.productView-title[itemprop="name"]');
+        if (!titleEl) return;
+     
+        var title = titleEl.textContent.trim();
+        if (title !== TARGET_TITLE) return;
+     
+        // Class names starting with a digit (e.g. "90-day-easy-return-exchange")
+        // aren't safely selectable via a plain CSS selector, so we match by
+        // classList instead of querySelector('.90-day-...').
+        var candidates = document.querySelectorAll('.col-ship');
+        candidates.forEach(function (el) {
+          if (el.classList.contains('90-day-easy-return-exchange')) {
+            el.style.display = 'none';
+          }
+        });
+      }
+     
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', hideReturnBlurbIfWoolScrapBox);
+      } else {
+        hideReturnBlurbIfWoolScrapBox();
+      }
+    })();
+</script> 

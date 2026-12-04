@@ -1,0 +1,58 @@
+<section class="toggle videoGallery" data-video-gallery>
+    <h4 class="toggle-title">
+        {{lang 'products.videos.header'}}
+        <a href="#videoGallery-content" class="toggleLink is-open" data-collapsible>
+            <!--
+            <span class="toggleLink-text toggleLink-text--on">
+                {{lang 'hide'}}
+            </span>
+            <span class="toggleLink-text toggleLink-text--off">
+                {{lang 'show'}}
+            </span>
+            -->
+        </a>
+    </h4>
+
+    <div class="toggle-content is-open" id="videoGallery-content">
+        <ul class="videoGallery-list">
+        {{#each this.list}}
+            <li class="videoGallery-item">
+                <img class="fa-solid fa-play" src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/8c75d421a11ae48fc6d91f8381d2ea47-removebg-preview.png?t=1750406264" />
+                <a href="https://www.youtube.com/watch?v={{id}}&amp;autoplay=1" class="video" data-video-item data-video-id="{{id}}" data-reveal-id="video-prod-modal-{{id}}">
+                    <div class="video-figure">
+                        <img class="lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}" data-src="//i.ytimg.com/vi/{{id}}/hqdefault.jpg"/>
+                    </div>
+                </a>
+
+                <div id="video-prod-modal-{{id}}" class="modal videoProdModal" data-reveal>
+                    <a href="#" class="modal-close" aria-label="{{lang 'common.close'}}" role="button">
+                        <span aria-hidden="true">&#215;</span>
+                    </a>
+                    <div class="modal-content">
+                  
+                        <div class="container content-scroll">
+                            <iframe
+                                id="player"
+                                class="lazyload"
+                                type="text/html"
+                                width="100%"
+                                height="100%"
+                                frameborder="0"
+                                webkitAllowFullScreen
+                                mozallowfullscreen
+                                allowFullScreen
+                                data-src="//www.youtube.com/embed/{{id}}?rel=0"
+                                data-video-player>
+                            </iframe>
+                        
+                        </div><!-- end .container -->
+                  
+                    </div> <!-- end .modal-content -->
+                    <div class="loadingOverlay"></div>
+                </div><!-- end #modal- -->
+            </li>
+        {{/each}}
+        </ul>
+    </div>
+
+</section>  

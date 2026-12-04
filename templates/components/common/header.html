@@ -1,0 +1,152 @@
+<a href="#main-content" class="skip-to-main-link">{{lang 'header.skip_to_main'}}</a>
+{{#if banners.top}}
+<div class="banners default-bc-banner" data-banner-location="top">
+    
+    {{#each (limit banners.top_metadata 1)}}
+    <div class="banner" data-event-type="promotion" data-entity-id="{{this.id}}" data-name="{{this.banner-name}}" data-position="{{this.location}}" data-banner-id="{{this.banner-name}}">
+        <div data-event-type="promotion-click">
+            {{{this.content}}}
+        </div>
+    </div>
+    {{/each}}
+</div>
+{{/if}}
+
+
+  
+<header class="header" role="banner">
+    
+    <div class="sk-bar banners">
+        <div class="aoc-container">
+
+        <div class="aoc-grid aoc-grid-3">
+            <div class="top-phone"><i class="fa-solid fa-phone" role="presentation"></i><a href="tel:18884552253">888.455.2253</a></div>
+
+            <div class="top-banner">
+                <span>{{{ theme_settings.sk_banner_text }}} {{{ theme_settings.sk_banner_text_two }}}</span>
+            </div>
+
+            <div class="top-gift-certificates">
+                <a href="/giftcertificates.php"><i class="fa-solid fa-gift" role="presentation"></i>Gift Certificates</a>
+            </div>
+        </div>
+
+    </div><!-- end .container -->
+    </div><!-- end .sk-bar -->
+    
+    <a href="#" class="mobileMenu-toggle" data-mobile-menu-toggle="menu">  
+        <span class="mobileMenu-toggleIcon">Toggle menu</span>
+    </a>
+
+    <div class="aoc-container">
+        <div class="aoc-flex main-header">
+            <div class="aoc-col logo">
+                {{#if page_type '===' 'default'}}
+                    <div class="header-logo header-logo--{{theme_settings.logo-position}}" style="font-size:11px">
+                        {{> components/common/store-logo}}
+                    </div>
+                {{else}}
+                    <div class="header-logo header-logo--{{theme_settings.logo-position}}" style="font-size:11px">
+                        {{> components/common/store-logo}}
+                    </div>
+                {{/if}}
+            </div>
+            <div class="aoc-col main-nav">
+                <div class="navPages-container" id="menu" data-menu>
+                    {{> components/common/navigation-menu}}
+                </div>
+            </div>
+            <div class="aoc-col user-nav">
+                <div class="navPages-container" id="menu" data-menu>
+                    {{> components/common/navigation}}
+                </div>
+            </div>
+        </div>
+    </div>
+    {{#if template_file '==' 'pages/cart'}}
+        <div class="free-shipping-banner">
+            {{#if cart.sub_total.value "<" 99}}
+                <span class="no-free-shipping-header">{{concat "You are $" (concat (toFixed (subtract 99 cart.sub_total.value) 2) " away from FREE Ground Shipping.")}}</span>
+            {{else}}
+                <span class="free-shipping-header">Congrats, you've qualified for free ground shipping!</span>
+            {{/if}}
+        </div>
+    {{/if}}
+    <script>
+        (function () {
+        // --- Config ---
+        const FREE_SHIPPING_THRESHOLD = 99; // dollars
+        const POLL_INTERVAL = 800;          // ms between cart checks
+
+        // --- Selector for the banner container ---
+        const BANNER_SELECTOR = '.free-shipping-banner';
+
+        // --- Render the banner based on live cart data ---
+        function renderBanner(cart) {
+            const banner = document.querySelector(BANNER_SELECTOR);
+            if (!banner) return;
+
+            const subtotal = cart.cartAmount ?? cart.baseAmount ?? 0;
+
+            if (subtotal < FREE_SHIPPING_THRESHOLD) {
+            const diff = (FREE_SHIPPING_THRESHOLD - subtotal).toFixed(2);
+            banner.innerHTML = `
+                <span class="no-free-shipping-header">
+                You are $${diff} away from FREE Ground Shipping.
+                </span>`;
+            } else {
+            banner.innerHTML = `
+                <span class="free-shipping-header">
+                Congrats, you've qualified for free ground shipping!
+                </span>`;
+            }
+        }
+
+        // --- Fetch current cart from BigCommerce Storefront API ---
+        async function fetchCart() {
+            const res = await fetch('/api/storefront/carts?include=lineItems.physicalItems', {
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' }
+            });
+            if (!res.ok) return null;
+            const data = await res.json();
+            return data[0] ?? null; // active cart or null
+        }
+
+        // --- Poll for quantity changes, re-render when detected ---
+        let lastQuantity = null;
+
+        async function checkCart() {
+            const cart = await fetchCart();
+            const quantity = cart
+            ? cart.lineItems.physicalItems.reduce((sum, i) => sum + i.quantity, 0)
+            : 0;
+
+            if (quantity !== lastQuantity) {
+            lastQuantity = quantity;
+            if (cart) renderBanner(cart.cartAmountExTax !== undefined
+                ? { cartAmount: cart.cartAmountExTax }   // use ex-tax if available
+                : cart
+            );
+            }
+        }
+
+        // --- Also hook into native BC cart events (AJAX add-to-cart) ---
+        document.addEventListener('cart-quantity-update', checkCart);  // custom BC event
+        document.addEventListener('bc-cart-item-add-remote-pdp', checkCart);
+
+        // --- Kick off polling (catches programmatic updates too) ---
+        setInterval(checkCart, POLL_INTERVAL);
+
+        // --- Run once on page load ---
+        checkCart();
+        })();
+    </script>
+    {{#if template_file '==' 'pages/product'}}
+        {{!--  {{> components/common/breadcrumbs}} --}}
+    {{/if}}
+    {{{region name="header_navigation_bottom--global"}}}
+</header>
+{{{region name="header_bottom--global"}}}  
+{{{region name="header_bottom"}}}  
+          

@@ -1,0 +1,116 @@
+{{#partial "page"}}
+
+{{!> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+
+{{inject 'breadcrumbs' breadcrumbs}}
+{{inject 'page' page}}
+
+<main class="page page-hero page-faq page-{{get 'pageid' (last breadcrumbs) }}" data-pageid="{{get 'pageid' (last breadcrumbs) }}">
+
+	<section>
+
+		<div class="page-header setBackground" data-background="{{cdn '/assets/img/bg-internal.jpg'}}">
+
+			<div class="color-overlay"></div>
+
+			<div class="page-title">
+
+				<h1 class="h1">The Stormy Kromer Custom Embroidery Program</h1>
+
+			</div>
+
+		</div>
+
+		<div class="page-content standard-content">
+
+			<div class="container w1280">
+
+				<p></p>
+
+				<div class="subhead-alt">Your design, our embroidery expertise – unlimited.</div>
+				<p>
+					We've stitched all fifty states. Even the really curvy ones. We've done cursive and print, upper case and lower. We've mastered the machines and are here to help. Give us your design idea and we'll see if we can make it work.
+				</p>
+
+				<div class="subhead-alt">The Fine Print:</div>
+				<ul>
+					<li>For caps with earbands: embroidery placed on band only</li>
+					<li>High-resolution artwork to be provided by customer</li>
+					<li>One-time digitizing fee of $75 (includes earband sample(s); hat samples provided upon request and for an additional fee)</li>
+					<li>Minimum order: 36 pieces</li>
+					<li>Please allow 2-4 weeks for digitizing and sampling</li>
+					<li>4 week lead time for production after logo is approved</li>
+					<li>Must be ordered by phone at 888-455-2253</li>
+					<li>Embroidery charges:</li>
+				</ul>
+
+				<div class="clearfix">
+					<table class="faqTables embroidery-pricing-table">
+						<thead>
+							<tr class="title center">
+								<th colspan="4">Embroidery Pricing</th>
+							</tr>
+							<tr>
+								<th>Quantity</th>
+								<th>Stitches</th>
+								<th>Price</th>
+								<th>Add'l per 1K stitches</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>36-71</td>
+								<td>up to 5000</td>
+								<td>$5.00</td>
+								<td>$0.50</td>
+							</tr>
+							<tr>
+								<td>72-143</td>
+								<td>up to 5000</td>
+								<td>$4.75</td>
+								<td>$0.45</td>
+							</tr>
+							<tr>
+								<td>144-499</td>
+								<td>up to 5000</td>
+								<td>$4.50</td>
+								<td>$0.45</td>
+							</tr>
+							<tr>
+								<td>500-999</td>
+								<td>up to 5000</td>
+								<td>$4.25</td>
+								<td>$0.40</td>
+							</tr>
+							<tr>
+								<td>1000+</td>
+								<td>up to 5000</td>
+								<td>$4.00</td>
+								<td>$0.40</td>
+							</tr>
+						</tbody>
+					</table>
+
+				</div>
+
+				<br>
+
+				<p>
+					<i>*The Stormy Kromer signature, other external marks and inside labels must remain on all products.</i><br>
+					<i>*Stormy Kromer reserves the right to refuse a project based on messaging and/or design.</i>
+				</p>
+		</div>
+
+	</div>
+</main>
+
+<style>
+    table.faqTables.embroidery-pricing-table thead > tr > th {
+        background-color: #767372 !important;
+        color: #ffffff;
+    }
+</style>
+
+{{/partial}}
+
+{{> layout/base}}

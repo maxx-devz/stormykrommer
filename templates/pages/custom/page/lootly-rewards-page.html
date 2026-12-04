@@ -1,0 +1,15 @@
+{{#partial "page"}}
+
+<main class="page page-hero page-{{get 'pageid' (last breadcrumbs) }}" data-pageid="{{get 'pageid' (last breadcrumbs) }}">
+        
+    <section>
+
+        <iframe id="lootly-rewards-page" src="https://lootly.io/rewards-page/v2/e6210e7e-827f-4200-8d0d-c1a262c8c4fb" style="min-height:2000px;" frameborder="0" width="100%" scrolling="no"></iframe>
+        <script src="https://lootly.io/js/widgets/rewards-page/v2/iframe-loader.js"></script>
+
+    </section>
+</main>
+
+{{/partial}}
+
+{{> layout/base}}

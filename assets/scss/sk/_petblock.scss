@@ -1,0 +1,39 @@
+section.pets {
+	margin-top: -400px;
+	padding: 400px 0 180px 0;
+	background-image: url(../img/bg-dogs.png);
+	background-repeat: no-repeat;
+	background-position: top center;
+
+	h2 {
+		color: #4B4F54;
+		margin: 0 0 10px 0;
+		text-transform: uppercase;
+		line-height: 1;
+	}
+
+	p {
+		max-width: 430px;
+		margin: auto;
+	}
+
+	p.last {
+		margin-bottom: 80px;
+	}
+
+	img {
+		margin-bottom: 60px;
+		box-shadow: 0px 0px 80px rgba(0, 0, 0, 0.3);
+	}
+
+	.subhead {
+		  font-size: 10px;
+
+      @include breakpoint("xlarge") {
+        font-size: fontSize("smaller");
+      }
+      @include breakpoint("xxlarge") {
+        font-size: fontSize("large");
+      }
+	}
+}

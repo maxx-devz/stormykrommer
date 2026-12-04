@@ -1,0 +1,396 @@
+.button {
+
+  //font-family: $fontFamily-links;
+  position: relative;
+  z-index: 95;
+  color: white;
+  text-transform: uppercase;
+  margin: 0px;
+  font-weight: bold;
+  background: #4a4c4c;
+  border-color: transparent;
+
+  &:focus {
+    background: #ad192e;
+  }
+
+    &.button--simple {
+        box-shadow: none;
+        background: none;
+        background: rgba(stencilColor("color-greyLight"), 0.7);
+        color: stencilColor("color-primary");
+        border-color: transparent;
+        &:hover {
+            background: stencilColor("color-greyLight");
+            color: stencilColor("color-textLink");
+        }
+    }
+
+}
+
+.button--full {
+
+  width: 100%;
+  max-width: 100%;
+  height: 60px;
+  position: relative;
+  display: block;
+  float: none;
+  z-index: 85;
+  background: #4a4c4c;
+  border-color: transparent;
+
+  &:hover {
+
+    background: #ad192e;
+
+  }
+
+}
+
+.button--small {
+
+  padding: 10px 15px;
+  vertical-align: middle;
+  font-size: fontSize("tiny");
+  font-weight: $fontWeight-bold;
+  background: #4a4c4c;
+  color: white;
+  border-color: transparent;
+
+  &:hover {
+
+    background: #ad192e;
+    color: white;
+
+  }
+
+}
+
+.button--large {
+  padding: 15px 0px;
+  vertical-align: middle;
+  font-size: 14px;
+  font-weight: $fontWeight-bold;
+  max-width: 200px;
+  min-width: 200px;
+  @include breakpoint("small") {
+    max-width: 260px;
+    min-width: 260px;
+    padding: 30px 0px;  
+    font-size: 16px;
+  }
+}
+
+.button--medium {
+  height: 45px;
+}
+
+.button--center {
+
+  margin-left: auto;
+  margin-right: auto;
+
+}
+
+.button--text, a.button--text {
+
+  text-transform: uppercase;
+  font-size: fontSize("small");
+  font-weight: bold;
+  background: none;
+  outline: 0;
+  border: none;
+  text-decoration: none;
+
+  &.button--text-small {
+
+    font-size: fontSize("tiny");
+
+  }
+
+}
+
+.button--text-black {
+
+  color: stencilColor("color-textBase");
+
+  &:hover {
+
+    color: stencilColor("color-secondary");
+
+  }
+
+}
+
+.button--text-red {
+
+  color: stencilColor("color-secondary");
+
+  &:hover {
+
+    color: stencilColor("color-textBase");
+
+  }
+
+}
+
+.form-action-button {
+
+  width: 100%;
+  max-width: 100%;
+  height: 60px;
+  position: relative;
+  display: block;
+  float: none;
+  z-index: 85;
+  cursor: pointer;
+
+  .button--strip {
+
+    width: 100%;
+    height: 60px;
+    background: none;
+    border: none;
+    outline: 0;
+    //font-family: $fontFamily-links;
+    position: relative;
+    z-index: 95;
+    color: white;
+    text-transform: uppercase;
+    position: absolute;
+    background: #bd1e2e;
+    font-weight: bold;
+    top: 0px;
+    left: 0px;
+    transition: all 300ms;
+
+    &:hover {
+      background: #b50b1c;
+    }
+
+  }
+
+}
+
+.button--incre {
+  background: transparent;
+  outline: 0;
+  border: none;
+  padding: 0px;
+  font-size: 18px;
+  font-weight: $fontWeight-normal;
+  //font-family: $fontFamily-links;
+  display: inline-block;
+  height: 18px;
+  vertical-align: middle;
+}
+
+.button--decrease {margin-top: -7px; margin-right: 1px;}
+
+.button--increase {margin-top: -5px;}
+
+.button--video {
+
+  text-decoration: none;
+  color: white;
+  font-family: $fontFamily-serif;
+  font-weight: $fontWeight-normal;
+  font-size: 24px;
+  -webkit-transition: opacity 500ms ease;
+  -moz-transition: opacity 500ms ease;
+  -ms-transition: opacity 500ms ease;
+  -o-transition: opacity 500ms ease;
+  transition: opacity 500ms ease;
+  z-index: 95;
+  position: relative;
+  text-align: center;
+
+  &:hover {
+
+    color: white;
+    opacity: .65;
+
+
+    .button--circle {background: rgba(255,255,255, .65);}
+
+    .button--circle span {opacity: 1;}
+
+  }
+
+}
+
+.button--play {
+
+  width: 290px;
+  height: 80px;
+  display: block;
+
+  span {display: inline-block;}
+
+}
+
+.button--circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 100%;
+  background: rgba(255,255,255, 0.3);
+  display: inline-block;
+  margin: 0px 10px 0px 10px;
+  line-height: 80px;
+  position: relative;
+  -webkit-transition: background 500ms ease;
+  -moz-transition: background 500ms ease;
+  -ms-transition: background 500ms ease;
+  -o-transition: background 500ms ease;
+  transition: background 500ms ease;
+
+  .icon-play {
+
+    width: 20px;
+    height: 20px;
+    fill: white;
+    text-align: center;
+    margin-right: -10px;
+
+  }
+
+  span {
+    display: block;
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    margin-top: 10px;
+    margin-left: 10px;
+    background: stencilColor("button--primary-backgroundColor") url(../img/text-black.png) repeat;
+    border-radius: 100%;
+    color: white;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+}
+
+.button--video-large {
+
+  text-decoration: none;
+  -webkit-transition: opacity 500ms ease;
+  -moz-transition: opacity 500ms ease;
+  -ms-transition: opacity 500ms ease;
+  -o-transition: opacity 500ms ease;
+  transition: opacity 500ms ease;
+  z-index: 95;
+  position: relative;
+  text-align: center;
+  margin: 0 auto;
+  display: block;
+  width: 110px;
+  height: 110px;
+
+  &:hover {
+
+    color: white;
+    opacity: .70;
+
+
+    .button--circle {
+      background: rgba(255,255,255, .65);
+    }
+
+    .button--circle span {opacity: 1;}
+
+  }
+
+  .dashed-rect {
+
+    width: 50px;
+    height: 50px;
+    border-radius: 100%;
+    display: block;
+    border: dashed 2px #761e26;
+    margin: auto;
+    position: absolute;
+    z-index: 100;
+    left: 30px;
+    top: 15px;
+    opacity: .8;
+    
+    @include breakpoint("xxsmall") {
+        
+      width: 70px;
+      height: 70px;
+      left: 30px;
+      top: 20px;
+
+    }
+
+  }
+
+}
+
+.button--play {
+
+  width: 110px;
+  height: 110px;
+  display: block;
+
+}
+
+.button--circle-large {
+  width: 80px;
+  height: 80px;
+  border-radius: 100%;
+  background: rgba(255,255,255, 0.3);
+  display: inline-block;
+  margin: 0px 10px 0px 10px;
+  line-height: 80px;
+  position: relative;
+  -webkit-transition: background 500ms ease;
+  -moz-transition: background 500ms ease;
+  -ms-transition: background 500ms ease;
+  -o-transition: background 500ms ease;
+  transition: background 500ms ease;
+
+  @include breakpoint("xxsmall") {
+  
+    width: 110px;
+    height: 110px;
+
+  }
+  
+  .icon-play {
+
+    width: 20px;
+    height: 20px;
+    fill: white;
+    text-align: center;
+    margin-right: -10px;
+
+  }
+
+  span {
+    display: block;
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    margin-top: 10px;
+    margin-left: 10px;
+    background: stencilColor("button--primary-backgroundColor") url(../img/text-black.png) repeat;
+    border-radius: 100%;
+    color: white;
+    font-size: 12px;
+    text-transform: uppercase;
+
+    @include breakpoint("xxsmall") {
+      
+      width: 90px;
+      height: 90px;
+      line-height: 90px;
+      margin-top: 10px;
+      margin-left: 10px
+
+    }
+
+  }
+
+}

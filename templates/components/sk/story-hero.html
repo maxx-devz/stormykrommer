@@ -1,0 +1,56 @@
+<section class="sk-timeline-hero setBackground" data-background="{{cdn '/assets/img/bg-story-hero-small.jpg'}}">
+
+	<div class="container w900">
+
+	    <div class="title-line-block title-medium">
+	        <h1 class="h1 text-uppercase black-type-grunge">A History of Craftsmanship</h1>
+	        <div class="divider"></div>
+	        <div class="title-line-block-image">
+		    		<div class="year-est">
+			    		<span class="subhead">Est</span>
+			    		<span class="text">1903</span>
+		    		</div>
+		    </div>
+	    </div>
+	    <p>Cut & Sewn in the USA</p>
+
+        <a href="#" data-reveal-id="modal-story" class="button--video-large" aria-label="Play video: The Truth Behind the Legend"><div class="button--circle-large"><span><svg class="icon icon-play" aria-hidden="true" focusable="false"><use xlink:href="#icon-play-solid"></use></svg></span></div><div class="dashed-rect"></div></a>
+
+	</div>
+
+    <div class="super-text">1903</div>
+
+</section>
+
+<div id="modal-story" class="modal modal--large modal--video" data-reveal>
+    <a href="#" class="modal-close" aria-label="{{lang 'common.close'}}" role="button">
+        <span aria-hidden="true">&#215;</span>
+    </a>
+    <div class="modal-content">
+		<!-- <iframe src="https://player.vimeo.com/video/105241050" width="640" height="480" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe> -->
+		<iframe width="640" height="480" src="https://www.youtube.com/embed/SRKtssB6S88?cc_load_policy=1&cc_lang_pref=en"  title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="loadingOverlay"></div>
+</div>  
+
+<style>
+	@media (max-width: 1090px) {
+		#modal-story .modal-content iframe {
+			height: 600px;
+		}
+	}
+	@media (max-width: 800px) {
+		#modal-story .modal-content iframe {
+			height: 500px;
+		}
+	}
+	@media (max-width: 600px) {
+		.modal--video .modal-content{
+			height: 350px;
+		}
+		#modal-story .modal-content iframe {
+			height: 350px;
+		}
+	}
+</style>
+ 

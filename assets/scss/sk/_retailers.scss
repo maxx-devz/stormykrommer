@@ -1,0 +1,217 @@
+// Handle the reatiler finder map
+
+.page.page-5 {
+    padding: 0;
+    margin: 0;
+}
+
+#retailerMap, .retailers {
+    height: calc(100vh - 129px);
+}
+
+#retailerMap {
+    width: calc(100% - 500px);
+    float: left;
+    @media screen and (max-width: 1110px) {
+        width: calc(100% - 320px);
+    }
+    @media screen and (max-width: 650px) {
+        width: 100%;
+        float: none;
+        height: 150px;
+    }
+}
+
+#pac-input {
+    width:100%;
+    padding:10px;
+    font-size:14px;
+    margin-bottom: 30px;
+}
+
+.retailers {
+    padding: 30px;
+    float: right;
+    width: calc(500px);
+    overflow: scroll;
+    font-family: $fontFamily-sans;
+    background: #f9f9f8;
+    box-shadow: 1px 2px 25px -4px rgba(0,0,0,.1);
+    position: relative;
+
+    a {
+        text-decoration: none;
+        &:hover { text-decoration: underline; }
+    }
+
+    p {
+        padding: 0;
+        width: 100%;
+        line-height: 1.2em;
+        margin: 0 0 1em 0;
+        padding: 0;
+        min-height: 0;
+        display: block;
+        font-family: $fontFamily-sans;
+    }
+
+    ul {
+        @include clearfix;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        li {
+            width: 50%;
+            float: left;
+            padding-right: 20px;
+            margin-bottom: 30px;
+        }
+        p {
+            font-size: 14px;
+            &:last-of-type { margin-bottom: 0; }
+        }
+    }
+    h2 {
+        font-size: 20px;
+        margin: 0 0 1em 0;
+    }
+    h4 {
+        margin: 0 0 1em 0;
+        text-transform: none;
+        cursor: pointer;
+        &:hover {
+            color: stencilColor("color-textLink");
+        }
+    }
+    .distance {
+        font-weight: bold;
+        color: stencilColor("color-textSecondary");
+    }
+
+    .location {
+        @include clearfix;
+        text-align: left;
+        margin-bottom: 30px;
+        border: dashed 1px #c2c1c0;
+        display: none;
+        .left {
+            width: 100px;
+            float: left;
+            background: url('../img/map/pin-orange-large.png');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 50px;
+        }
+        .right {
+            width: calc(100% - 100px);
+            float: right;
+            border-left: dashed 1px #c2c1c0;
+            padding: 20px 0 20px 20px;
+            text-align: left;
+            p:last-of-type { margin-bottom: 0; }
+        }
+        p:last-of-type {}
+    }
+
+    .nearby {
+        font-family: $fontFamily-sans;
+        margin-bottom: 30px;
+        font-size: 18px;
+    }
+
+    @media screen and (max-width: 1110px) {
+        padding: 20px;
+        width: calc(320px);
+        ul {
+            li {
+                width: 100%;
+                float: none;
+                margin-bottom: 20px;
+            }
+        }
+    }
+
+    @media screen and (max-width: 650px) {
+        height: auto;
+        width: 100%;
+        float: none;
+        overflow: auto;
+    }
+
+}
+
+.retailers .online {
+
+    h2 {
+        margin: 0;
+        text-align: center;
+    }
+
+    ul {
+        margin: 2em 0;
+        li {
+            float: none;
+            font-size: 20px;
+            text-align: center;
+            padding: 0;
+            width: 100%;
+            margin-bottom: 1em;
+        }
+        li.hasImage {
+            //@include ratio(3, 1);
+            padding: 0;
+            margin: 0;
+            float: left;
+            width: 50%;
+            a {
+                display: block;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translateY(-50%) translateX(-50%);
+            }
+            img {
+                display: block;
+            }
+        }
+        li.jays img { width: 90%; }
+        li.murdochs img { width: 80%; }
+    }
+
+}
+
+.retailers {
+    #facetedSearch .accordion {
+        margin: 0 0 30px 0;
+        .accordion-block {
+            width: 50%;
+            margin: 0;
+            float: left;
+            &:last-child .accordion-navigation {
+                border-bottom-width: 1px;
+                border-left: none;
+            }
+        }
+        .accordion-navigation {
+            padding: 14px 14px 13px 14px;
+        }
+        .accordion-title {
+            font-size: 13px;
+        }
+        .accordion-indicator {
+            margin-top: 10px;
+        }
+    }
+    #facetedSearch {
+        max-width: 100%;
+        @include breakpoint("xxsmall") {
+            max-width: 100%;
+        }
+        @media screen and (min-width: 980px) {
+            max-width: 100%;
+        }
+        @media screen and (min-width: 1240px) {
+            max-width: 100%;
+        }
+    }
+}

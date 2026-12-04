@@ -1,0 +1,86 @@
+---
+product:
+    videos:
+        limit: {{theme_settings.productpage_videos_count}}
+    reviews:
+        limit: {{theme_settings.productpage_reviews_count}}
+    related_products:
+        limit: {{theme_settings.productpage_related_products_count}}
+    similar_by_views:
+        limit: {{theme_settings.productpage_similar_by_views_count}}
+gql: "query productById($productId: Int!) {
+  site {
+    product(entityId: $productId) {
+      categories{
+        edges{
+          node{
+            entityId
+          }
+        }
+      }
+     
+    }
+  }
+}"
+---
+{{#partial "page"}}
+
+    {{#each product.shipping_messages}}
+        {{> components/common/alert/alert-info message}}
+    {{/each}}
+
+
+    <div itemscope itemtype="http://schema.org/Product">
+        {{> components/products/usp}}  
+        {{> components/products/product-view schema=true}}
+
+        {{{region name="product_below_content"}}}
+
+        {{#all settings.show_product_reviews theme_settings.show_product_reviews}}
+            {{> components/products/reviews reviews=product.reviews product=product urls=urls}}
+        {{/all}}
+
+        <!-- THIS -->
+        {{#if product.related_products}}
+            <section class="aoc-section product-relate-carousel-dekstop" id="related-products">
+            <h2 class="text-center black-text strong-h mb-15">MORE FROM THIS COLLECTION</h2>
+            {{> components/products/carousel products=product.related_products columns=4 list="Related Products"}}
+            </section>
+        {{/if}}
+
+        {{> components/sk/sizing/apparel-womens}}
+
+    </div>
+
+    {{> components/products/schema}}
+     <script>
+                document.addEventListener('DOMContentLoaded',function(){ 
+                    var stock = BCData.product_attributes.instock;
+                    if(stock == true){
+                        var elem = document.querySelector('#bcdata-instock');
+                        elem.style.display = "flex";
+                    }
+            
+                    var productCategoryIds = [
+                        {{#each gql.data.site.product.categories.edges}}
+                        {{this.node.entityId}}{{#unless @last}},{{/unless}}
+                        {{/each}}
+                    ];
+        
+                     var matchedId = productCategoryIds.find(id => couponByCategory[id]);
+                    if (matchedId) {
+                        var couponText = couponByCategory[matchedId];
+                        var text = couponText.split("|");
+                        var blurb_tag = document.querySelector('.blurb-tag');
+                        var l_tag = document.querySelector('.l-tag');
+                        blurb_tag.textContent = text[0];
+                        l_tag.textContent = text[1];
+         
+                    }else{
+                        const c = document.querySelector('.container-anniversary-sale');
+                        c.remove();
+                    }
+                });
+        </script>
+{{/partial}}
+{{> layout/listing-base}}

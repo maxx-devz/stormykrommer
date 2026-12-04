@@ -1,0 +1,95 @@
+{{#partial "page"}}
+
+<main class="landing-page-2022 page-{{get 'pageid' (last breadcrumbs) }} newArrivals-pb-page" data-pageid="{{get 'pageid' (last breadcrumbs) }}">
+
+  <section class="landing-hero-2022">
+
+    <div class="content-wrapper">
+
+        {{{region name="na_hero_content"}}}
+
+    </div>
+
+    <figure class="image">
+      <a href="{{ theme_settings.sk_na_hero_link }}"><img src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_na_hero_img }}" alt="{{ theme_settings.sk_na_hero_alt }}" /></a>
+      <span class="frame"></span>
+    </figure>
+
+  </section>
+
+  <section class="landing-three-col-2022">
+  <div class="container w1570">
+    <div class="introduction w860 text-center">
+
+        {{{region name="na_categ_cards_heading"}}}
+
+    </div>
+    <div class="three-col">
+    <a href="{{ theme_settings.sk_na_categ_link1 }}" class="card-col">
+        <img src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_na_categ_img1 }}" alt="{{ theme_settings.sk_na_categ_alt1 }}" />
+        {{{region name="na_categ_card1_content"}}}
+      </a>
+      <a href="{{ theme_settings.sk_na_categ_link2 }}" class="card-col">
+        <img src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_na_categ_img2 }}" alt="{{ theme_settings.sk_na_categ_alt2 }}" />
+        {{{region name="na_categ_card2_content"}}}
+      </a>
+      <a href="{{ theme_settings.sk_na_categ_link3 }}" class="card-col">
+        <img src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_na_categ_img3 }}" alt="{{ theme_settings.sk_na_categ_alt3 }}" />
+        {{{region name="na_categ_card3_content"}}}
+      </a>
+    </div>
+  </div>
+  </section>
+
+  <section class="landing-feature-2022" style="background-image: url({{cdn '/assets/img/fall-winter-landing/landing-texture.png'}});">
+
+    <figure class="image">
+      <a href="{{ theme_settings.sk_na_hero_btm_link }}"><img src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_na_hero_btm_img }}" alt="{{ theme_settings.sk_na_hero_btm_alt }}" /></a>
+      <span class="frame"></span>
+    </figure>
+
+    <div class="content-wrapper">
+
+        {{{region name="na_hero_bottom_content"}}}
+
+    </div>
+
+  </section>
+
+  <div class="landing-four-col-2022">
+      <div class="container w1570">
+        <div class="introduction w860 text-center">
+          <h2>Cold Weather Classics</h2> 
+          <span class="line"></span>
+        </div>
+      </div>
+      <div class="category-lander">
+        <div class="container w1280">
+            <ul class="productGridtwo">
+                <li class="product">
+                    {{{region name="na_featured_card1_content"}}}
+                </li>
+                
+                <li class="product">
+                    {{{region name="na_featured_card2_content"}}}
+                </li>
+                
+                <li class="product">
+                    {{{region name="na_featured_card3_content"}}}
+                </li>
+                
+                <li class="product">
+                    {{{region name="na_featured_card4_content"}}} 
+                </li>
+                
+            </ul>
+        </div>
+  </div>
+</div>
+
+
+</main>
+
+{{/partial}}
+
+{{> layout/base}}

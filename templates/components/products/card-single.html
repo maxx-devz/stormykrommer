@@ -1,0 +1,67 @@
+{{#if product.id }}
+<li class="product">
+    <a href="{{product.url}}">
+
+        <article class="card " data-pid="{{product.id}}">
+
+            <figure class="card-figure">
+                {{#each product.custom_fields}}
+                    {{#if name '==' 'Status'}}
+                        <div class="badge badge-status badge-{{dashcase (toLowerCase value)}}"><span>{{value}}</span></div>
+                    {{/if}}
+                {{/each}}
+                <img  class="card-image lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}" data-src="{{getImage product.main_image 'productgallery_size' (cdn theme_settings.default_image_product)}}" alt="{{product.main_image.alt}}" title="{{product.main_image.alt}}">
+            </figure>
+
+            <ul class="swatch-options">
+                {{#each product.options}}
+                    {{#forEach (limit this.values 4)}}
+
+                        {{#if image}}
+
+                            {{#if index '==' 4}}
+                            <li>
+                                <span class="form-option-swatch">
+                                    <span class="form-option-variant form-option-variant--pattern form-option-variant--more" >
+                                        <span class="plus">+</span>
+                                    </span>
+                                </span>
+                            </li>
+                            {{else}}
+                            <li>
+                                <span class="form-option-swatch">
+                                    <span class='form-option-variant form-option-variant--pattern' title="{{this.label}}" style="background-image: url('{{getImage image "swatch_option_size"}}');"></span>
+                                </span>
+                            </li>
+                            {{/if}}
+
+                        {{/if}}
+
+                    {{/forEach}}
+                {{/each}}
+            </ul>
+
+            <div class="card-body">
+
+                <div class="styles-available"></div>
+
+                <h4 class="card-title">
+                    {{product.title}}
+                </h4>
+
+                <div class="card-text" data-test-info-type="price">
+                    {{#or customer (if theme_settings.restrict_to_login '!==' true)}}
+                        {{> components/products/price price=price}}
+                    {{else}}
+                        {{> components/common/login-for-pricing}}
+                    {{/or}}
+                </div>
+            </div>
+
+        </article>
+
+        <div class="dashed-rect"></div>
+
+    </a>
+</li>
+{{/if}}

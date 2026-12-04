@@ -1,0 +1,25 @@
+{{#if settings.request.absolute_path '===' '/'}}
+    <div class="body home-body {{#if page_type '==' 'category'}} category {{/if}}" id="main-content" data-currency-code="{{currency_selector.active_currency_code}}">
+{{else}}
+    {{#or (if settings.request.absolute_path '===' '/our-story/') (if settings.request.absolute_path '===' '/know-your-cap-size/') (if settings.request.absolute_path '===' '/register-your-cap/') (if settings.request.absolute_path '===' '/contact-us/') (if settings.request.absolute_path '===' '/shipping-returns/') (if settings.request.absolute_path '===' '/retail-finder/') (if settings.request.absolute_path '===' '/custom-cap/') (if settings.request.absolute_path '===' '/factory-tour/') (if settings.request.absolute_path '===' '/faq/') (if settings.request.absolute_path '===' '/stormy-kromer-pet/') (if settings.request.absolute_path '===' '/corporatesales') (if settings.request.absolute_path '===' '/newarrivals/') (if settings.request.absolute_path '===' '/embroidery-program/') (if settings.request.absolute_path '===' '/holiday-shopping-guide/') }}
+        <div class="body custom-innerpage-body" id="main-content" data-currency-code="{{currency_selector.active_currency_code}}">
+    {{else}}
+        <div class="body default-body {{#if page_type '==' 'category'}} category {{/if}}" id="main-content" data-currency-code="{{currency_selector.active_currency_code}}">
+    {{/or}}
+{{/if}}
+
+        {{#block "hero"}} {{/block}}
+        {{#or (if settings.request.absolute_path '===' '/') (if settings.request.absolute_path '===' '/our-story/') (if settings.request.absolute_path '===' '/know-your-cap-size/') (if settings.request.absolute_path '===' '/register-your-cap-size/') (if settings.request.absolute_path '===' '/contact-us/') (if settings.request.absolute_path '===' '/shipping-returns/') (if settings.request.absolute_path '===' '/factory-tour/') }}
+            {{#block "page"}} {{/block}}
+        {{else}}
+        <!--
+            <div class="aoc-container">
+                -->
+                {{#block "page"}} {{/block}}
+                <!--
+            </div>
+        -->
+        {{/or}}
+        {{> components/common/modal/modal}}
+        {{> components/common/alert/alert-modal}}  
+    </div>

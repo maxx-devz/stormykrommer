@@ -1,0 +1,81 @@
+{{#partial "page"}}
+{{#if settings.show_wishlist}}
+<section class="page your-account account-page setBackground" data-background="{{cdn '/assets/img/bg-account-pages.jpg'}}">
+
+    <div class="page-header">
+
+        <div class="page-title">
+
+            {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+
+       		<h2 class="h1">{{lang 'account.wishlists.heading' }}</h2>
+
+        </div>
+
+    </div>
+
+    <div class="aoc-container">
+
+        <div class="content">
+
+            <button class="account-toggle">Account Menu <svg class="icon icon-caret-down"><use xlink:href="#icon-caret-down"></use></svg></button>
+
+            <div class="nav-account">
+
+                {{> components/account/navigation account_page='wishlists'}}
+
+            </div>
+
+            <div class="account-content-wrapper">
+
+                <div class="account">
+
+                    {{#if forms.address.error}}
+                        {{> components/common/alert/alert-error forms.address.error}}
+                    {{/if}}
+
+                    <div class="account-body">
+
+            			{{> components/account/wishlist-list}}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+    ol.breadcrumbs {
+        text-align: center;
+    }
+    .login-row {
+        margin-top: 1rem;
+    }
+    .login-form {
+        margin-top: 0;
+    }
+    div.default-body {
+        padding-bottom: 0;
+    }
+    section.page.account-page.setBackground {
+        padding: 5rem 0;
+    }
+    a.button--text.button--text-red {
+        color: #AD1A2E;
+        font-size: 16px;
+        font-weight: 600;
+    }
+    a.button--text.button--text-red:hover {
+        color: #931627;
+    }
+</style>
+
+{{/if}}
+{{/partial}}
+{{> layout/base}}

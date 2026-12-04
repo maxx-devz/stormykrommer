@@ -1,0 +1,130 @@
+
+/*The Original Cap*/
+
+.product-feature {
+
+  background-position: bottom center;
+  padding: 80px 0px 30px 0px;
+  background-repeat: no-repeat;
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  background-size: cover;
+  position: relative;
+
+  @include breakpoint("large") {
+    padding: 130px 0px;
+  }
+
+  .icon-sk-sig {
+
+    width: 90%;
+    position: absolute;
+    left: 50%;
+    margin-left: -45%;
+    z-index: 85;
+    fill: #e1ddd9;
+    top: 30px;
+    height: 190px;
+
+    @include breakpoint("small") {
+      width: 1100px;
+      top: 70px;
+      margin-left: -580px;
+      height: 250px;
+    }
+  
+  }
+
+  .title-medium h3 {
+    width: 200px;
+    @media (min-width: 600px) {
+      width: 450px;
+    }
+  }
+
+  .container {
+
+    position: relative;
+    z-index: 90;
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    @include breakpoint("small") {
+        text-align: left;
+    }
+
+  }
+
+  figure {
+
+    margin: 0px auto 40px auto;
+
+    .swatch-options {
+
+      text-align: center;
+      margin-top: 40px;
+
+    }
+
+    img {
+
+      width: 100%;
+
+    }
+
+  }
+
+  .title-line-block {
+
+    margin-bottom: 40px;
+
+  }
+
+  p {
+    text-align: left;
+    margin-bottom: 40px;
+  }
+
+  .price {
+
+    display: block;
+    margin-left: 0px;
+    color: $color-primary;
+    vertical-align: middle;
+    margin-top: 24px;
+
+    p { text-align: center; }
+
+    @include breakpoint("xsmall") {
+
+      display: inline-block;
+      margin-left: 30px;
+      margin-top: 40px;
+
+    }
+
+    p {
+
+      text-transform: uppercase;
+      font-size: fontSize("large");
+      font-weight: $fontWeight-bold;
+      //font-family: $fontFamily-titles;
+
+    }
+
+    strike {
+
+     font-weight: $fontWeight-normal;
+     
+    }
+
+    span {
+
+      color: $color-secondary;
+      margin-left: 5px;
+
+    }
+
+  }
+}

@@ -1,0 +1,46 @@
+<section class="category-feature">
+
+	<div class="container w560">
+
+	    <div class="title-line-block title-small">
+	    	
+	    	<div class="text">
+
+		    <h3 class="h1 text-uppercase black-type-grunge">
+					{{ theme_settings.sk_category_featured_header_one }}
+				</h3>
+				
+			</div>
+
+	    	<div class="divider"></div>
+
+	    	<div class="title-line-block-image">
+
+				{{#startsWith "icon" theme_settings.sk_category_featured_header_icon}}
+					<svg class="icon icon-camp-fire">
+						<use xlink:href="#{{ theme_settings.sk_category_featured_header_icon }}"></use>
+					</svg>
+				{{else}}
+					<div class="year">
+						{{ theme_settings.sk_category_featured_header_icon }}
+					</div>
+				{{/startsWith}}
+
+	    	</div>
+
+	    </div>
+
+    </div>
+
+    <div class="container w1280">
+
+	    <ul class="productGrid"></ul>
+
+	    <a href="{{ theme_settings.sk_category_featured_button_link }}" class="button button--center button--primary button--large">
+			{{ theme_settings.sk_category_featured_button }}
+			<span class="dashed-rect-btn"></span>
+		</a>
+		
+    </div>
+
+</section>

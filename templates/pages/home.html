@@ -1,0 +1,372 @@
+---
+products:
+    new:
+        limit: {{theme_settings.homepage_new_products_count}}
+    featured:
+        limit: {{theme_settings.homepage_featured_products_count}}
+    top_sellers:
+        limit: {{theme_settings.homepage_top_products_count}}
+    carousel: {{theme_settings.homepage_show_carousel}}
+    blog:
+        recent_posts:
+            limit: {{theme_settings.homepage_blog_posts_count}}
+---
+{{#partial "hero"}}
+    <section test class="aoc-banner-section" id="homepage-banner" style="background-image: url('https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_home_banner_img }}');">
+        <div class="aoc-full-container">
+            <div class="aoc-banner-contents" aria-label="hero banner content">
+                <span tabindex="0">{{ theme_settings.sk_home_banner_text_h2 }}</span>
+                <h1>{{ theme_settings.sk_home_banner_text_h1 }}</h1>
+                <a title="banner button" href="{{ theme_settings.sk_home_banner_button_link }}">
+                    <button class="aoc-btn aoc-btn-white">{{ theme_settings.sk_home_banner_button_text }}</button>
+                </a>
+            </div>
+        </div>
+    </section>
+{{/partial}}
+
+{{#partial "page"}}
+
+    {{#each shipping_messages}}
+        {{> components/common/alert/alert-info message}}  
+    {{/each}}
+
+    <!--{{settings.storefront_api.token}}-->
+
+    <script>
+        
+        
+    </script>  
+
+    <section class="aoc-section" id="valueprops-section">
+        <div class="aoc-container">
+            <div class="aoc-grid aoc-grid-3">
+                <div class="aoc-col">
+                    <div class="aoc-flex">
+                        <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="{{cdn 'img/aoc-files/icons/thread-icon.png'}}" alt="thread icon" title="thread icon">
+                        <span>{{ theme_settings.sk_value_prop_text_1 }}</span>
+                        <!--<span>{{{region name="value_props_text_1"}}}</span>-->
+                    </div>
+                </div>
+                <div class="aoc-col">
+                    <div class="aoc-flex">
+                        <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="{{cdn 'img/aoc-files/icons/cap-icon.png'}}" alt="cap icon" title="cap icon">
+                        <span>{{ theme_settings.sk_value_prop_text_2 }}</span>
+                        <!--<span>{{{region name="value_props_text_2"}}}</span>-->
+                    </div>
+                </div>
+                <div class="aoc-col">
+                    <div class="aoc-flex">
+                        <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="{{cdn 'img/aoc-files/icons/family-icon.png'}}" alt="family icon" title="family icon">
+                        <span>{{ theme_settings.sk_value_prop_text_3 }}</span>
+                        <!--<span>{{{region name="value_props_text_3"}}}</span>-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="aoc-section" id="featuredCollections-section">
+        <div class="aoc-container">
+            <div class="aoc-flex">
+                <div class="aoc-col aoc-col-main">
+                    <a title="{{ theme_settings.sk_feat_img_1_title }} link" href="{{ theme_settings.sk_feat_img_1_link }}" class="hvr-img">
+                        <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_feat_img_1 }}" alt="{{ theme_settings.sk_feat_img_1_title }} collection" title="{{ theme_settings.sk_feat_img_1_title }}">
+                        
+                        <div class="ftCollection-contents">
+                            <span class="blurb-span">STORMY KROMER®</span>
+                            <h2>{{ theme_settings.sk_feat_img_1_title }}</h2>
+                            <span class="a-underlined">SHOP NOW</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="aoc-col aoc-col-main">
+                    <div class="aoc-flex">
+                        <div class="aoc-col">
+                            <a title="{{ theme_settings.sk_feat_img_2_title }} link" href="{{ theme_settings.sk_feat_img_2_link }}" class="hvr-img">
+                                <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_feat_img_2 }}" alt="{{ theme_settings.sk_feat_img_2_title }} collection" title="{{ theme_settings.sk_feat_img_2_title }}">
+                                
+                                <div class="ftCollection-contents">
+                                    <h2>{{ theme_settings.sk_feat_img_2_title }}</h2>
+                                    <span class="a-underlined">SHOP NOW</span>
+                                </div>
+                            </a>
+                        </div>
+        
+                        <div class="aoc-col">
+                            <a title="{{ theme_settings.sk_feat_img_3_title }} link" href="{{ theme_settings.sk_feat_img_3_link }}" class="hvr-img">
+                                <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_feat_img_3 }}" alt="{{ theme_settings.sk_feat_img_3_title }} collection" title="{{ theme_settings.sk_feat_img_3_title }}">
+                                
+                                <div class="ftCollection-contents">
+                                    <h2>{{ theme_settings.sk_feat_img_3_title }}</h2>
+                                    <span class="a-underlined">SHOP NOW</span>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="aoc-col">
+                            <a title="{{ theme_settings.sk_feat_img_4_title }} link" href="{{ theme_settings.sk_feat_img_4_link }}" class="hvr-img">
+                                <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_feat_img_4 }}" alt="{{ theme_settings.sk_feat_img_4_title }} collection" title="{{ theme_settings.sk_feat_img_4_title }}">
+                                
+                                <div class="ftCollection-contents">
+                                    <h2>{{ theme_settings.sk_feat_img_4_title }}</h2>
+                                    <span class="a-underlined">SHOP NOW</span>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="aoc-col">
+                            <a title="{{ theme_settings.sk_feat_img_5_title }} link" href="{{ theme_settings.sk_feat_img_5_link }}" class="hvr-img">
+                                <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_feat_img_5 }}" alt="{{ theme_settings.sk_feat_img_5_title }} collection" title="{{ theme_settings.sk_feat_img_5_title }}">
+                                
+                                <div class="ftCollection-contents">
+                                    <h2>{{ theme_settings.sk_feat_img_5_title }}</h2>
+                                    <span class="a-underlined">SHOP NOW</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{#if products.featured}}
+        <section class="aoc-section aoc-section-spacing" id="bestSeller-section">
+            <div class="aoc-container">
+                <h2 class="text-center black-text strong-h mb-15">OUR BESTSELLERS</h2>
+                {{> components/products/carousel products=products.featured columns=4}}
+            </div>
+        </section>
+    {{/if}}
+
+    <section class="aoc-section aoc-section-spacing" id="otherCollections-section">
+        <div class="aoc-container">
+            <div class="aoc-grid aoc-grid-3">
+                <div class="aoc-col">
+                    <a title="{{ theme_settings.sk_feat_img_6_title }} link" href="{{ theme_settings.sk_feat_img_6_link }}" class="hvr-img">
+                        <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_feat_img_6 }}" alt="{{ theme_settings.sk_feat_img_6_title }} collection" title="{{ theme_settings.sk_feat_img_6_title }}">
+                        
+                        <div class="otherCollection-contents">
+                            <h2>{{ theme_settings.sk_feat_img_6_title }}</h2>
+                            <span class="a-underlined">SHOP NOW</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="aoc-col">
+                    <a title="{{ theme_settings.sk_feat_img_7_title }} link" href="{{ theme_settings.sk_feat_img_7_link }}" class="hvr-img">
+                        <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_feat_img_7 }}" alt="{{ theme_settings.sk_feat_img_7_title }} collection" title="{{ theme_settings.sk_feat_img_7_title }}">
+                        
+                        <div class="otherCollection-contents">
+                            <h2>{{ theme_settings.sk_feat_img_7_title }}</h2>
+                            <span class="a-underlined">SHOP NOW</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="aoc-col">
+                    <a title="{{ theme_settings.sk_feat_img_8_title }} link" href="{{ theme_settings.sk_feat_img_8_link }}" class="hvr-img">
+                        <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_feat_img_8 }}" alt="{{ theme_settings.sk_feat_img_8_title }} collection" title="{{ theme_settings.sk_feat_img_8_title }}">
+                        
+                        <div class="otherCollection-contents">
+                            <h2>{{ theme_settings.sk_feat_img_8_title }}</h2>
+                            <span class="a-underlined">SHOP NOW</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!--<div class="aoc-grid aoc-grid-1 top-spacer" aria-label="cta kromer background" id="komerCountry-bg" style="background-image: url('https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_kromer_country_bg }}');">-->
+            <!--    <section class="aoc-col" aria-label="Call to action: Kromer Country background">-->
+            <!--        <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_kromer_country_img }}" alt="kromer country discover" title="Kromer Country Discover">-->
+                    
+            <!--        <div class="otherCollection-contents" id="otherCollection-solo">-->
+            <!--            {{{region name="home_kromerCountry_content"}}}-->
+            <!--        </div>-->
+            <!--    </section>      -->
+            <!--</div>-->
+        </div> 
+    </section>
+
+    <section class="aoc-section aoc-section-spacing" id="subscription-section">
+        <div class="aoc-full-container">
+            <div class="aoc-flex">
+                <div class="aoc-col" style="background-image: url('https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_subscription_image }}')">
+                    <div class="subscription-content">
+                        <h2 class="white-text text-center mb-15">{{ theme_settings.sk_subscription_title }}</h2>
+                        <div class="klaviyo-form-TaQhcK"></div>
+                        {{> components/common/subscription-form}}
+                    </div>
+                </div>
+                <div class="aoc-col" style="background-image: url('https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_book_now_image }}')">
+                    <div class="subscription-content">
+                        <h2 class="white-text text-center mb-15">{{ theme_settings.sk_book_now_title }}</h2>  
+                        <a title="Book Now Button" href="/factory-tour/">
+                            <button class="aoc-btn aoc-btn-white">BOOK NOW</button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<!--Banner Click-->
+<script>
+    $("#homepage-banner").click(function(){
+        window.location.href = {{ theme_settings.sk_home_banner_link }};
+    });
+</script>
+
+<!-- GQL for Product Cards-->
+<script>
+    function colorGraphQL() {
+        if( $('#bestSeller-section .productCarousel article.card').length ) {
+            
+            var cardIds = [];
+            $('#bestSeller-section .productCarousel article.card').each(function(){
+                cardIds.push($(this).attr('data-entity-id'));
+            });
+
+            cardIds = cardIds.map(Number);
+
+            //var jsContext = JSON.parse({{jsContext}});
+            //console.log(jsContext.tokenBruh);
+
+            //To fecth featuredProducts
+            //'Authorization':'Bearer {{ settings.storefront_api.token }}'
+
+            fetch('/graphql', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-type':'application/json',
+                    'Authorization':'Bearer {{ settings.storefront_api.token }}'
+                },
+                body: JSON.stringify({
+                    query: `
+                    query featuredProducts {
+                        site {
+                            products(entityIds: [`+ cardIds +`]) {
+                            edges {
+                                node {
+                                name
+                                entityId
+                                productOptions {
+                                    edges {
+                                    node {
+                                        displayName
+                                        ... on MultipleChoiceOption {
+                                        __typename
+                                        isVariantOption
+                                        values {
+                                            edges {
+                                            node {
+                                                label
+                                            }
+                                            }
+                                        }
+                                        }
+                                    }
+                                    }
+                                }
+                                customFields {
+                                    edges {
+                                    node {
+                                        entityId
+                                        name
+                                        value
+                                    }
+                                    }
+                                }
+                                }
+                            }
+                            }
+                        }
+                        }
+                    `
+                }),
+            })
+
+            .then(res => res.json())
+            .then(json => {
+
+                console.log(json);
+                
+                if( $(json.data.site.products.edges).length != 0 ) {
+                    var ft_count = $(json.data.site.products.edges).length;
+                    var ftSlick_count = $('#bestSeller-section .slick-track article.card').length;
+
+                    if( ft_count == ftSlick_count ) {
+
+                        for (let ftCtr = 0; ftCtr < ftSlick_count; ftCtr++) {
+                            var cardOptions = $(json.data.site.products.edges[ftCtr].node.productOptions.edges[0].node.values.edges);
+                            var entityId = $(json.data.site.products.edges[ftCtr].node.entityId);
+                            var cardSelector = $('#bestSeller-section .slick-track').find("[data-entity-id='" + entityId[0] + "'");
+
+                            if( $(json.data.site.products.edges[ftCtr].node.customFields.edges[0]).length > 1 ) {
+                                var cardBadge = $(json.data.site.products.edges[ftCtr].node.customFields.edges[0].node.value);
+                            }
+
+                            if( $(cardOptions).length > 1) { 
+                                if( $(cardBadge).length ) {
+                                    $('<div class="badge badge-status badge-'+ cardBadge +')"><span>'+ cardBadge +'</span></div>').insertBefore( $(cardSelector).find('figure.card-figure a') );
+                                }
+                                $('<div class="text-center cardColorCtr"><span>' + $(cardOptions).length + ' COLORS AVAILABLE</span></div>').insertAfter( $(cardSelector).find("h3.card-title") );
+                            } else {
+                                $('<div class="text-center cardColorCtr"><span>' + $(cardOptions).length + ' COLOR AVAILABLE</span></div>').insertAfter( $(cardSelector).find("h3.card-title") );
+                            }
+            
+                        }
+                        
+                        // Get the #bestSeller-section element
+                        const bestSellerSection = document.getElementById('bestSeller-section');
+                        
+                        // Check if the element exists
+                        if (bestSellerSection) {
+                          // Get the .slick-track element
+                          const slickTrack = bestSellerSection.querySelector('.slick-track');
+                        
+                          // Check if the .slick-track element exists
+                          if (slickTrack) {
+                            // Get all .productCarousel-slide elements
+                            const productSlides = slickTrack.querySelectorAll('.productCarousel-slide');
+                        
+                            // Reorder the elements in increasing order based on the product ID
+                            const sortedSlides = Array.from(productSlides).sort((a, b) => {
+                              const productIdA = parseInt(a.classList[1].split('-')[1]);
+                              const productIdB = parseInt(b.classList[1].split('-')[1]);
+                              return productIdA - productIdB;
+                            });
+                        
+                            // Append the sorted slides to the .slick-track element
+                            slickTrack.innerHTML = '';
+                            sortedSlides.forEach((slide) => slickTrack.appendChild(slide));
+                          }
+                        }
+                        
+                        document.getElementById('svg-loader').style.display = 'none';
+                        document.querySelector('section#bestSeller-section section.productCarousel').style.opacity = '1';
+                        
+                    } else {
+                        document.getElementById('svg-loader').style.display = 'none';
+                        document.querySelector('section#bestSeller-section section.productCarousel').style.opacity = '1';
+                    }
+                } else {
+                    document.getElementById('svg-loader').style.display = 'none';
+                    document.querySelector('section#bestSeller-section section.productCarousel').style.opacity = '1';
+                }
+            })
+        }
+    }
+
+    $(document).ready(function(){
+        colorGraphQL();
+    });
+</script>
+
+{{/partial}}
+{{> layout/base}}

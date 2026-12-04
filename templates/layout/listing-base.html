@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html class="no-js" lang="{{ locale_name }}">
+    <head>
+        <title>{{ head.title }}</title>
+        {{{ resourceHints }}}
+        {{{ head.meta_tags }}}
+        {{{ head.config }}}
+        {{#block "head"}} {{/block}}
+
+        {{#if page_type '!=' 'product'}}
+            {{#each carousel.slides}}
+            <meta property="og:image" content="{{image}}" />
+            {{/each}}
+        {{/if}}
+
+        <link href="{{ head.favicon }}" rel="shortcut icon">
+        <!-- Check Current Theme and add here additional assets -->
+        <!--
+        <link rel="shortcut icon" href="{{cdn '/assets/favicons/favicon.ico'}}" type="image/x-icon" />
+        <link rel="apple-touch-icon" href="{{cdn '/assets/favicons/apple-touch-icon.png'}}" />
+        <link rel="apple-touch-icon" sizes="57x57" href="{{cdn '/assets/favicons/apple-touch-icon-57x57.png'}}" />
+        <link rel="apple-touch-icon" sizes="72x72" href="{{cdn '/assets/favicons/apple-touch-icon-72x72.png'}}" />
+        <link rel="apple-touch-icon" sizes="76x76" href="{{cdn '/assets/favicons/apple-touch-icon-76x76.png'}}" />
+        <link rel="apple-touch-icon" sizes="114x114" href="{{cdn '/assets/favicons/apple-touch-icon-114x114.png'}}" />
+        <link rel="apple-touch-icon" sizes="120x120" href="{{cdn '/assets/favicons/apple-touch-icon-120x120.png'}}" />
+        <link rel="apple-touch-icon" sizes="144x144" href="{{cdn '/assets/favicons/apple-touch-icon-144x144.png'}}" />
+        <link rel="apple-touch-icon" sizes="152x152" href="{{cdn '/assets/favicons/apple-touch-icon-152x152.png'}}" />
+        <link rel="apple-touch-icon" sizes="180x180" href="{{cdn '/assets/favicons/apple-touch-icon-180x180.png'}}" />
+
+        <link rel="manifest" href="{{cdn '/assets/favicons/manifest.json'}}">
+        <link rel="mask-icon" href="{{cdn '/assets/favicons/safari-pinned-tab.svg'}}" color="#be1e2d">
+        -->
+        <meta name="theme-color" content="#ffffff">
+        <!-- end -->
+
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <script>
+            {{!-- Change document class from no-js to js so we can detect this in css --}}
+            document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+        </script>
+
+        {{> components/common/polyfill-script }}
+        <script>window.consentManagerTranslations = `{{{langJson 'consent_manager'}}}`;</script>
+
+        {{!-- Load Lazysizes script ASAP so images will appear --}}
+        <script>
+            {{!-- Only load visible elements until the onload event fires, after which preload nearby elements. --}}
+            window.lazySizesConfig = window.lazySizesConfig || {};
+            window.lazySizesConfig.loadMode = 1;
+        </script>
+        <script async src="{{cdn 'assets/dist/theme-bundle.head_async.js' resourceHint='preload' as='script'}}"></script>
+
+        <link
+          rel="preconnect"
+          href="https://fonts.googleapis.com"
+        >
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin
+        >
+        <link
+          rel="preload"
+          as="style"
+          href="https://fonts.googleapis.com/css?family=Open+Sans:700,600,400&display=swap"
+        >
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Open+Sans:700,600,400&display=swap"
+          media="print"
+          onload="this.media='all'"
+        >
+        <noscript>
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css?family=Open+Sans:700,600,400&display=swap"
+          >
+        </noscript>
+        
+        {{getFontsCollection font-display='block'}}
+        
+        <script async src="{{cdn 'assets/dist/theme-bundle.font.js' resourceHint='preload' as='script'}}"></script>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" type="text/css">
+
+        {{{stylesheet '/assets/css/theme.css'}}}
+        
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-JL34PPN1G8"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        
+          gtag('config', 'G-JL34PPN1G8');
+        </script>
+        
+        <!-- Google Tag Manager 05-02-2025 -->
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-M6NBZP');</script>
+        <!-- End Google Tag Manager -->
+
+        {{{head.scripts}}}
+        {{{head.rsslinks}}}
+
+        {{~inject 'zoomSize' theme_settings.zoom_size}}
+        {{~inject 'productSize' theme_settings.product_size}}
+        {{~inject 'genericError' (lang 'common.generic_error')}}
+        {{~inject 'urls' urls}}
+        {{~inject 'secureBaseUrl' settings.secure_base_url}}
+        {{~inject 'cartId' cart_id}}
+        {{~inject 'template' template}}
+        {{~inject 'validationDictionaryJSON' (langJson 'validation_messages')}}
+        {{~inject 'validationFallbackDictionaryJSON' (langJson 'validation_fallback_messages')}}
+        {{~inject 'validationDefaultDictionaryJSON' (langJson 'validation_default_messages')}}
+        {{~inject 'carouselArrowAndDotAriaLabel' (lang 'carousel.arrow_and_dot_aria_label')}}
+        {{~inject 'carouselActiveDotAriaLabel' (lang 'carousel.active_dot_aria_label')}}
+        {{~inject 'carouselContentAnnounceMessage' (lang 'carousel.content_announce_message')}}
+    </head>
+    <body>
+        <!-- Google Tag Manager (noscript) 05-02-2025 -->
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M6NBZP"
+        height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+        <!-- End Google Tag Manager (noscript) -->
+        
+        <svg data-src="{{cdn 'img/icon-sprite.svg'}}" class="icons-svg-sprite"></svg>
+
+        {{inject "stringBasedKey" page}}
+
+        {{> components/common/header }}
+        {{> components/common/category-product-body }}
+        {{> components/common/footer }}
+
+        <script>window.__webpack_public_path__ = "{{cdn 'assets/dist/'}}";</script>
+        <script>
+            {{!-- Exported in app.js --}}
+            function onThemeBundleMain() {
+                window.stencilBootstrap("{{page_type}}", {{jsContext}}).load();
+
+                function browserSupportsFormData() {
+                    return typeof FormData !== 'undefined' 
+                        && !!FormData.prototype.keys;
+                }
+                function loadFormDataPolyfillScript(src) {
+                    var formDataPolyfillScript = document.createElement('script');
+                    formDataPolyfillScript.src = src;
+                    formDataPolyfillScript.onerror = function () {
+                        console.error('Failed to load formData polyfill script ' + src);
+                    };
+                    document.body.appendChild(formDataPolyfillScript);
+                }
+
+                if (!browserSupportsFormData()) {
+                    loadFormDataPolyfillScript('{{cdn 'assets/dist/theme-bundle.polyfill_form_data.js'}}');
+                }
+            }
+        </script>
+        <script async defer src="{{cdn 'assets/dist/theme-bundle.main.js' resourceHint='preload' as='script'}}" onload="onThemeBundleMain()"></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.5/ScrollMagic.min.js"></script>
+
+        <script>
+            cartItems = [];
+            {{#each cart.items}}
+                cartItems.push({ pid: parseInt({{product_id}}), sku: '{{sku}}', name: '{{name}}' });
+            {{/each}}
+            cartSubtotal = {{cart.sub_total.value}};
+        </script>
+        {{!--
+        <script>
+            // Exported in app.js
+            window.stencilBootstrap("{{page_type}}", {{jsContext}}).load();
+        </script>
+        --}}
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        {{{footer.scripts}}}
+        {{{snippet 'footer'}}}
+
+        <div id="added-to-cart">Product Added to Cart!</div>
+        
+        <script>
+          document.addEventListener("keydown", function (event) {
+            if (event.key !== "Enter" && event.key !== " ") return;
+        
+            const activeElement = document.activeElement;
+            const consentLink = document.querySelector(
+              "#consent-manager-update-banner a"
+            );
+        
+            // Only fire if the consent link is focused
+            if (activeElement === consentLink) {
+              event.preventDefault();
+              window.consentManager.openConsentManager();
+            }
+          }); 
+        </script>
+        
+        <script>
+            $( document ).ready(function() {
+                if ( $('ul.productView-thumbnails li').length > 4 ) { 
+                	$( "ul.productView-thumbnails" ).addClass( "heightAdjuster" );
+                	$( "section.aoc-prod-col.productView-details.product-data" ).addClass( "marginAdjuster" );
+            	}
+            });
+        </script>
+        
+    </body>
+</html> 

@@ -1,0 +1,45 @@
+<div id="svg-loader" aria-hidden="true">
+    <img class="lazyload" src="{{cdn 'img/loading.svg'}}" alt="">
+</div>
+<section class="productCarousel"
+    data-list-name="{{list}}"
+    data-slick='{
+        "infinite": false,
+        "mobileFirst": true,
+        "slidesToShow": 2,
+        "slidesToScroll": 2,
+        "slide": "[data-product-slide]",
+        "responsive": [
+            {
+                "breakpoint": 800,
+                "settings": {
+                    "slidesToShow": {{ columns }},
+                    "slidesToScroll": {{ columns }}
+                }
+            },
+            {
+                "breakpoint": 550,
+                "settings": {
+                    "slidesToShow": 3,
+                    "slidesToScroll": 3
+                }
+            }
+        ]
+    }'
+>
+    {{#each products}}
+        {{#or (if id '===' 125) (if id '===' 146) (if id '===' 495) (if id '===' 168)}}
+            <div data-product-slide class="productCarousel-slide product-{{id}}">
+                {{> components/products/card settings=../settings theme_settings=../theme_settings customer=../customer event="list" position=(add @index 1)}}
+            </div>
+        {{else}}
+            <div data-product-slide class="productCarousel-slide product-{{id}}">
+                {{> components/products/card settings=../settings theme_settings=../theme_settings customer=../customer event="list" position=(add @index 1)}}
+            </div>
+        {{/or}}
+    {{/each}}
+    {{#if products.length '>' 1}}
+        {{> components/carousel-content-announcement}}
+    {{/if}}
+</section>
+  

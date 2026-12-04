@@ -1,0 +1,52 @@
+<section class="product-feature" data-id="125">
+
+	<div class="container">
+	    <div class="" data-image-gallery>
+
+			<a href="/the-original-cap" style="text-decoration: none;">
+	        	<figure class="" data-image-gallery-main>
+                <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="{{cdn '/assets/img/og-cap.png'}}" alt="{{this.alt}}" title="The Original Cap"></a>
+	        	</figure>
+	        </a>
+
+	        <ul class="productView-thumbnails">
+	            {{#each (after product.images 1)}}
+                	<li class="productView-thumbnail">
+                      <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="{{getImage this 'product_size' (cdn ../theme_settings.default_image_product)}}" alt="{{this.alt}}" title="{{this.alt}}"></a>
+                	</li>
+	            {{/each}}
+	        </ul>
+	    </div>
+
+	    <div class="title-line-block title-medium">
+	    	
+	    	<div class="text">
+
+	    		<h3 class="h1 text-uppercase black-type-grunge">The Original Cap</h3>
+	    	
+	    	</div>
+
+	    	<div class="divider"></div>
+
+	    	<div class="title-line-block-image">
+
+           		<svg class="icon icon-cap"><use xlink:href="#icon-hat"></use></svg>
+
+	    	</div>
+
+	    </div>
+
+	    <p>It’s possible a 4-panel hat constructed by hand, with love, for a larger-than-life character named Stormy Kromer could have been as iconic. We’ll never know. Ida stitched together 6-panels in 1903, and the rest is history. Rich, warm, wonderfully-fitted history. The original Stormy Kromer cap lined in cotton flannel, in every color or pattern that matters, from “Partridge Plaid” to “Blaze Pink.” Few things age perfectly. This is one of them.
+		</p>
+
+	    <a href="/the-original-cap" class="heroCarousel-action button button--center button--primary button--large">The Original Cap<span class="dashed-rect-btn"></span></a>
+
+	    <div class="price">
+
+	    	<p><strong>Regular $44.99</strong></p>
+
+	    </div>
+
+    </div>
+
+</section>

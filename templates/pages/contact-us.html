@@ -1,0 +1,53 @@
+{{#partial "page"}}
+
+<main class="page page-hero page-{{get 'pageid' (last breadcrumbs) }} " data-pageid="{{get 'pageid' (last breadcrumbs) }}">
+    
+    <section>
+        
+        <div class="page-header setBackground" data-background="{{cdn '/assets/img/bg-internal.jpg'}}">
+            <div class="color-overlay"></div>
+            
+            {{#unless theme_settings.hide_contact_us_page_heading }}
+                <div class="page-title">
+                    <h1 class="h1">{{page.title}}</h1>
+                </div>
+            {{/unless}}
+        </div>
+
+        <div class="content contactFormPage">
+
+            <div class="container w1100">
+
+                {{#if page.sub_pages}}
+                    <nav class="navBar navBar--sub">
+                        <ul class="navBar-section account-navigation">
+                            {{#each page.sub_pages}}
+                                <li class="navBar-item"><a class="navBar-action" href="{{url}}">{{title}}</a></li>
+                            {{/each}}
+                        </ul>
+                    </nav>
+                {{/if}}
+
+                <div>
+                    {{#if forms.contact.success}}
+                        {{{lang 'forms.contact_us.successful' shopPath=urls.home}}}
+                    {{else}}
+                        <!--<p>{{{page.content}}}</p>-->
+                        <div class="text-center">{{{page.content}}}</div>
+                        <br/>
+                        {{> components/page/contact-us-form}}
+                    {{/if}}
+
+                </div>
+
+            </div>
+
+        </div>
+    
+    </section>
+
+</main>
+
+{{/partial}}
+
+{{> layout/base}}

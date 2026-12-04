@@ -1,0 +1,52 @@
+{{#partial "page"}}
+
+{{!> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+
+{{inject 'breadcrumbs' breadcrumbs}}
+{{inject 'page' page}}
+
+<main class="page page-register-cap page-{{get 'pageid' (last breadcrumbs) }}" data-pageid="{{get 'pageid' (last breadcrumbs) }}">
+
+    <section>
+
+        <div class="page-header">
+
+            <div class="page-title">
+
+                <h1 class="h1">{{ page.title }}</h1>
+
+            </div>
+
+        </div>
+
+        <div class="content">
+
+            <div class="container w900">
+
+                <figure class="badge-no-charge"><img src="{{cdn '/assets/img/no-charge.png'}}" alt="No Charge Insurance Policy" /></figure>
+
+                <figure class="og-cap">
+                    <img src="{{cdn '/assets/img/og-cap.png'}}" alt="The Original Cap" />
+                </figure>
+
+                <div class="register-description">
+
+                    <h2>YOU DON'T HAVE TO LOSE YOUR HEAD JUST BECAUSE YOU LOSE YOUR HAT.</h2>
+
+                    <p>Your cap comes with more than a comfortable fit and rugged good looks, it also features a little protection for your peace of mind. Register your Stormy Kromer cap with its unique serial number found on the white label inside your cap. If it is lost, stolen or destroyed within three years of the date of purchase, we will replace it at 50% of the current price, plus applicable shipping and taxes. No questions asked. (Limited Edition caps are, well, limited, so there aren't necessarily any available for replacement. We're awfully sorry about that. When redeeming your policy on limited edition caps, you may choose a cap of similar value.)</p>
+
+                </div>
+
+    			{{> components/sk/form-cap-register }}
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+{{/partial}}
+
+{{> layout/base}}

@@ -1,0 +1,293 @@
+/*CTA 3 Col*/
+
+.ctas-three-col {
+
+  position: relative;
+  overflow:hidden;
+  background: black;
+  text-align: center;
+  -webkit-box-shadow: -1px -12px 28px -9px rgba(0,0,0,0.2);
+  -moz-box-shadow: -1px -12px 28px -9px rgba(0,0,0,0.2);
+  box-shadow: -1px -12px 28px -9px rgba(0,0,0,0.2);
+  @include clearfix;
+  display: block;
+  color: white;
+
+  @include breakpoint("small") {
+
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+
+  }
+
+  .contents {
+
+    position: relative;
+    z-index: 90;
+
+  }
+
+  .super-text {
+
+    font-size: 30px;
+    font-weight: $fontWeight-bold;
+    text-transform: uppercase;
+    color: #e0ddd8;
+    opacity: .3;
+    //font-family: $fontFamily-serif;
+    line-height: 1;
+    position: absolute;
+
+     @include breakpoint("xlarge") {
+      font-size: 36px;
+    }
+
+    @include breakpoint("xxlarge") {
+      font-size: 50px;
+    }
+
+    span {display: block;}
+
+  }
+
+  .col1 {
+
+    min-height: 400px;
+    background-repeat: no-repeat;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    @include breakpoint("small") {
+     min-height: auto
+    }
+
+    .button--video {
+
+      margin-top: 80px;
+      display: block;
+
+      @include breakpoint("small") {
+        margin-top: 40px;
+      }
+
+    }
+
+    .super-top {
+
+      left: 50%;
+      margin-left: -105px;
+      top: 80px;
+
+      @include breakpoint("xsmall") {
+        top: 80px;
+      }
+
+      @include breakpoint("small") {
+        top: 135px;
+      }
+
+      @include breakpoint("xlarge") {
+        margin-left: -120px;
+      }
+
+      @include breakpoint("xxlarge") {
+        margin-left: -170px;
+      }
+
+    }
+
+    .super-bottom {
+
+      left: 50%; margin-left: -125px; bottom: 120px;
+
+      @include breakpoint("xlarge") {
+        margin-left: -150px;
+      }
+
+      @include breakpoint("xxlarge") {
+        margin-left: -210px; bottom: 140px;
+      }
+
+    }
+
+  }
+
+  .col2 {
+
+    background-position: center center;
+    background-repeat: repeat;
+
+    .texture-overlay {opacity:.5;}
+
+    .h1 {margin: 0px 0px 30px 0px; color: white; text-transform: uppercase;
+
+      @include breakpoint("small") {
+        font-size: 32px;
+      }
+
+    }
+
+    p {width: 74%; margin: 0 auto;}
+
+    .subhead {
+
+      font-size: 12px;
+
+      @include breakpoint("xlarge") {
+        font-size: fontSize("smaller");
+      }
+      @include breakpoint("xxlarge") {
+        font-size: fontSize("large");
+      }
+    }
+
+  }
+
+  .col3 {
+
+    background-repeat: no-repeat;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    .super-top {
+
+      width: 100%;top: -150px;
+
+      @include breakpoint("small") {
+        left: 50%; margin-left: -250px; width: 500px;
+      }
+
+    }
+
+    .button {
+
+      display: block; text-align: center; margin: 80px auto 0px auto;
+      @include breakpoint("small") {
+        display: block; margin: 160px auto 0px auto;
+      }
+
+    }
+
+  }
+
+  .col {
+
+    position: relative;
+    float: none;
+    height: auto;
+    padding: 80px 0px;
+    width: 100%;
+    flex: auto;
+    -ms-flex-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -ms-justify-content: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    background-position: center center;
+
+    @include breakpoint("xsmall") {
+      padding: 100px 0px;
+    }
+
+    @include breakpoint("small") {
+      padding: 100px 0px;
+      flex: 1;
+      @include grid-column(4, $float: left);
+      display: -webkit-box;
+      display: -moz-box;
+      display: -ms-flexbox;
+      display: -webkit-flex;
+      display: flex;
+
+    }
+    @include breakpoint("xlarge") {
+      padding: 180px 0px;
+    }
+  }
+
+  .dashed-rect {
+
+    // display: inline-block;
+    border: dashed 4px #000;
+    border-image-source: url(../img/dash-white.png);
+    border-image-slice: 3;
+    border-image-repeat: round;
+    // width: 85%;
+    // height: 85%;
+    position: absolute;
+    // left: 50%;
+    // top: 30px;
+    // z-index: 80;
+    // margin-left: -42.5%;
+    top: 25px;
+    right: 25px;
+    bottom: 25px;
+    left: 25px;
+
+    @include breakpoint("small") {
+
+    }
+
+  }
+
+}
+
+.ctas {
+
+  display: block;
+  margin-top: 60px;
+
+  a {
+
+    display: inline-block;
+    border: solid 1px white;
+    color: white;
+    text-transform: uppercase;
+    //font-family: $fontFamily-links;
+    padding: 10px 15px;
+    text-decoration: none;
+    font-size: fontSize("tiny");
+    margin: 0px;
+    -webkit-transition: background 500ms ease;
+    -moz-transition: background 500ms ease;
+    -ms-transition: background 500ms ease;
+    -o-transition: background 500ms ease;
+    transition: background 500ms ease;
+
+    @include breakpoint("medium") {
+      padding: 15px 20px;
+      font-size: fontSize("base");
+    }
+
+    &:hover {
+      color: $color-secondary;
+      background: white;
+
+    }
+
+    &:first-child {border-right: 0px; margin-right: -4px;}
+    &:last-child {border-left: 0px; margin-left: -4px;}
+
+  }
+
+}
+
+.button--trip-advisor {
+
+  opacity: .75; margin: 40px auto 0px auto; display: block;
+  
+  img {width: 140px; height: auto;}
+
+  &:hover {
+
+    opacity: 1;
+
+  }
+
+}

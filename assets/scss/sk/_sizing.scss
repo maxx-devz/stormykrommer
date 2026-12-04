@@ -1,0 +1,586 @@
+.sizing-block {
+
+    padding: 40px 0px;
+    background-color: #f1eeea;
+    @include clearfix;
+    background-position: bottom right;
+    background-repeat: no-repeat;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    margin: 0 auto;
+
+    @include breakpoint("small") {
+        padding: 80px 0px;
+    }
+
+    .page-register-cap & {
+        background: none !important;
+    }
+
+    .title-large {
+
+        margin-left: auto;
+        margin-right: auto;
+
+        h3 {
+
+            width: 200px;
+            margin-right: 0px;
+            font-size: 28px;
+
+            @include breakpoint("small") {
+                width: 400px;
+                font-size: 40px;
+            }
+
+            @include breakpoint("xxlarge") {
+                width: 600px;
+            }
+
+        }
+
+    }
+
+    .left-col {
+
+        width: 90%;
+        margin: 0 auto;
+
+        .page-register-cap & {
+            width: 100%;
+            padding-right: 20px;
+            padding-left: 20px;
+        }
+
+        @include breakpoint("small") {
+
+            @include grid-column(7, $float: left);
+            .page-register-cap & {
+                width: 100%;
+                padding-right: 50px;
+                padding-left: 50px;
+            }
+
+        }
+
+    }
+
+    .video-player-wrapper {
+
+        position: relative;
+        background-size: 100%;
+        margin: 40px auto;
+
+    }
+
+    .video-player-wrapper:before {
+        display: block;
+        content: "";
+        width: 100%;
+        padding-top: 56.25%;
+    }
+
+    .video-player-wrapper > .content {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+    }
+
+    .texture-overlay {opacity:.7;}
+
+    .button--video {
+        position: absolute;
+        width: 290px;
+        height: 80px;
+        margin: auto;
+        top: 0px;
+        bottom: 0px;
+        left: 0px;
+        right: 0px;
+        z-index: 100;
+        text-align: center;
+    }
+
+    .dashed-rect {
+        border: dashed 2px #ffffff;
+        position: absolute;
+        display: block;
+        z-index: 80;
+        top: 20px;
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+        opacity: .4;
+    }
+
+}
+
+.sizing-chart-wrapper.mitten-sizing {
+
+    float: left;
+    width: 100%;
+
+    @include breakpoint("small") {
+
+        width: 45%;
+        margin-right: 5%;
+    }
+    @include breakpoint("large") {
+        width: 250px;
+        margin-right: 30px;
+    }
+}
+
+.sizing-chart-wrapper {
+
+    text-align: center;
+    margin-top: 40px;
+
+    .caption {
+        color: #bd1e2e;
+        margin-bottom: 15px;
+
+        .icon {
+
+            fill: #bd1e2e;
+
+        }
+
+    }
+
+}
+
+.sizing-chart {
+    border:1px solid stencilColor("color-grey");
+    padding:0px;
+    width: 100%;
+    position: relative;
+}
+
+.sizing-chart.sizing-chart-mittens, .sizing-chart.sizing-chart-pets {
+
+    margin: 0 auto;
+    @include breakpoint("small") {
+        margin: 0px;
+    }
+    .table-size {
+        position: relative;
+        width: 100%;
+        float: none;
+    }
+
+    .table-header div {
+
+        width: 50%;
+        @include breakpoint("small") {
+            width: 50%;
+        }
+
+        &:first-child {
+            width: 50%;
+        }
+
+    }
+
+    .table-size-wrapper {
+        width: 50%;
+
+        @include breakpoint("small") {
+            width: 50%;
+        }
+
+    }
+    
+    .table-size-cell {
+        padding: 15px 0px;
+        text-align: center;
+    }
+
+}
+
+.sizing-chart.sizing-chart-general-men {
+    .table-label div{
+        font-size: 18px;
+    }
+
+    .table-size {
+        position: relative;
+        width: 25%;
+    }
+
+    .table-header {
+        font-size: 10px;
+        @include breakpoint("small") {
+            font-size: 14px;
+        }
+    }
+
+    .table-header div {
+
+        width: 20%;
+        @include breakpoint("small") {
+            width: 21.25%;
+        }
+
+        &:first-child {
+            width: 20%;
+            @include breakpoint("small") {
+                width: 15%;
+            }
+        }
+
+    }
+}
+
+.sizing-chart.sizing-chart-general-women {
+
+    .table-label div{
+
+        font-size: 14px;
+
+    }
+
+    .table-size {
+
+        width: 20%;
+
+    }
+
+    .table-header {
+        font-size: 12px;
+        @include breakpoint("small") {
+            font-size: 14px;
+        }
+    }
+
+    .table-header div {
+
+        width: 16%;
+
+        @include breakpoint("small") {
+            width: 16.666666666666667%;
+        }
+
+        &:first-child {
+
+            width: 20%;
+
+            @include breakpoint("small") {
+                width: 15%;
+            }
+        }
+
+    }
+
+    .tabel-label {
+        width: 17.666666666666667%;
+        @include breakpoint("small") {
+            width: 15%;
+        }
+    }
+
+}
+
+.sizing-chart.sizing-chart-kids, .sizing-chart.sizing-chart-pets-jackets {
+
+    .table-label div{
+
+        font-size: 12px;
+
+        @include breakpoint("small") {
+            font-size:14px;
+        }
+
+    }
+
+    .table-size {
+        position: relative;
+        width: 50%;
+    }
+
+    .table-header {
+        font-size: 12px;
+        @include breakpoint("small") {
+            font-size: 14px;
+        }
+    }
+
+    .table-header div {
+
+        width: 40%;
+        @include breakpoint("small") {
+            width: 42.5%;
+        }
+        &:first-child {
+            width: 20%;
+            @include breakpoint("small") {
+                width: 15%;
+            }
+        }
+
+    }
+
+}
+
+.table-header {
+    width: 100%;
+    @include clearfix;
+    border-bottom:1px solid stencilColor("color-grey");
+    border-right: none;
+    text-transform: uppercase;
+    text-align: center;
+    font-size: 14px;
+    font-weight: $fontWeight-bold;
+
+    @include breakpoint("small") {
+        font-size: fontSize("small");
+    }
+
+    div {
+        float: left;
+        padding: 5px;
+        width: 26.666666666666666%;
+
+        @include breakpoint("small") {
+            width: 28.333333333333333%;
+            padding: 15px;
+        }
+
+        &:first-child {
+
+            color: stencilColor("color-secondary");
+            border-right:1px solid stencilColor("color-greyLighter");
+            width: 20%;
+            @include breakpoint("small") {
+                width: 15%;
+            }
+        }
+
+    }
+
+}
+
+.table-row {
+
+    @include clearfix;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+    text-align: center;
+
+    .table-label {
+        width: 20%;
+        flex: 1;
+        border-right:1px solid stencilColor("color-greyLighter");
+        border-bottom:1px solid stencilColor("color-greyLighter");
+
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: -webkit-flex;
+        display: flex;
+        -ms-flex-align: center;
+        -webkit-align-items: center;
+        align-items: center;
+
+        @include breakpoint("small") {
+            width: 15%;
+        }
+
+        div {
+
+            font-size: fontSize("small");
+            font-weight: $fontWeight-bold;
+            margin: 0 auto;
+
+            @include breakpoint("small") {
+                font-size: fontSize("larger");
+            }
+
+        }
+
+    }
+
+    .common-size {
+
+        color: stencilColor("color-secondary");
+        font-weight: $fontWeight-bold;
+
+        .icon {
+            fill: #bd1e2e;
+            position: absolute;
+            transform: translateX(-30px);
+            top: 3px;
+        }
+
+    }
+
+    .table-size-wrapper {
+        width: 80%;
+
+        @include breakpoint("small") {
+            width: 85%;
+        }
+
+    }
+
+    .table-size-cell {
+
+        @include clearfix;
+        padding: 15px 0px;
+        border-bottom: dashed 1px stencilColor("color-greyLighter");
+        font-size: 13px;
+
+        @include breakpoint("small") {
+            font-size: fontSize("base");
+        }
+
+        &:last-child {
+            border-bottom: solid 1px stencilColor("color-greyLighter");
+        }
+        &.active {
+            background: rgba(#f9f9f8, 0.5);
+            font-weight: bold;
+            .page-register-cap & { background: white; }
+        }
+
+    }
+
+    .table-size {
+        position: relative;
+        width: 33.333333333333333%;
+        float: left;
+
+    }
+
+
+}
+
+.sizing-calc {
+
+    h2, h3 {
+        strong { 
+            //color: stencilColor("color-secondary"); 
+            color: #bd1e2e;
+        }
+    }
+    h2 {
+        margin: 0 0 .7em 0;
+        line-height: 1.2em;
+        svg {
+            height: 1.2em;
+            width: 1.2em;
+            opacity: 0.6;
+        }
+    }
+    h3 {
+        max-width: 400px;
+        margin: auto;
+        line-height: 1.2em;
+    }
+    p { text-align: left; margin-top: 20px;}
+    .yourSize {
+        text-align: center;
+    }
+    .button {
+    }
+}
+
+#getCapSize {
+    width: 100%;
+    margin: 0 auto;
+
+    // @include breakpoint("xxsmall") {
+    //     width: 90%;
+    // }
+
+    .form-label { text-align: left; }
+
+    .form-input, .button {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .button {
+        margin-top: 0px;
+        margin: 0 auto;
+        display: block;
+
+        @include breakpoint("xxsmall") {
+            // display: inline;
+            margin-top: 35px !important;
+        }
+    }
+
+    .form-row .form-field {
+        margin-bottom: 1em;
+        &:first-child {
+            width: 100%;
+            @include breakpoint("xxsmall") {
+                width: 60%;
+            }
+        }
+
+        &:last-child {
+            width: 100%;
+            @include breakpoint("xxsmall") {
+                width: 40%;
+            }
+        }
+
+    }
+
+}
+
+#modal-size-calculator, #modal-size-guide {
+
+    .content-scroll {
+      max-height: calc(100vh - 150px);
+      overflow: auto;
+      margin: 0 auto;
+      padding: 0px 10px;
+    }
+    
+    .container {
+      margin: 0 auto;
+    }
+    
+    .modal-content {
+      max-width: 90%;
+      margin: 0 auto;
+      padding: 2rem;
+    
+      h3 {
+        text-align: center;
+        font-size: 24px;
+      }
+      background: white;
+    }
+    
+    .video-wrapper {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      padding-top: 56.25%;
+    
+      iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+    
+    }
+}
+
+div#modal-size-guide {
+    width: 50%;
+}

@@ -1,0 +1,74 @@
+{{#partial "page"}}
+
+{{!> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+
+{{inject 'breadcrumbs' breadcrumbs}}
+{{inject 'page' page}}
+
+<main class="page page-hero page-faq page-{{get 'pageid' (last breadcrumbs) }}" data-pageid="{{get 'pageid' (last breadcrumbs) }}">
+
+	<section>
+
+		<div class="page-header setBackground" data-background="{{cdn '/assets/img/bg-internal.jpg'}}">
+
+			<div class="color-overlay"></div>
+
+			<div class="page-title">
+
+				<h1 class="h1">{{ page.title }}</h1>
+
+			</div>
+
+		</div>
+
+		<div class="page-content standard-content">
+
+			<div class="container w1280">
+
+				<p></p>
+
+				<div class="subhead-alt">If it's got an earband, we'll customize it!</div>
+				<p>
+					We've been committed to perfect stitching from the beginning. Every Stormy Kromer thread matters. Which is why we're excited to offer custom options for individual customers. We can't recreate the Mona Lisa on your Petal Pusher, but we can totally stitch your name!
+				</p>
+
+				<div class="subhead-alt">What's Possible:</div>
+				<ul class="standard-content">
+					<li>Extended cap sizes – from 6 ½ to  8 ½ depending on style</li>
+					<li>Change up cap colors – take a color you see in one style and apply it to another</li>
+					<li>New color combinations – combine one color on the crown with another on the earband</li>
+					<li>Change the earband tie color – available in white, black or gold</li>
+					<li>Change the stitching color on caps –  match your favorite team or the hue of your eyes</li>
+					<li>Simple monogram on earband – text only such as initials or names (even if it's Mona Lisa!)</li>
+				</ul>
+
+				<div class="subhead-alt">What's Not Possible (at least for now):</div>
+				<ul class="standard-content">
+					<li>Customization to apparel, accessories or other non-cap products</li>
+					<li>Colors we don't already stock</li>
+					<li>Removing the Stormy Kromer signature or inside labels</li>
+					<li>Designing a completely new cap</li>
+					<li>Anything else not listed in What's Possible</li>
+				</ul>
+
+				<div class="subhead-alt">The Fine Print:</div>
+				<ul class="standard-content">
+					<li>$10 fee for monogram</li>
+					<li>$10 fee for tie color change</li>
+					<li>$25 flat fee for all other customization</li>
+					<li>4-6 weeks for production</li>
+					<li>Coupons or discounts don't apply to customized products</li>
+					<li>Customized products can't be returned or exchanged (see Cap Sizing to get the right fit)</li>
+					<li>Stormy Kromer reserves the right to refuse any monogram request that is offensive or otherwise in conflict with our company values</li>
+					<li>Must be ordered by phone at 888-455-2253</li>
+					<li>For info on bulk logo embroidery, <a href="/embroidery-program">click here</a></li>
+				</ul>
+
+			</div>
+
+		</div>
+</main>
+
+{{/partial}}
+
+{{> layout/base}}

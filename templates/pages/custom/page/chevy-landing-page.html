@@ -1,0 +1,233 @@
+{{#partial "hero"}}
+<div class="yt-container-desktop">
+    <iframe id="yt-player" width="100%" height="788px"
+        src="https://www.youtube.com/embed/iz9oDdBv6Ac?si=8CJQFwZKrAKpqShT&enablejsapi=1&rel=0" title="YouTube video player"
+        frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+</div>
+<div class="yt-container-mobile"> 
+    <iframe width="100%" height="560" 
+    src="https://www.youtube.com/embed/iz9oDdBv6Ac?si=8CJQFwZKrAKpqShT&enablejsapi=1&rel=0" title="YouTube video player" 
+    frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+    allowfullscreen></iframe> 
+</div>
+{{/partial}}
+
+{{!-- {{#partial "hero"}}
+<div class="hero-video-container">
+    <video id="hero-video" width="100%" controls playsinline preload="metadata"
+        poster="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/chevy-video-thumb.png?t=1792114528">
+        <source
+            src="https://store-3vdgh6wtox.mybigcommerce.com/content/video/Stormy%20Kromer%20and%20Chevy%20-%20Final%20Long%20Form%20Video.mp4"
+            type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</div>
+<style>
+    .default-body {
+        padding-bottom: 0 !important;
+    }
+
+    .hero-video-container {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .hero-video-container video {
+        display: block;
+        width: 100%;
+        height: 788px;
+        object-fit: cover;
+    }
+
+    @media (max-width: 800px) {
+        .hero-video-container video {
+            height: 560px;
+        }
+    }
+</style>
+{{/partial}} --}}
+
+{{#partial "page"}}
+
+{{#each shipping_messages}}
+{{> components/common/alert/alert-info message}}
+{{/each}}
+
+<!--{{settings.storefront_api.token}}-->
+
+
+<!-- Chevy Landing Information -->
+<section class="aoc-section chevy-landing" id="chevy-landing" aria-labelledby="chevy-landing-title">
+    <div class="aoc-container">
+        <div>
+            <h1 id="chevy-landing-title">
+                Two American Icons, Built to Last
+            </h1>
+            <p>
+                For anyone who grew up with a Chevy&trade; in the driveway
+            </p>
+        </div>
+
+        <div>
+            <img src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/sk-and-chevy-photos-oct-2026-42-2-2x.png?t=1792114394"
+                alt="Stormy Kromer and Chevrolet collaboration photograph">
+
+            <div>
+                <div class="chevy-landing__text">
+                    <p>
+                        Stormy Kromer has been making wool caps since 1903.
+                        Today we cut and sew them in Ironwood, in Michigan's
+                        Upper Peninsula. That's a long way north of Detroit,
+                        where Chevrolet® got its start in 1911.
+                    </p>
+
+                    <p>
+                        Together with Chevrolet, we put their historic logo
+                        on two of our most popular, time-honored styles,
+                        in a limited-edition collection. The Original Cap
+                        has six panels and an earband that pulls down when
+                        the wind picks up, and it's guaranteed for life.
+                        The Button Vest is heavy 26-ounce wool with five
+                        pockets and a four-button front.
+                    </p>
+
+                    <p>
+                        Find yours below, and one for the Chevy fan on your list.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Chevy Product Collection -->
+<section class="sk-chevy-collection" aria-labelledby="sk-chevy-collection-title">
+    <div class="sk-chevy-collection__inner aoc-container">
+
+        <!-- Collection Information -->
+        <div class="sk-chevy-collection__intro">
+            <h2 id="sk-chevy-collection-title">
+                Shop the Officially-Licensed Collection
+            </h2>
+
+            <div class="sk-chevy-collection__logos">
+                <img src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/stormy-kromer-logo-header-1-2x.png?t=1792115577"
+                    alt="Stormy Kromer" class="sk-chevy-collection__logo">
+                <img src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/stormy-kromer-logo-header-2x.png?t=1792115578"
+                    alt="Chevrolet" class="sk-chevy-collection__logo">
+            </div>
+        </div>
+
+        <!-- Products -->
+        <div class="sk-chevy-collection__products">
+
+            <!-- Product 1 -->
+            <article class="sk-chevy-product">
+                <a href="/chevrolet-x-stormy-kromer-original-cap/" class="sk-chevy-product__link">
+                    <div class="sk-chevy-product__image">
+                        <img src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/chevy-305-2-01298-2x.png?t=1792115580"
+                            alt="" loading="lazy">
+                    </div>
+
+                    <h3 class="sk-chevy-product__title">
+                        Chevrolet x Stormy Kromer Original Cap
+                    </h3>
+                </a>
+
+                <p class="sk-chevy-product__price">$55</p>
+            </article>
+
+            <!-- Product 2 -->
+            <article class="sk-chevy-product">
+                <a href="/chevrolet-x-stormy-kromer-original-cap/" class="sk-chevy-product__link">
+                    <div class="sk-chevy-product__image">
+                        <img src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/25786-source-1791485377-2x.png?t=1792115583"
+                            alt="" loading="lazy">
+                    </div>
+
+                    <h3 class="sk-chevy-product__title">
+                        Chevrolet x Stormy Kromer Original Cap
+                    </h3>
+                </a>
+
+                <p class="sk-chevy-product__price">$55</p>
+            </article>
+
+            <!-- Product 3 -->
+            <article class="sk-chevy-product">
+                <a href="/chevrolet-x-stormy-kromer-button-vest/" class="sk-chevy-product__link">
+                    <div class="sk-chevy-product__image">
+                        <img src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/52510-chevy-94156-2x.png?t=1792115586"
+                            alt="" loading="lazy">
+                    </div>
+
+                    <h3 class="sk-chevy-product__title">
+                        Chevrolet x Stormy Kromer Button Vest
+                    </h3>
+                </a>
+
+                <p class="sk-chevy-product__price">$260</p> 
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<!-- yt embed -->
+<script>
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.body.appendChild(tag);
+
+    let player;
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('yt-player', {
+            events: {
+                'onStateChange': (event) => {
+                    if (event.data === YT.PlayerState.ENDED) {
+                        document.getElementById('end-screen').style.display = 'flex';
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+<script>
+    // Inject CSS for both containers
+    const style = document.createElement('style');
+    style.textContent = `
+        /* Shared base styles */
+        .yt-container-mobile,
+        .yt-container-desktop {
+        position: relative !important;
+        width: 100% !important;
+        overflow: hidden !important;
+        }
+
+        .yt-container-mobile > iframe,
+        .yt-container-desktop > iframe {
+        position: absolute !important;
+        width: 100% !important;
+        height: 100% !important;
+        top: 0;
+        left: 0;
+        }
+    `;
+    document.head.appendChild(style);
+
+    // Set aspect ratios (can differ between mobile and desktop)
+    const mobile = document.querySelector('.yt-container-mobile');
+    const desktop = document.querySelector('.yt-container-desktop');
+
+    if (mobile) mobile.style.paddingBottom = '56.25%'; // 16:9 for mobile
+    if (desktop) desktop.style.paddingBottom = '56.25%'; // or change to '50%' for 2:1, etc.
+</script>
+
+{{/partial}}
+{{> layout/base}}

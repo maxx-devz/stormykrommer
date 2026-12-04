@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="19.5" height="20" viewBox="0 0 19.5 20">
+  <g id="Account-Icon" transform="translate(-2.25 -2)">
+    <path id="Path_2" data-name="Path 2" d="M12,2A5,5,0,1,1,7,7,5,5,0,0,1,12,2Zm0,1.429a3.571,3.571,0,1,0,3.093,1.786A3.571,3.571,0,0,0,12,3.429Z" fill="#202223" fill-rule="evenodd"/>
+    <path id="Path_3" data-name="Path 3" d="M3,18.25c0-2.486,4.542-4,9.028-4S21,15.764,21,18.25v3H3Z" fill="none" stroke="#fff" stroke-width="1.5" fill-rule="evenodd"/>
+    <circle id="Ellipse_2" data-name="Ellipse 2" cx="4.25" cy="4.25" r="4.25" transform="translate(7.75 2.75)" fill="none" stroke="#fff" stroke-width="1.5"/>
+  </g>
+</svg>

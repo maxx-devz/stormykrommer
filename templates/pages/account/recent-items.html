@@ -1,0 +1,73 @@
+{{#partial "page"}}
+<section class="page your-account account-page setBackground" data-background="{{cdn '/assets/img/bg-account-pages.jpg'}}">
+
+    <div class="page-header">
+
+        <div class="page-title">
+
+            {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+
+       		<h2 class="h1">{{lang 'account.recent_items.heading' }}</h2>
+
+
+        </div>
+
+    </div>
+
+    <div class="aoc-container">
+
+        <div class="content">
+
+            <button class="account-toggle">Account Menu <svg class="icon icon-caret-down"><use xlink:href="#icon-caret-down"></use></svg></button>
+
+            <div class="nav-account">
+
+                {{> components/account/navigation account_page='recent_items'}}
+
+            </div>
+
+            <div class="account-content-wrapper">
+
+    		    {{#unless customer.recently_viewed_products.items}}
+    		        {{> components/common/alert/alert-info (lang 'account.recent_items.no_items')}}
+    		    {{/unless}}
+
+    		    <form action="{{urls.compare}}" method="post">
+    		        {{> components/products/grid products=customer.recently_viewed_products.items show_compare=customer.recently_viewed_products.show_compare}}
+    		    </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+    ol.breadcrumbs {
+        text-align: center;
+    }
+    .login-row {
+        margin-top: 1rem;
+    }
+    .login-form {
+        margin-top: 0;
+    }
+    div.default-body {
+        padding-bottom: 0;
+    }
+    section.page.account-page.setBackground {
+        padding: 5rem 0;
+    }
+    a.button--text.button--text-red {
+        color: #AD1A2E;
+        font-size: 16px;
+        font-weight: 600;
+    }
+    a.button--text.button--text-red:hover {
+        color: #931627;
+    }
+</style>
+
+{{/partial}}
+{{> layout/base}}

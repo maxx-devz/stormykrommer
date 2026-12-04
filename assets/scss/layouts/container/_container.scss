@@ -1,0 +1,180 @@
+// =============================================================================
+// GRID (CSS)
+// =============================================================================
+
+
+.container {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: layout("max") + ($container-padding * 4);
+    padding: 0 $container-padding;
+    position: relative;
+    width: layout("fixed");
+
+    @include breakpoint("large") {
+        padding: 0 ($container-padding * 4);
+    }
+
+    &.w1800 {
+        max-width: 1800px;
+      }
+  
+      &.w1280 {
+          max-width: 90%;
+  
+          @include breakpoint("large") {
+              max-width: 1280px;
+          }
+      }
+  
+      &.w1640 {
+          max-width: 100%;
+  
+          @include breakpoint("small") {
+              max-width: 90%;
+          }
+  
+          @include breakpoint("xlarge") {
+              max-width: 1440px;
+          }
+  
+          @include breakpoint("xxxlarge") {
+              max-width: 1440px;
+          }
+  
+          @media screen and (min-width: 1730px) {
+              max-width: 1680px;
+          }
+      }
+  
+      &.w1570 {
+        max-width: 100%;
+  
+        @include breakpoint("small") {
+          max-width: 90%;
+        }
+  
+        @media screen and (max-width: 1079px) {
+          max-width: 90%;
+        }
+  
+        @include breakpoint("xlarge") {
+          max-width: 1440px;
+        }
+  
+        @include breakpoint("xxxlarge") {
+            max-width: 1440px;
+        }
+  
+        @media screen and (min-width: 1730px) {
+            max-width: 1570px;
+        }
+      }
+  
+      &.w1480 {
+          max-width: 100%;
+  
+          @include breakpoint("small") {
+              max-width: 90%;
+          }
+  
+          @include breakpoint("xlarge") {
+              max-width: 1280px;
+          }
+  
+          @include breakpoint("xxxlarge") {
+              max-width: 1480px;
+          }
+      }
+  
+      &.w1100 {
+          max-width: 90%;
+  
+          @include breakpoint("small") {
+              max-width: 1100px;
+          }
+      }
+  
+      &.w600 {
+          max-width: 90%;
+  
+          @include breakpoint("xsmall") {
+              max-width: 400px;
+          }
+  
+          @include breakpoint("small") {
+              max-width: 480px;
+          }
+  
+          @include breakpoint("medium") {
+              max-width: 600px;
+          }
+      }
+  
+      &.w900 {
+          max-width: 90%;
+  
+          @include breakpoint("xsmall") {
+              max-width: 400px;
+              .account-page & { min-width: 900px; }
+          }
+  
+          @include breakpoint("small") {
+              max-width: 480px;
+              .account-page & { min-width: 900px; }
+          }
+  
+          @include breakpoint("medium") {
+              max-width: 900px;
+          }
+      }
+  
+      &.w800 {
+          max-width: 90%;
+  
+          @include breakpoint("xsmall") {
+              max-width: 400px;
+          }
+  
+          @include breakpoint("small") {
+              max-width: 80%;
+          }
+  
+          @include breakpoint("medium") {
+              max-width: 800px;
+          }
+      }
+  
+      &.w560 {
+          max-width: 100%;
+  
+          @include breakpoint("xsmall") {
+              max-width: 400px;
+          }
+  
+          @include breakpoint("small") {
+              max-width: 480px;
+          }
+  
+          @include breakpoint("medium") {
+              max-width: 560px;
+          }
+      }
+  
+      &.w460 {
+          max-width: 100%;
+  
+          @include breakpoint("xsmall") {
+              max-width: 400px;
+          }
+  
+          @include breakpoint("small") {
+              max-width: 480px;
+          }
+  
+          @include breakpoint("medium") {
+              max-width: 560px;
+          }
+      }
+  
+}

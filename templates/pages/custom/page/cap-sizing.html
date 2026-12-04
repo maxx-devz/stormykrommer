@@ -1,0 +1,283 @@
+{{#partial "page"}}
+
+{{!> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+
+{{inject 'breadcrumbs' breadcrumbs}}
+{{inject 'page' page}}
+
+<main class="page page-register-cap page-hero page-{{get 'pageid' (last breadcrumbs) }}" data-pageid="{{get 'pageid' (last breadcrumbs) }}">
+
+    <section>
+
+        <div class="page-header setBackground" data-background="{{cdn '/assets/img/bg-internal.jpg'}}">
+
+            <div class="color-overlay"></div>
+
+            <div class="page-title">
+
+                <h1 class="h1">{{ page.title }}</h1>
+
+            </div>
+
+        </div>
+        
+        <a class="cap-sizer-link" href="https://www.stormykromer.com/free-cap-sizer">Get Your Free Cap Sizer Here</a>
+
+        <div class="content">
+
+            <div class="container w900">
+
+                <div id="size-guide" class="sizing-block">
+
+                    <div class="video-player-wrapper setBackground" data-background="{{cdn '/assets/img/video-placeholder.jpg'}}">
+
+                        <div class="content">
+
+                            <a href="#" data-reveal-id="modal-sizing-mens" class="button--video"><span>Watch</span> <div class="button--circle"><span><svg class="icon icon-play"><use xlink:href="#icon-play-solid"></use></svg></span></div> <span>Video</span></a>
+
+                            <div class="texture-overlay texture-overlay-beige"></div>
+                            <div class="color-overlay"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div id="modal-sizing-mens" class="modal modal--large modal--video" data-reveal>
+                        <a href="#" class="modal-close" aria-label="{{lang 'common.close'}}" role="button">
+                            <span aria-hidden="true">&#215;</span>
+                        </a>
+                        <div class="modal-content">
+                            <iframe tabindex="0" width="1280" height="720" src="https://www.youtube.com/embed/7g-SgDQSH-8?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                        <div class="loadingOverlay"></div>
+                    </div>
+
+                    {{> components/sk/sizing/calculator }} 
+
+                            <div class="sizing-chart-wrapper" id="size-chart">
+
+                                <div class="caption"><svg class="icon icon-cap"><use xlink:href="#icon-hat"></use></svg> 7 &frac38; is the most common men's size</div>
+
+                                <!-- <div class="sizing-chart">
+
+                                    <div class="table-header">
+                                        <div>Sizing</div>
+                                        <div>IN"</div>
+                                        <div>CM'</div>
+                                        <div>Hat Size</div>
+                                    </div>
+
+                                    <div class="table-content">
+
+                                        <div class="table-row">
+
+                                            <div class="table-label"><div>XS</div></div>
+
+                                            <div class="table-size-wrapper">
+
+                                                <div class="table-size-cell">
+                                                    <div class="table-size">20 &frac38;</div>
+                                                    <div class="table-size">52</div>
+                                                    <div class="table-size table-cap-size" data-size="6-12">6 &frac12;</div>
+                                                </div>
+
+                                                <div class="table-size-cell">
+                                                    <div class="table-size">20 &frac34;</div>
+                                                    <div class="table-size">53</div>
+                                                    <div class="table-size table-cap-size" data-size="6-58">6 &frac58;</div>
+                                                </div>
+
+                                                <div class="table-size-cell">
+                                                    <div class="table-size">21 &frac18;</div>
+                                                    <div class="table-size">54</div>
+                                                    <div class="table-size table-cap-size" data-size="6-34">6 &frac34;</div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div class="table-row">
+
+                                            <div class="table-label"><div>S</div></div>
+
+                                            <div class="table-size-wrapper">
+
+                                                <div class="table-size-cell">
+                                                    <div class="table-size">21 &frac12;</div>
+                                                    <div class="table-size">55</div>
+                                                    <div class="table-size table-cap-size" data-size="6-78">6 &frac78;</div>
+                                                </div>
+
+                                                <div class="table-size-cell">
+                                                    <div class="table-size">21 &frac78;</div>
+                                                    <div class="table-size">56</div>
+                                                    <div class="table-size table-cap-size" data-size="7">7</div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div class="table-row">
+
+                                            <div class="table-label"><div>M</div></div>
+
+                                            <div class="table-size-wrapper">
+
+                                                <div class="table-size-cell">
+                                                    <div class="table-size">22 &frac14;</div>
+                                                    <div class="table-size">57</div>
+                                                    <div class="table-size table-cap-size" data-size="7-18">7 &frac18;</div>
+                                                </div>
+
+                                                <div class="table-size-cell">
+                                                    <div class="table-size">22 &frac58;</div>
+                                                    <div class="table-size">58</div>
+                                                    <div class="table-size table-cap-size" data-size="7-14">7 &frac14;</div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div class="table-row">
+
+                                            <div class="table-label"><div>L</div></div>
+
+                                            <div class="table-size-wrapper">
+
+                                                <div class="table-size-cell common-size">
+                                                    <div class="table-size">
+                                                    <svg class="icon icon-cap"><use xlink:href="#icon-hat"></use></svg> 23
+                                                    </div>
+                                                    <div class="table-size">59</div>
+                                                    <div class="table-size table-cap-size" data-size="7-38">7 &frac38;</div>
+                                                </div>
+
+                                                <div class="table-size-cell">
+                                                    <div class="table-size">23 &frac12;</div>
+                                                    <div class="table-size">60</div>
+                                                    <div class="table-size table-cap-size" data-size="7-12">7 &frac12;</div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div class="table-row">
+
+                                            <div class="table-label"><div>XL</div></div>
+
+                                            <div class="table-size-wrapper">
+
+                                                <div class="table-size-cell">
+                                                    <div class="table-size">23 &frac78;</div>
+                                                    <div class="table-size">61</div>
+                                                    <div class="table-size table-cap-size" data-size="7-58">7 &frac58;</div>
+                                                </div>
+
+                                                <div class="table-size-cell">
+                                                    <div class="table-size">24 &frac14;</div>
+                                                    <div class="table-size">62</div>
+                                                    <div class="table-size table-cap-size" data-size="7-34">7 &frac34;</div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div class="table-row">
+
+                                            <div class="table-label"><div>XXL</div></div>
+
+                                            <div class="table-size-wrapper">
+
+                                                <div class="table-size-cell">
+                                                    <div class="table-size">24 &frac58;</div>
+                                                    <div class="table-size">63</div>
+                                                    <div class="table-size table-cap-size" data-size="7-78">7 &frac78;</div>
+                                                </div>
+
+                                                <div class="table-size-cell">
+                                                    <div class="table-size">25</div>
+                                                    <div class="table-size">64</div>
+                                                    <div class="table-size table-cap-size" data-size="8">8</div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div> -->
+
+                                <div class="sizing-chart">
+                                    <table>
+                                        <thead>
+                                        <tr class="table-header">
+                                            <th class="table-header-cell">Sizing</th>
+                                            <th class="table-header-cell">IN"</th>
+                                            <th class="table-header-cell">CM'</th>
+                                            <th class="table-header-cell">Hat Size</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody class="table-content">
+                                        <!-- XS -->
+                                        <tr><td rowspan="3">XS</td><td>20 ⅜</td><td>52</td><td>6 ½</td></tr>
+                                        <tr><td>20 ¾</td><td>53</td><td>6 ⅝</td></tr>
+                                        <tr><td>21 ⅛</td><td>54</td><td>6 ¾</td></tr>
+
+                                        <!-- S -->
+                                        <tr><td rowspan="2">S</td><td>21 ½</td><td>55</td><td>6 ⅞</td></tr>
+                                        <tr><td>21 ⅞</td><td>56</td><td>7</td></tr>
+
+                                        <!-- M -->
+                                        <tr><td rowspan="2">M</td><td>22 ¼</td><td>57</td><td>7 ⅛</td></tr>
+                                        <tr><td>22 ⅝</td><td>58</td><td>7 ¼</td></tr>
+
+                                        <!-- L -->
+                                        <tr>
+                                            <td rowspan="2">L</td>
+                                            <td>
+                                            <svg class="icon icon-cap" style="height: 1em; vertical-align: middle; margin-right: 4px; fill:#ab2430!important;">
+                                                <use xlink:href="#icon-hat"></use>
+                                            </svg>
+                                            23
+                                            </td>
+                                            <td>59</td>
+                                            <td>7 ⅜</td>
+                                        </tr>
+                                        <tr><td>23 ½</td><td>60</td><td>7 ½</td></tr>
+
+                                        <!-- XL -->
+                                        <tr><td rowspan="2">XL</td><td>23 ⅞</td><td>61</td><td>7 ⅝</td></tr>
+                                        <tr><td>24 ¼</td><td>62</td><td>7 ¾</td></tr>
+
+                                        <!-- XXL -->
+                                        <tr><td rowspan="2">XXL</td><td>24 ⅝</td><td>63</td><td>7 ⅞</td></tr>
+                                        <tr><td>25</td><td>64</td><td>8</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>   
+
+{{/partial}}
+
+{{> layout/base}}

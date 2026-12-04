@@ -1,0 +1,366 @@
+// =============================================================================
+// STENCIL
+// =============================================================================
+
+
+// Tools
+// -----------------------------------------------------------------------------
+//
+// 1. Import Citadel's toolkit for use.
+//
+// -----------------------------------------------------------------------------
+
+@import "../../node_modules/@bigcommerce/citadel/dist/tools/toolkit"; // 1
+@import "tools/tools";
+
+// Settings
+// -----------------------------------------------------------------------------
+//
+// 1. Stencil global settings get imported first.
+// 2. Import all Citadel and Foundation settings.
+// 3. Common aria helpers.
+// 4. Import Stencil's component settings overrides.
+// 5. Import tools which set/reset Citadel's global settings, to be consumed by
+//    the rest of Stencil.
+// 6. Import Citadel's version of foundation.
+//      - This enables the ability to "null" variables in the Stencil settings.
+//.gift-parent-container
+// -----------------------------------------------------------------------------
+
+@import "settings/global/global"; // 1
+
+@import "../../node_modules/@bigcommerce/citadel/dist/settings/global/global"; // 2
+
+@import "settings/global/tools"; // 5
+
+@import "../../node_modules/@bigcommerce/citadel/dist/settings/normalize/normalize"; // 2
+@import "../../node_modules/@bigcommerce/citadel/dist/settings/foundation/foundation"; // 2
+@import "../../node_modules/@bigcommerce/citadel/dist/settings/bigcommerce/bigcommerce"; // 2
+
+@import "../../node_modules/@bigcommerce/citadel/dist/vendor/foundation/foundation"; // 6
+
+@import "settings/normalize/normalize"; // 4
+@import "settings/vendor/vendor"; // 4
+@import "settings/foundation/foundation"; // 4
+@import "settings/citadel/citadel"; // 4
+@import "settings/stencil/stencil"; // 4
+@import "settings/layouts/layouts"; // 4
+
+
+// Utilities
+// -----------------------------------------------------------------------------
+
+@import "utilities/utilities";
+@import "../../node_modules/@bigcommerce/citadel/dist/utilities/utilities";
+
+
+// Components
+// -----------------------------------------------------------------------------
+//
+// 1. Import Citadel's normalize dependency.
+// 2. Import Citadel's components.
+// 2. Import Stencil's component additions and custom components.
+//
+// -----------------------------------------------------------------------------
+
+@import "../../node_modules/@bigcommerce/citadel/dist/vendor/normalize/normalize"; // 1
+@import "../../node_modules/@bigcommerce/citadel/dist/components/components"; // 2
+@import "common/index"; // 3
+@import "components/components"; // 6
+
+
+// Layouts
+// -----------------------------------------------------------------------------
+//
+// 1. Stencil design layout files (example: Header or Footer).
+//
+// -----------------------------------------------------------------------------
+
+@import "layouts/layouts"; // 1
+
+@import "vendor/jstree/style";
+@import "vendor/fancybox/jquery.fancybox.scss";
+
+//SK
+@import "sk/global";
+@import "sk/buttons";
+@import "sk/categoryblocks";
+@import "sk/ogcap";
+@import "sk/petblock";
+@import "sk/petlander";
+@import "sk/threecol";
+@import "sk/valueplan";
+@import "sk/sizing";
+@import "sk/pages";
+@import "sk/ourstory";
+@import "sk/twocol";
+@import "sk/retailers";
+@import "sk/landing";
+@import "sk/about-two-col";
+@import "sk/collage";
+@import "sk/about";
+
+//AOC Custom
+@import "footer-header";
+@import "aoc-custom/home";
+@import "aoc-custom/product-card";
+@import "aoc-custom/category";
+@import "aoc-custom/product";
+@import "aoc-custom/cart";
+@import "aoc-custom/global";
+@import "aoc-custom/new-arrivals-pb";
+
+
+
+//maxx
+@media(max-width:1045px){
+ .product-review-container-up img{
+  object-fit: cover;
+  height:400px;
+ }
+}
+.product-review-container-up .container-abs-review .author-review{
+    @media(max-width:550px){
+        font-size:14px;
+        display:block;
+        text-align: center;
+    }
+}
+
+
+@media(max-width:800px){
+ .product-review-container-up .container-abs-review{
+  padding-left:30px;
+  padding-right:30px;
+ }
+}
+@media(max-width:630px){
+ .product-review-container-up img{
+  height:500px;
+  object-position: left;
+ }
+}
+
+@media(max-width:450px){
+ .product-review-container-up img{
+  height:600px;
+  object-position: center;
+ }
+}
+
+[data-product-attribute="swatch"]{
+    text-align: left;
+}
+
+
+
+
+footer.footer .aoc-container .aoc-grid .aoc-col .footer-logo{
+    display: flex;
+    flex-wrap: wrap;
+    height: 100%;
+    justify-content: flex-end;
+    flex-direction: column;
+    
+    .Footer.homepage.link{
+        margin-bottom:auto;
+        img{
+            max-width:85%;
+        }
+    }
+    .tel-foot{
+            margin-bottom: 13px;
+            display: block;
+            width: 100%;
+            margin-top:25px;
+    }
+    .info-foot-domain{
+        width: 100%;
+        display: block;
+        margin-bottom: auto;
+        font-weight: 200;
+    }
+    .tg-last{
+            margin-bottom: 23px;
+            font-weight: 200;
+    }
+    .tg-first,.tg-second,.tg-last{
+        font-weight:200;
+    }
+    
+}
+
+
+
+footer.footer .aoc-container .aoc-grid .aoc-col.text-right{
+    @media(max-width:450px){
+        width:90%;
+        margin:0 auto;
+        // .footer-customer-care{
+        //     height: 30px;
+        //     overflow: hidden;
+        //     border-bottom: 2px solid white;
+        // }
+        .dhead{
+            display:inline;
+        }
+    }
+}
+.hidden-elem-plus{
+    display:none;
+    @media(max-width:450px){
+            width: max-content;
+            float: right;
+            margin: 0;
+    }
+}
+
+#add-to-cart-wrapper{
+    flex-wrap:wrap;
+    align-items:flex-start !important;
+    .form-field--increments{
+        order:2;
+    }
+    .alertBox{
+        order:1;
+        width:100%;
+    }
+    .add-to-cart-buttons{
+        order:3;
+        width:49%;
+        margin-right:13px;
+        @media(max-width:600px){
+            width:100%;
+            margin-right:0px;
+        }
+    }
+}
+
+.klaviyo-bis-trigger{
+    padding-left: 40px;
+    padding-right: 40px;
+    height: auto;
+    margin-top:15px !important;
+    display: flex;
+    border: 1px solid #ccc;
+    width: 49%;
+    text-decoration: none;
+    @media(max-width:600px){
+        width:100%;
+        position:relative;
+        top:0.5rem;
+    }
+    padding-top: 17px;
+    padding-bottom: 17px;
+    text-align: center;
+    margin: 0;
+    justify-content: center;
+    background-color:#4d4d4f;
+    color:white;
+    &:hover{
+        background-color:white !important;
+        color:#4d4d4f !important;
+    }
+}
+
+
+@media(max-width:1024px){
+    .gift-parent-container{
+        height:60px !important;
+        width:60px !important;
+        border-radius:14px !important;
+    }
+}
+
+#svg-loader{
+    display:none !important;
+}
+.quickView{
+    .container-anniversary-sale{
+        display:none !important;
+    }
+}
+#bg-foot-product-image{
+    background-image:url("https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/sk-plaid-pattern-2x.png");
+    background-repeat: no-repeat;
+    background-size:cover;
+    height:560px;
+    @media(max-width:1090px){
+        height:700px;
+    }
+    @media(max-width:768px){
+        background-image:url("https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/sk-plaid-pattern.png?t=1750853252");
+    }
+}
+
+
+// modified ==========================================================
+
+// @media(max-width:1080px){
+//     .form-option-expanded{
+//         left:55px !important;
+//     }
+// }
+
+
+.aoc-prod-col.productView-details.product-options{
+    @media(max-width:1080px){
+        max-width:90%;
+        margin:0 auto;
+        padding:0 !important;
+        float:none !important;
+    }
+}
+
+
+.aoc-prod-col.productView-details.product-data{
+    @media(max-width:1080px){
+        float:none !important;
+    }
+}
+
+
+.productView-options #add-to-cart-wrapper .add-to-cart-buttons{
+    @media(min-width:551px) and (max-width:600px){
+        margin-left:0 !important;
+        margin-top:15px !important;
+    }
+}
+
+.videoGallery-item{
+    @media(max-width:1080px){
+        padding-left:0 !important;
+        padding-right:0 !important;
+    }
+}
+@media(max-width:1080px){
+    .videoGallery-list{
+        margin:0 !important;    
+    }
+}
+//end of added modified =================================================================
+
+@media(max-width:799px){
+    .cart-header .checkout-button-absolute{
+        top:93px !important;
+        right:21px !important;
+    }
+}
+
+@media(max-width:1090px){
+    .gift-parent-container{
+        display:none !important;
+    }
+}
+.p-shipping-notice, p.p-shipping-notice{
+    @media(max-width:768px){
+        font-size:14px !important;
+    }
+}
+
+[data-quantity-change] .form-label.form-label--alternate.form-label-qty-mobile{
+    margin-right:13px;
+}
+.form-option-expanded{
+    width:109px;
+}

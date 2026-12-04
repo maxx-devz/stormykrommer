@@ -1,0 +1,90 @@
+<div id="facetedSearch" class="facetedSearch sidebarBlock">
+    {{> components/faceted-search/selected-facets selected}}
+
+    <a href="#facetedSearch-navList" role="button" class="facetedSearch-toggle toggleLink" data-collapsible>
+        <span class="facetedSearch-toggle-text">
+            {{#if facets.length '>' 2}}
+                {{lang 'search.faceted.browse-by'}} {{join (pluck facets 'title') ', ' limit=2}} &amp; {{toLowerCase (lang 'search.faceted.more')}}
+            {{else}}
+                {{lang 'search.faceted.browse-by'}} {{join (pluck facets 'title') ', ' lastSeparator=' & '}}
+            {{/if}}
+        </span>
+
+        <span class="facetedSearch-toggle-indicator">
+            <span class="toggleLink-text toggleLink-text--on">
+                {{lang 'search.faceted.hide-filters'}}
+
+                <i class="icon" aria-hidden="true">
+                    <svg><use href="#icon-keyboard-arrow-up"/></svg>
+                </i>
+            </span>
+
+            <span class="toggleLink-text toggleLink-text--off">
+                {{lang 'search.faceted.show-filters'}}
+
+                <i class="icon" aria-hidden="true">
+                    <svg><use href="#icon-keyboard-arrow-down"/></svg>
+                </i>
+            </span>
+        </span>
+    </a>
+
+    {{#any facets visible=true}}
+        <div id="facetedSearch-navList"
+            class="facetedSearch-navList"
+        >
+            <div class="accordion accordion--navList">
+
+                <div class="accordion-block">
+                    <div class="accordion-heading accordion-nav-clear-holder">
+                        <button type="button" class="accordion-navigation toggleLink" data-collapsible="#facetedSearch-content--category" aria-label="Color" aria-controls="facetedSearch-content--color" aria-expanded="false">
+                            <span class="accordion-title">
+                                Switch Category
+                            </span>
+                    
+                            <span>
+                                <svg class="icon accordion-indicator toggleLink-text toggleLink-text--off">
+                                    <use href="#icon-add"></use>
+                                </svg>
+                                <svg class="icon accordion-indicator toggleLink-text toggleLink-text--on">
+                                    <use href="#icon-remove"></use>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+
+                    <div id="facetedSearch-content--category" class="accordion-content {{#if category.subcategories}}is-open{{/if}}">
+                        <ul id="facetedSearch-navList--category" data-facet="category" class="navList" data-has-more-results="true">
+                            <li class="navList-action">
+                                <a class="navList-action" href="/mens">Mens</a>
+                            </li>
+                            <li class="navList-action">
+                                <a class="navList-action" href="/womens">Womens</a>
+                            </li>
+                            <li class="navList-action">
+                                <a class="navList-action" href="/kids">Kids</a>
+                            </li>
+                            <li class="navList-action">
+                              <a class="navList-action" href="/pet">Pet</a>
+                            </li>
+                            <li class="navList-action">
+                              <a class="navList-action" href="/gift-home">Gift & Home</a>
+                            </li>
+                            <li class="navList-action">
+                                <a class="navList-action" href="/sale">Outlet</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                {{#each facets}}
+                    {{#if visible}}
+                        {{{dynamicComponent 'components/faceted-search/facets'}}}
+                    {{/if}}
+                {{/each}}
+            </div>
+
+            <div class="blocker" style="display: none;"></div>
+        </div>
+    {{/any}}
+</div>

@@ -1,0 +1,93 @@
+<div class="container">
+    <form class="form" onsubmit="return false" data-url="{{urls.search}}" data-quick-search-form>
+        <fieldset class="form-fieldset">
+            <div class="form-field">
+                <label class="is-srOnly" for="{{name}}">{{lang "search.quick_search.input_label"}}</label>
+                <input class="form-input"
+                       data-search-quick
+                       name="{{name}}"
+                       id="{{name}}"
+                       data-error-message="{{lang 'search.error.empty_field'}}"
+                       placeholder="{{lang 'search.quick_search.input_placeholder'}}"
+                       autocomplete="off"
+                >
+            </div>
+        </fieldset>
+    </form>
+    <section class="quickSearchResults" data-bind="html: results">
+    </section>
+    <a href="#" class="quickSearch-seeAll" style="display:none;">
+        See All "<span class="quickSearch-seeAllText"></span>"
+    </a>
+    <p role="status"
+       aria-live="polite"
+       class="aria-description--hidden"
+       data-search-aria-message-predefined-text="{{{lang 'search.results.quick_count_live'}}}"
+    ></p>
+</div>
+
+<script>
+window.addEventListener('load', function () {
+    document.querySelectorAll('[data-search-quick]').forEach(function (input) {
+        var container = input.closest('.container');
+        if (!container) return;
+
+        var seeAllLink = container.querySelector('.quickSearch-seeAll');
+        if (!seeAllLink) return;
+
+        var currentQuery = '';
+        var interval = null;
+
+        input.addEventListener('input', function () {
+            currentQuery = input.value.trim();
+
+            if (!currentQuery) {
+                seeAllLink.style.display = 'none';
+                clearInterval(interval);
+                return;
+            }
+
+            seeAllLink.href = '/search.php?search_query=' + encodeURIComponent(currentQuery);
+            seeAllLink.style.display = 'block';
+
+            clearInterval(interval);
+            interval = setInterval(function () {
+                if (!seeAllLink.textContent.startsWith('See All')) {
+                    seeAllLink.innerHTML = 'See All "<span class="quickSearch-seeAllText">' + currentQuery + '</span>"';
+                    seeAllLink.href = '/search.php?search_query=' + encodeURIComponent(currentQuery);
+                    seeAllLink.style.display = 'block';
+                }
+            }, 100);
+        });
+
+        // Stop interval when input is cleared or search closes
+        input.addEventListener('blur', function () {
+            clearInterval(interval);
+        });
+    });
+});
+</script>
+
+<!-- <script>
+window.addEventListener('load', function () {
+    document.querySelectorAll('[data-search-quick]').forEach(function (input) {
+        var container = input.closest('.container');
+        if (!container) return;
+
+        var seeAllLink = container.querySelector('.quickSearch-seeAll');
+        var seeAllText = container.querySelector('.quickSearch-seeAllText');
+        if (!seeAllLink || !seeAllText) return;
+
+        input.addEventListener('input', function () {
+            var query = input.value.trim();
+            if (!query) {
+                seeAllLink.style.display = 'none';
+                return;
+            }
+            seeAllText.textContent = query; 
+            seeAllLink.href = '/search.php?search_query=' + encodeURIComponent(query);
+            seeAllLink.style.display = 'block';
+        });
+    });
+});
+</script> -->

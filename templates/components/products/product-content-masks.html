@@ -1,0 +1,278 @@
+<script>
+  productGalleryImages = [];
+  {{#each product.images}}
+      productGalleryImages.push({
+          src: '{{getImage this "thumbnail" (cdn ../theme_settings.default_image_product)}}',
+          opts: {
+              caption: '{{this.alt}}'
+          }
+      });
+  {{/each}}
+</script>
+
+<section class="productView-details productView-details-desktop">
+
+  <div class="productView-title-wrapper">
+
+    <h1 class="productView-title h1" {{#if schema}}itemprop="name"{{/if}}>{{product.title}}</h1>
+
+    <div class="productView-price">
+
+        {{#if product.call_for_price}}
+        <p>
+          {{product.call_for_price}}
+        </p>
+        {{/if}}
+
+        {{#or customer (if theme_settings.restrict_to_login '!==' true)}}
+            {{> components/products/price price=product.price schema_org=schema}}
+        {{else}}
+            {{> components/common/login-for-pricing}}
+        {{/or}}
+
+    </div>
+
+  </div>
+
+  {{#each product.reviews.messages}}
+      {{#if error}}
+          {{> components/common/alert/alert-error error}}
+      {{/if}}
+      {{#if success}}
+          {{> components/common/alert/alert-success success}}
+      {{/if}}
+  {{/each}}
+
+  <div class="productView-review-wrapper">
+
+      <div class="productView-rating"{{#if schema}} itemprop="aggregateRating" itemscope itemtype="http://schema.org/AggregateRating"{{/if}}>
+        {{#if settings.show_product_rating}}
+            {{#if schema}}
+              <meta itemprop="ratingValue" content="{{product.rating}}">
+            {{/if}}
+
+            {{#if product.num_reviews '>' 0}}
+                {{#if schema}}
+                    <meta itemprop="ratingCount" content="{{product.num_reviews}}">
+                    <meta itemprop="reviewCount" content="{{product.num_reviews}}">
+                {{/if}}
+            {{/if}}
+            {{> components/products/ratings rating=product.rating}}
+        {{/if}}
+
+        <span class="{{#if product.num_reviews '>' 0}}productView-anchor-reviews{{else}}productView-no-reviews{{/if}}">
+            {{#if product.num_reviews '>' 0}}
+                <a href="#product-reviews">
+                    {{lang 'products.reviews.link_to_review' total=product.num_reviews}}
+                </a>
+            {{else}}
+                {{lang 'products.reviews.link_to_review' total=product.num_reviews}}
+                <br/>
+                <span class="productView-reviewLink">
+                  <a href="{{product.url}}{{#if is_ajax}}#writeReview{{/if}}"
+                      {{#unless is_ajax }}data-reveal-id="modal-review-form"{{/unless}}>
+                      {{lang 'products.reviews.new'}}
+                  </a>
+                </span>
+            {{/if}}
+        </span>
+    </div><!-- .productView-rating -->
+
+    {{#each product.custom_fields}}
+      {{#if status '==' 'newcolors'}}
+        <div class="new-color-tag">New Color(s) Available</div>
+      {{/if}}
+    {{/each}}
+
+  </div>
+
+</section>
+
+<section class="productView-tools">
+  <div class="productView-options">
+      {{#if product.release_date }}
+          <p>{{product.release_date}}</p>
+      {{/if}}
+      <form class="form" method="post" action="{{product.cart_url}}" enctype="multipart/form-data"
+            data-cart-item-add>
+          <input type="hidden" name="action" value="add">
+          <input type="hidden" name="product_id" value="{{product.id}}"/>
+              {{#each product.customizations}}
+                  {{{dynamicComponent 'components/products/customizations'}}}
+              {{/each}}
+          <div data-product-option-change style="display:none;">
+              {{#each product.options}}
+                  {{{dynamicComponent 'components/products/options'}}}{{/each}}
+
+                  <div class="form-increment form-field form-field--increments">
+                  <label class="form-label form-label--alternate"
+                         for="qty[]">{{lang 'products.quantity'}}</label>
+
+                  <div class="form-increment" data-quantity-change>
+
+                  <input class="form-input form-select form-select--small form-input--incrementTotal"
+                    id="qty[]"
+                    name="qty[]"
+                    value="{{#if product.min_purchase_quantity}}{{product.min_purchase_quantity}}{{else}}1{{/if}}"
+                    aria-live="polite">
+
+                  </input>
+              </div>
+
+              <em>Orders limited to 200 maximum.</em>
+
+          </div>
+          {{#if product.event_date}}
+              {{> components/products/event-date}}
+          {{/if}}
+          <div class="form-field form-field--stock{{#unless product.stock_level}} u-hiddenVisually{{/unless}}">
+              <label class="form-label form-label--alternate">
+                  {{lang 'products.current_stock'}}
+                  <span data-product-stock>{{product.stock_level}}</span>
+              </label>
+          </div>
+          <p class="p-shipping-notice show-tablet">
+              {{#if cart.sub_total.value "<" 99}}
+                <span class="no-free-shipping">{{concat "You are $" (concat (toFixed (subtract 99 cart.sub_total.value) 2) " away from free ground shipping.")}}</span>
+              {{else}}
+              <span class="free-shipping">Congrats, you've qualified for free ground shipping!</span>
+              {{/if}}
+            </p>
+          {{#if product.can_purchase}}
+              {{> components/products/add-to-cart}}
+          {{/if}}
+          {{#if product.out_of_stock}}
+              {{#if product.out_of_stock_message}}
+                  {{> components/common/alert/alert-error product.out_of_stock_message}}
+                  <a href="#">Monthly payments with Affrim - learn more</a>
+              {{else}}
+                  {{> components/common/alert/alert-error (lang 'products.sold_out')}}
+              {{/if}}
+          {{/if}}
+
+      </form>
+          <div class="klarna-block" style="margin: 20px auto 0px auto; text-align: center;">
+              <klarna-placement
+                  data-id="5c46eb0e-d414-488e-bddc-a1017bbb61cb"
+                  data-total_amount="{{product.price.without_tax.value}}"
+              ></klarna-placement>
+              <!-- end Placement -->
+          </div>
+      {{#each product.shipping_messages}}
+          {{> components/common/alert/alert-info message}}
+      {{/each}}
+  </div>
+
+  <article class="productView-description">
+
+      {{#if product.detail_messages}}
+      <div class="accordion-wrapper">
+
+          <button class="accordion-standard">Details</button>
+          <div class="accordion-panel">
+              {{product.detail_messages}}
+              <dl class="productView-info">
+                  {{#if product.upc}}
+                      <dt class="productView-info-name">{{lang 'products.upc'}}</dt>
+                      <dd class="productView-info-value" data-product-upc>{{product.upc}}</dd>
+                  {{/if}}
+                  {{#if product.condition}}
+                      <dt class="productView-info-name">{{lang 'products.condition'}}</dt>
+                      <dd class="productView-info-value">{{product.condition}}</dd>
+                  {{/if}}
+                  {{#if product.availability}}
+                      <dt class="productView-info-name">{{lang 'products.availability'}}</dt>
+                      <dd class="productView-info-value">{{product.availability}}</dd>
+                  {{/if}}
+                  {{#if product.weight}}
+                      <dt class="productView-info-name">{{lang 'products.weight'}}</dt>
+                      <dd class="productView-info-value" data-product-weight>{{product.weight}}</dd>
+                  {{/if}}
+                  {{#if product.min_purchase_quantity}}
+                      <dt class="productView-info-name">{{lang 'products.min_purchase_quantity'}}</dt>
+                      <dd class="productView-info-value">{{lang 'products.purchase_units' quantity=product.min_purchase_quantity}}</dd>
+                  {{/if}}
+                  {{#if product.max_purchase_quantity}}
+                      <dt class="productView-info-name">{{lang 'products.max_purchase_quantity'}}</dt>
+                      <dd class="productView-info-value">{{lang 'products.purchase_units' quantity=product.max_purchase_quantity}}</dd>
+                  {{/if}}
+                  {{#if product.gift_wrapping_available}}
+                      <dt class="productView-info-name">{{lang 'products.gift_wrapping'}}</dt>
+                      <dd class="productView-info-value">{{lang 'products.gift_wrapping_available'}}</dd>
+                  {{/if}}
+                  {{#if product.shipping}}
+                      {{#if product.shipping.calculated}}
+                          <dt class="productView-info-name">{{lang 'products.shipping'}}</dt>
+                          <dd class="productView-info-value">{{lang 'products.shipping_calculated'}}</dd>
+                      {{else}}
+                          {{#if product.shipping.price.value '===' 0}}
+                              <dt class="productView-info-name">{{lang 'products.shipping'}}</dt>
+                              <dd class="productView-info-value">{{lang 'products.shipping_free'}}</dd>
+                          {{else}}
+                              <dt class="productView-info-name">{{lang 'products.shipping'}}</dt>
+                              <dd class="productView-info-value">{{lang 'products.shipping_fixed' amount=product.shipping.price.formatted}}</dd>
+                          {{/if}}
+                      {{/if}}
+                  {{/if}}
+                  {{#if product.bulk_discount_rates.length}}
+                      <dt class="productView-info-name">{{lang 'products.bulk_pricing.title'}}</dt>
+                      <dd class="productView-info-value">
+                          <a href="{{product.url}}"
+                              {{#unless is_ajax }}data-reveal-id="bulkPricingModal" {{/unless}}>
+                              {{lang 'products.bulk_pricing.view'}}
+                          </a>
+                      </dd>
+
+                      <div id="bulkPricingModal" class="modal modal--small" data-reveal>
+                          <div class="modal-header">
+                              <h2 class="modal-header-title">{{lang 'products.bulk_pricing.modal_title'}}</h2>
+                              <a href="#" class="modal-close" aria-label="Close"><span aria-hidden="true">&#215;</span></a>
+                          </div>
+                          <div class="modal-body">
+                              <p>{{lang 'products.bulk_pricing.instructions'}}</p>
+                              <ul>
+                              {{#each product.bulk_discount_rates}}
+                                  <li>
+                                      {{lang 'products.bulk_pricing.range' min=min max=max}}
+                                      {{#if type '===' 'percent'}}
+                                          {{lang 'products.bulk_pricing.percent' discount=discount.formatted}}
+                                      {{/if}}
+                                      {{#if type '===' 'fixed'}}
+                                          {{lang 'products.bulk_pricing.fixed' discount=discount.formatted}}
+                                      {{/if}}
+                                      {{#if type '===' 'price'}}
+                                          {{lang 'products.bulk_pricing.price' discount=discount.formatted}}
+                                      {{/if}}
+                                  </li>
+                              {{/each}}
+                              </ul>
+                          </div>
+                      </div>
+                  {{/if}}
+
+                  {{#if 1 '===' 2}}
+                      {{#each product.custom_fields}}
+                          <dt class="productView-info-name">{{name}}:</dt>
+                          <dd class="productView-info-value">{{{value}}}</dd>
+                      {{/each}}
+                  {{/if}}
+
+              </dl>
+          </div>
+      </div>
+
+      {{/if}}
+
+  </article>
+
+  <div id="previewModal" class="modal modal--large" data-reveal>
+    <a href="#" class="modal-close" aria-label="{{lang 'common.close'}}" role="button">
+        <span aria-hidden="true">&#215;</span>
+    </a>
+    <div class="modal-content"></div>
+    <div class="loadingOverlay"></div>
+  </div>
+
+  {{> components/products/modals/writeReview}}
+
+</section>

@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<config>
+  <settings>
+    <preloader image="images/new-5307.jpg" />
+    <userInterface showZoomButtons="true" showToolTips="true" showHotspotsButton="true" showFullScreenButton="false" showTogglePlayButton="true" showArrows="true" toolbarAlign="center" toolbarBackColor="transparent" toolbarHoverColor="#808285" toolbarForeColor="#A7A9AE" toolbarBackAlpha="0" toolbarAlpha="1" showProgressNumbers="true" showFullScreenToolbar="false" fullScreenBackColor="#FFFFFF" />
+    <control dragSpeed="0.13" doubleClickZooms="true" disableMouseControl="false" showHighresOnFullScreen="true" mouseHoverDrag="false" hideHotspotsOnLoad="false" hideHotspotsOnZoom="true" rowSensitivity="15" dragSensitivity="10" inBrowserFullScreen="false" doubleClickFullscreen="false" />
+    <rotation firstImage="0" rotate="false" rotatePeriod="7" bounce="false" rotateDirection="-1" forceDirection="false" inertiaRelToDragSpeed="true" inertiaTimeToStop="700" inertiaMaxInterval="120" useInertia="true" flipHorizontalInput="false" flipVerticalInput="false" bounceRows="true" />
+  </settings>
+  <hotspots />
+  <images rows="1" highresWidth="1000" highresHeight="667">
+    <image src="images/new-5307.jpg">
+      <highres src="images/new-5307.jpg" />
+    </image>
+    <image src="images/new-5308.jpg">
+      <highres src="images/new-5308.jpg" />
+    </image>
+    <image src="images/new-5309.jpg">
+      <highres src="images/new-5309.jpg" />
+    </image>
+    <image src="images/new-5310.jpg">
+      <highres src="images/new-5310.jpg" />
+    </image>
+    <image src="images/new-5311.jpg">
+      <highres src="images/new-5311.jpg" />
+    </image>
+    <image src="images/new-5312.jpg">
+      <highres src="images/new-5312.jpg" />
+    </image>
+    <image src="images/new-5313.jpg">
+      <highres src="images/new-5313.jpg" />
+    </image>
+    <image src="images/new-5314.jpg">
+      <highres src="images/new-5314.jpg" />
+    </image>
+  </images>
+</config>

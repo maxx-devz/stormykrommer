@@ -1,0 +1,71 @@
+{{#partial "page"}}
+<section class="page your-account account-page setBackground" data-background="{{cdn '/assets/img/bg-account-pages.jpg'}}">
+
+    {{#if settings.show_wishlist}}
+
+    <div class="page-header">
+
+        <div class="page-title">
+
+            {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+
+            <h2 class="h1">
+                {{#if forms.wishlist.id}}
+                    {{lang 'account.wishlists.edit'}}
+                {{else}}
+                    {{#if forms.wishlist.action}}
+                        {{lang 'account.wishlists.new'}}
+                    {{else}}
+                        {{lang 'account.wishlists.heading'}}
+                    {{/if}}
+                {{/if}}
+            </h2>
+
+        </div>
+
+    </div>
+
+    {{/if}}
+
+    <div class="aoc-container">
+        <div class="content">
+
+            <button class="account-toggle">Account Menu <svg class="icon icon-caret-down"><use xlink:href="#icon-caret-down"></use></svg></button>
+
+            <div class="nav-account">
+
+                {{> components/account/navigation account_page='wishlists'}}
+
+            </div>
+
+            <div class="account-content-wrapper">
+
+                {{> components/account/add-wishlist}}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+    ol.breadcrumbs {
+        text-align: center;
+    }
+    .login-row {
+        margin-top: 1rem;
+    }
+    .login-form {
+        margin-top: 0;
+    }
+    div.default-body {
+        padding-bottom: 0;
+    }
+    section.page.account-page.setBackground {
+        padding: 5rem 0;
+    }
+</style>
+{{/partial}}
+{{> layout/base}}

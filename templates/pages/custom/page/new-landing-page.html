@@ -1,0 +1,315 @@
+{{#partial "hero"}}
+    <div class="yt-container-desktop">
+        <iframe
+            id="yt-player"
+            width="100%"
+            height="788px"
+            src="https://www.youtube-nocookie.com/embed/TybjxJywRTU?enablejsapi=1&rel=0"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+        ></iframe>
+    </div>
+    <div class="yt-container-mobile">
+        <iframe
+        width="100%"
+        height="560"
+        src="https://www.youtube.com/embed/QHHqTB2YkDs"
+        title="YouTube video player"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        ></iframe>
+    </div>
+{{/partial}}
+
+{{#partial "page"}}
+
+    {{#each shipping_messages}}
+        {{> components/common/alert/alert-info message}}  
+    {{/each}}
+
+    <!--{{settings.storefront_api.token}}-->
+
+    <section class="aoc-section ice-outdoor-banner" id="ice-outdoor-banner">
+        <div class="aoc-container">
+            <div>
+                <h3>
+                    From the Ice to the Outdoors — <br/> Welcome to Stormy Kromer
+                </h3>
+                <p>
+                    Official Collaboration with the Detroit Red Wings®
+                </p>
+            </div>
+            <div>
+                <img src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/pondhockey2-2x.png?t=1760420813"/>
+                <div>
+                    <div>
+                        <p>Stormy Kromer was born in the Midwest back in 1903, when railroad engineer George “Stormy” Kromer needed a cap tough enough for cold winters. Today, every cap and jacket is cut and sewn in Michigan’s Upper Peninsula — the place we proudly call home and the heart of our brand.</p>
+                        <p>And when it comes to hockey, we’re all in. We back our hometown Ironwood Lumberjacks and partner with college teams like Western Michigan, Northern Michigan, Ferris State, and Michigan Tech. From pond hockey to the pros, Stormy Kromer is made for game day — and made for you.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="aoc-section red-wing-banner">
+        <div class="aoc-container">
+            <div>
+                <div>
+                    <p>Shop for the officially-licensed <br/> Red Wings Stormy Kromer at <br/> Little Caesars Arena</p>
+                    <img src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/group-542-2x.png?t=1760423148"/>
+                </div>
+            </div>
+            <div>
+                <img src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/60010-30z-2x.png?t=1760423206"/>
+            </div>
+        </div>
+    </section>
+
+    <section class="aoc-section aoc-section-spacing" id="otherCollections-section">
+        <div class="aoc-container">
+
+            <h3 class="desktop-collection-title">GEAR UP WITH STORMY KROMER</h3>
+            <h3 class="mobile-collection-title">GEAR UP WITH <br/> STORMY KROMER</h3>
+
+            <div class="aoc-grid aoc-grid-3 new-landing-collections">
+                <div class="aoc-col">
+                    <a title="{{ theme_settings.new_landing_caps_title }} link" href="{{ theme_settings.new_landing_caps_link }}" class="hvr-img">
+                        <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.new_landing_caps_img_link }}" alt="{{ theme_settings.new_landing_caps_img_title }} collection" title="{{ theme_settings.new_landing_caps_img_title }}">
+                        
+                        <div class="otherCollection-contents">
+                            <h2>{{ theme_settings.new_landing_caps_title }}</h2>
+                            <span class="a-underlined">SHOP NOW</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="aoc-col">
+                    <a title="{{ theme_settings.new_landing_men_title }} link" href="{{ theme_settings.new_landing_men_link }}" class="hvr-img">
+                        <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.new_landing_men_img_link }}" alt="{{ theme_settings.new_landing_men_img_title }} collection" title="{{ theme_settings.new_landing_men_img_title }}">
+                        
+                        <div class="otherCollection-contents">
+                            <h2>{{ theme_settings.new_landing_men_title }}</h2>
+                            <span class="a-underlined">SHOP NOW</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="aoc-col">
+                    <a title="{{ theme_settings.new_landing_women_title }} link" href="{{ theme_settings.new_landing_women_link }}" class="hvr-img">
+                        <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.new_landing_women_img_link }}" alt="{{ theme_settings.new_landing_women_img_title }} collection" title="{{ theme_settings.new_landing_women_img_title }}">
+                        
+                        <div class="otherCollection-contents">
+                            <h2>{{ theme_settings.new_landing_women_title }}</h2>
+                            <span class="a-underlined">SHOP NOW</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <!-- GQL for Product Cards-->
+    <script>
+        function colorGraphQL() {
+            if( $('#bestSeller-section .productCarousel article.card').length ) {
+                
+                var cardIds = [];
+                $('#bestSeller-section .productCarousel article.card').each(function(){
+                    cardIds.push($(this).attr('data-entity-id'));
+                });
+
+                cardIds = cardIds.map(Number);
+
+                //var jsContext = JSON.parse({{jsContext}});
+                //console.log(jsContext.tokenBruh);
+
+                //To fecth featuredProducts
+                //'Authorization':'Bearer {{ settings.storefront_api.token }}'
+
+                fetch('/graphql', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-type':'application/json',
+                        'Authorization':'Bearer {{ settings.storefront_api.token }}'
+                    },
+                    body: JSON.stringify({
+                        query: `
+                        query featuredProducts {
+                            site {
+                                products(entityIds: [`+ cardIds +`]) {
+                                edges {
+                                    node {
+                                    name
+                                    entityId
+                                    productOptions {
+                                        edges {
+                                        node {
+                                            displayName
+                                            ... on MultipleChoiceOption {
+                                            __typename
+                                            isVariantOption
+                                            values {
+                                                edges {
+                                                node {
+                                                    label
+                                                }
+                                                }
+                                            }
+                                            }
+                                        }
+                                        }
+                                    }
+                                    customFields {
+                                        edges {
+                                        node {
+                                            entityId
+                                            name
+                                            value
+                                        }
+                                        }
+                                    }
+                                    }
+                                }
+                                }
+                            }
+                            }
+                        `
+                    }),
+                })
+
+                .then(res => res.json())
+                .then(json => {
+
+                    console.log(json);
+                    
+                    if( $(json.data.site.products.edges).length != 0 ) {
+                        var ft_count = $(json.data.site.products.edges).length;
+                        var ftSlick_count = $('#bestSeller-section .slick-track article.card').length;
+
+                        if( ft_count == ftSlick_count ) {
+
+                            for (let ftCtr = 0; ftCtr < ftSlick_count; ftCtr++) {
+                                var cardOptions = $(json.data.site.products.edges[ftCtr].node.productOptions.edges[0].node.values.edges);
+                                var entityId = $(json.data.site.products.edges[ftCtr].node.entityId);
+                                var cardSelector = $('#bestSeller-section .slick-track').find("[data-entity-id='" + entityId[0] + "'");
+
+                                if( $(json.data.site.products.edges[ftCtr].node.customFields.edges[0]).length > 1 ) {
+                                    var cardBadge = $(json.data.site.products.edges[ftCtr].node.customFields.edges[0].node.value);
+                                }
+
+                                if( $(cardOptions).length > 1) { 
+                                    if( $(cardBadge).length ) {
+                                        $('<div class="badge badge-status badge-'+ cardBadge +')"><span>'+ cardBadge +'</span></div>').insertBefore( $(cardSelector).find('figure.card-figure a') );
+                                    }
+                                    $('<div class="text-center cardColorCtr"><span>' + $(cardOptions).length + ' COLORS AVAILABLE</span></div>').insertAfter( $(cardSelector).find("h3.card-title") );
+                                } else {
+                                    $('<div class="text-center cardColorCtr"><span>' + $(cardOptions).length + ' COLOR AVAILABLE</span></div>').insertAfter( $(cardSelector).find("h3.card-title") );
+                                }
+                
+                            }
+                            
+                            // Get the #bestSeller-section element
+                            const bestSellerSection = document.getElementById('bestSeller-section');
+                            
+                            // Check if the element exists
+                            if (bestSellerSection) {
+                            // Get the .slick-track element
+                            const slickTrack = bestSellerSection.querySelector('.slick-track');
+                            
+                            // Check if the .slick-track element exists
+                            if (slickTrack) {
+                                // Get all .productCarousel-slide elements
+                                const productSlides = slickTrack.querySelectorAll('.productCarousel-slide');
+                            
+                                // Reorder the elements in increasing order based on the product ID
+                                const sortedSlides = Array.from(productSlides).sort((a, b) => {
+                                const productIdA = parseInt(a.classList[1].split('-')[1]);
+                                const productIdB = parseInt(b.classList[1].split('-')[1]);
+                                return productIdA - productIdB;
+                                });
+                            
+                                // Append the sorted slides to the .slick-track element
+                                slickTrack.innerHTML = '';
+                                sortedSlides.forEach((slide) => slickTrack.appendChild(slide));
+                            }
+                            }
+                            
+                            document.getElementById('svg-loader').style.display = 'none';
+                            document.querySelector('section#bestSeller-section section.productCarousel').style.opacity = '1';
+                            
+                        } else {
+                            document.getElementById('svg-loader').style.display = 'none';
+                            document.querySelector('section#bestSeller-section section.productCarousel').style.opacity = '1';
+                        }
+                    } else {
+                        document.getElementById('svg-loader').style.display = 'none';
+                        document.querySelector('section#bestSeller-section section.productCarousel').style.opacity = '1';
+                    }
+                })
+            }
+        }
+
+        $(document).ready(function(){
+            colorGraphQL();
+        });
+    </script>
+
+    <!-- yt embed -->
+    <script>
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.body.appendChild(tag);
+
+    let player;
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('yt-player', {
+        events: {
+            'onStateChange': (event) => {
+            if (event.data === YT.PlayerState.ENDED) {
+                document.getElementById('end-screen').style.display = 'flex';
+            }
+            }
+        }
+        });
+    }
+    </script>
+
+    <script>
+    // Inject CSS for both containers
+    const style = document.createElement('style');
+    style.textContent = `
+        /* Shared base styles */
+        .yt-container-mobile,
+        .yt-container-desktop {
+        position: relative !important;
+        width: 100% !important;
+        overflow: hidden !important;
+        }
+
+        .yt-container-mobile > iframe,
+        .yt-container-desktop > iframe {
+        position: absolute !important;
+        width: 100% !important;
+        height: 100% !important;
+        top: 0;
+        left: 0;
+        }
+    `;
+    document.head.appendChild(style);
+
+    // Set aspect ratios (can differ between mobile and desktop)
+    const mobile = document.querySelector('.yt-container-mobile');
+    const desktop = document.querySelector('.yt-container-desktop');
+
+    if (mobile) mobile.style.paddingBottom = '56.25%'; // 16:9 for mobile
+    if (desktop) desktop.style.paddingBottom = '56.25%'; // or change to '50%' for 2:1, etc.
+    </script>
+
+{{/partial}}
+{{> layout/base}}  

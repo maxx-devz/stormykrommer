@@ -1,0 +1,313 @@
+/*PRODUCT THREE COLUMN BLOCKS*/
+
+.category-simple, .category-feature, .category-overview {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.category-feature {
+    padding: 30px 0px 40px 0px;
+    @include breakpoint("small") {
+        padding: 120px 0px 120px 0px;
+    }
+    &-no-mly { padding-bottom: 80px; }
+
+    .title-line-block {
+        margin-bottom: 40px;
+
+        @include breakpoint("small") {
+            margin-bottom: 80px;
+        }
+    }
+
+    .button {
+        margin-top: 0px;
+        margin-bottom: 40px;
+
+        @include breakpoint("small") {
+            margin-top: 40px;
+            margin-bottom: 0px;
+        }
+    }
+
+    .productGrid { position: relative; }
+
+    .product {
+        position: relative;
+        z-index: 90;
+    }
+}
+
+.category-simple { 
+
+    padding: 40px 0px 10px 0px; 
+
+    @include breakpoint("small") {
+        padding: 80px 0px 50px 0px; 
+    }
+
+    .h1 {
+      font-size: 24px;
+      @include breakpoint("small") {
+        font-size: 40px;
+      }
+    }
+}
+
+.top-paint-texture {
+    display: none;
+    background: url(../img/text-paintbrush-top.png);
+    width: 100%;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    height: 129px;
+
+    @include breakpoint("small") {
+        display: block;
+    }
+}
+
+.category-feature-text-treatment {
+    font-size: 30px;
+    font-weight: $fontWeight-bold;
+    text-transform: uppercase;
+    color: #e0ddd8;
+    opacity: .5;
+    //font-family: $fontFamily-serif;
+
+    @include breakpoint("small") {
+        font-size: 80px;
+    }
+
+    @media (min-width: 1160px) {
+        font-size: 120px;
+    }
+
+    @include breakpoint("xxlarge") {
+        font-size: 160px;
+    }
+
+    span {
+        display: block;
+        margin-bottom: -195px;
+        text-align: center;
+
+        @include breakpoint("small") {
+            margin-bottom: -220px;
+        }
+
+        @media (min-width: 1160px) {
+            margin-bottom: -240px;
+        }
+
+        @include breakpoint("xxlarge") {
+            margin-bottom: -260px;
+        }
+    }
+}
+
+/*CATEGORY WITH FEATURED IMAGE AND DESCRIPTION*/
+
+.category-overview {
+    padding: 60px 0px;
+
+    @include breakpoint("small") {
+        padding: 120px 0px;
+    }
+
+    .title-small { margin-bottom: 40px; }
+
+    .category-overview-content {
+        @include clearfix;
+        margin-bottom: 20px;
+        max-width: 100%;
+
+        @include breakpoint("xsmall") {
+            margin-bottom: 40px;
+            max-width: 90%;
+        }
+
+        @include breakpoint("medium") {
+            max-width: 1240px;
+        }
+    }
+
+    .left-col {
+        text-align: left;
+        float: none;
+        height: auto;
+        width: 100%;
+        margin: 0 auto;
+
+        p {
+            width: 90%;
+            margin: 0 auto 30px auto;
+
+            @include breakpoint("small") {
+                width: 100%;
+            }
+        }
+
+        @include breakpoint("small") {
+            @include grid-column(4, $float: left);
+        }
+    }
+
+    .right-col {
+        text-align: right;
+        float: none;
+        height: auto;
+        width: 90%;
+        margin: 0 auto;
+
+        figure {
+            margin: 0px auto;
+            text-align: center;
+
+            @include breakpoint("small") {
+                margin: 0px;
+                max-width: 90%;
+                margin-left: auto;
+            }
+        }
+
+        @include breakpoint("small") {
+            @include grid-column(7, $float: left, $push: 1);
+        }
+    }
+}
+
+/*CATEGORY THREE COL*/
+
+.categories-four-col {
+    background: url('../img/cat-beige-grunge.png') top center repeat-x;
+    position: relative;
+    text-align: center;
+    padding: 30px 0px 20px 0px;
+
+    @include breakpoint("xsmall") {
+        padding: 60px 0px;
+    }
+
+    @include breakpoint("small") {
+        padding: 120px 0px;
+    }
+
+    .h3 {
+        margin-top: 0;
+        margin-bottom: 15px;
+        @include breakpoint("small") {
+            margin-bottom: 30px;
+        }
+    }
+    .w900 .h3 { margin-top: 0px; }
+
+    a {
+        margin-top: 30px;
+        display: block;
+        text-decoration: none;
+        color: $color-textBase;
+        transition: color 500ms ease;
+        
+        @include breakpoint("small") {
+            margin-top: 0px;
+        }
+
+    }
+
+    img {
+        width: 100%;
+        box-shadow: -1px 2px 22px -4px rgba(0,0,0,0.25);
+        transition: box-shadow 500ms ease;
+    }
+
+    ul {
+        margin: 0px;
+        list-style-type: none;
+        @include clearfix;
+
+        .category-item {
+            margin: 0px;
+            float: none;
+            width: 100%;
+            margin: auto;
+
+            @media (min-width: 700px) {
+                @include grid-column(3, $float: left);
+            }
+
+            a {
+                &:hover {
+                    .h3 { color: stencilColor("color-secondary");}
+                    img { box-shadow: -1px 2px 22px -4px rgba(0,0,0,0.7); }
+                }
+            }
+        }
+    }
+
+    .h3 {
+        text-transform: uppercase;
+        //font-family: $fontFamily-titles;
+        font-weight: $fontWeight-bold;
+    }
+
+    .account {
+        margin-bottom: 0;
+        .account-body { padding: 50px; }
+        .button--large {
+            min-width: auto;
+            max-width: 100%;
+            width: 100%;
+        }
+        .form-field {
+            margin-bottom: 0;
+            &:first-of-type { width: 75%; }
+            &:last-of-type { width: 25%; }
+        }
+        .alertBox { margin-bottom: 0; }
+        #formCapRegistration {
+            border-top: none;
+        }
+        h3 {
+            margin: 0;
+            font-size: 1.8em;
+            margin-bottom: .5em;
+        }
+        input {
+            font-size: 1.5em;
+            padding: 20px 30px;
+            height: 5rem;
+        }
+        @media screen and (max-width: 1079px) {
+            .account-body {padding: 30px;}
+            input {
+                height: 3.1rem;
+                font-size: 1.2em;
+                padding: 15px;
+            }
+        }
+        @media screen and (max-width: 680px) {
+            .account-body { padding: 15px; }
+            .form-field {
+                &:first-of-type { width: 60%; }
+                &:last-of-type { width: 40%; }
+            }
+            h3 { font-size: 1.4em; }
+        }
+        @media screen and (max-width: 460px) {
+            h3 { text-align: center; }
+            .form-field {
+                &:first-of-type, &:last-of-type { width: 100%; }
+                &:first-of-type { margin-bottom: 1em; }
+            }
+        }
+    }
+
+    @media screen and (max-width: 1079px) {
+        margin-bottom: 30px;
+        margin-top: 0;
+    }
+}

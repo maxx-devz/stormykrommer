@@ -1,0 +1,64 @@
+<section class="category-overview">
+
+	<div class="top-paint-texture"></div>
+
+    <div class="container w1280 category-overview-content">
+
+	    <div class="left-col">
+
+	  		<div class="title-line-block title-small">
+
+	  			<div class="text">
+
+			    	<h3 class="h1 text-uppercase black-type-grunge">
+						{{ theme_settings.sk_category_overview_header_one }}
+					</h3>
+
+				</div>
+
+		    	<div class="divider"></div>
+
+		    	<div class="title-line-block-image">
+
+					{{#startsWith "icon" theme_settings.sk_category_overview_header_icon}}
+						<svg class="icon {{ theme_settings.sk_category_overview_header_icon }}">
+							<use xlink:href="#{{ theme_settings.sk_category_overview_header_icon }}"></use>
+						</svg>
+					{{else}}
+						<div class="year">
+							{{ theme_settings.sk_category_overview_header_icon }}
+						</div>
+					{{/startsWith}}
+
+		    	</div>
+
+		    </div>
+
+		    <p>Across the waters from Scotland lies the barren, rocky island of Harris. 150 years ago, the people of this island created a unique cloth. Today, it is known simply as HARRIS TWEED. This fabric is woven by hand in the homes of Islanders, just like Stormy Kromer caps are sewn by hand by our talented employees. Enjoy this unique collection of products combining history and tradition from both sides of the Atlantic.</p>
+
+	    </div>
+
+	    <div class="right-col">
+
+	    	<figure>
+
+          <img class="lazyload shadow-global" src="{{cdn 'img/loading.svg'}}" data-src="{{cdn '/assets/img/cat-banner-fall-2018.jpg'}}" alt="HARRIS TWEED" title="HARRIS TWEED"></a>
+
+	    	</figure>
+
+	    </div>
+
+    </div>
+
+	<div class="container w1280">
+
+	    <ul class="productGrid"></ul>
+
+	    <a href="{{ theme_settings.sk_category_overview_button_link }}" class="button button--center button--primary button--large">
+			{{ theme_settings.sk_category_overview_button }}
+			<span class="dashed-rect-btn"></span>
+		</a>
+
+    </div>
+
+</section>

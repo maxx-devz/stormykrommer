@@ -1,0 +1,110 @@
+{{#partial "page"}}
+<section class="page your-account account-addresses account-page setBackground" data-background="{{cdn '/assets/img/bg-account-pages.jpg'}}">
+
+    <div class="page-header">
+
+        <div class="page-title">
+
+            {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+
+                <h2 class="h1">{{lang 'account.orders.downloads.heading' number=downloads.order_id}}</h2>
+
+        </div>
+
+    </div>
+
+    <div class="aoc-container">
+
+        <div class="content">
+
+            <button class="account-toggle">Account Menu <svg class="icon icon-caret-down"><use xlink:href="#icon-caret-down"></use></svg></button>
+
+            <div class="nav-account">
+
+                {{> components/account/navigation account_page='orders'}}
+
+            </div>
+
+            <div class="account-content-wrapper">
+
+                <figure class="account-sidebar">
+                    {{#each downloads.images}}
+                        <img class="lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}" data-src="{{getImage this}}" alt="{{../downloads.product_name}}" title="{{../downloads.product_name}}"/>
+                        <figcaption>{{../downloads.product_name}}</figcaption>
+                    {{/each}}
+                </figure>
+
+                <section class="account-content account-content--fixed">
+                    <p class="account-downloads-summary">{{lang 'account.orders.downloads.download_files_below'}} <strong>{{downloads.product_name}}</strong></p>
+
+                    <ul class="account-downloadsList">
+                        {{#each downloads.items}}
+                            <li class="account-downloadsItem">
+                                {{#if expired}}
+                                    <h5 class="account-downloadsItem-title">{{name}} <span class="account-downloadsItem-accent">({{size}})</span></h5>
+                                    <p class="account-downloadsItem-availability">{{lang 'account.orders.downloads.expired_content'}}</p>
+                                {{else}}
+                                    <h5 class="account-downloadsItem-title">
+                                        <a href="{{url}}">{{name}}</a> ({{size}})
+                                    </h5>
+
+                                    {{#if description}}
+                                        <p class="account-downloadsItem-description">{{description}}</p>
+                                    {{/if}}
+
+                                    {{#if days_remaining}}
+                                        <p class="account-downloadsItem-availability">
+                                            {{lang 'account.orders.downloads.days_remaining' number=days_remaining}}
+
+                                            {{#if downloads_remaining}}
+                                                {{lang 'account.orders.downloads.days_or_downloads' number=downloads_remaining}}
+                                            {{/if}}
+                                            {{lang 'account.orders.downloads.remaining'}}
+                                        </p>
+                                    {{else}}
+                                        {{#if downloads_remaining}}
+                                            <p class="account-downloadsItem-availability">{{lang 'account.orders.downloads.downloads_remaining' number=downloads_remaining}}</p>
+                                        {{/if}}
+                                    {{/if}}
+                                {{/if}}
+                            </li>
+                        {{/each}}
+                    </ul>
+                </section>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+    ol.breadcrumbs {
+        text-align: center;
+    }
+    .login-row {
+        margin-top: 1rem;
+    }
+    .login-form {
+        margin-top: 0;
+    }
+    div.default-body {
+        padding-bottom: 0;
+    }
+    section.page.account-page.setBackground {
+        padding: 5rem 0;
+    }
+    a.button--text.button--text-red {
+        color: #AD1A2E;
+        font-size: 16px;
+        font-weight: 600;
+    }
+    a.button--text.button--text-red:hover {
+        color: #931627;
+    }
+</style>
+
+{{/partial}}
+{{> layout/base}}

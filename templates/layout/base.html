@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html class="no-js" lang="{{ locale_name }}">
+    <head>
+        <title>{{ head.title }}</title>
+        {{{ resourceHints }}}
+        {{{ head.meta_tags }}}
+        {{{ head.config }}}
+        {{#block "head"}} {{/block}}
+        
+        {{#if page_type '!=' 'product'}}
+            {{#each carousel.slides}}
+            <meta property="og:image" content="{{image}}" />  
+            {{/each}}
+        {{/if}}
+
+        <link href="{{ head.favicon }}" rel="shortcut icon">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+        <!-- Check Current Theme and add here additional assets -->
+        <!--
+        <link rel="shortcut icon" href="{{cdn '/assets/favicons/favicon.ico'}}" type="image/x-icon" />
+        <link rel="apple-touch-icon" href="{{cdn '/assets/favicons/apple-touch-icon.png'}}" />
+        <link rel="apple-touch-icon" sizes="57x57" href="{{cdn '/assets/favicons/apple-touch-icon-57x57.png'}}" />
+        <link rel="apple-touch-icon" sizes="72x72" href="{{cdn '/assets/favicons/apple-touch-icon-72x72.png'}}" />
+        <link rel="apple-touch-icon" sizes="76x76" href="{{cdn '/assets/favicons/apple-touch-icon-76x76.png'}}" />
+        <link rel="apple-touch-icon" sizes="114x114" href="{{cdn '/assets/favicons/apple-touch-icon-114x114.png'}}" />
+        <link rel="apple-touch-icon" sizes="120x120" href="{{cdn '/assets/favicons/apple-touch-icon-120x120.png'}}" />
+        <link rel="apple-touch-icon" sizes="144x144" href="{{cdn '/assets/favicons/apple-touch-icon-144x144.png'}}" />
+        <link rel="apple-touch-icon" sizes="152x152" href="{{cdn '/assets/favicons/apple-touch-icon-152x152.png'}}" />
+        <link rel="apple-touch-icon" sizes="180x180" href="{{cdn '/assets/favicons/apple-touch-icon-180x180.png'}}" />
+
+        <link rel="manifest" href="{{cdn '/assets/favicons/manifest.json'}}">
+        <link rel="mask-icon" href="{{cdn '/assets/favicons/safari-pinned-tab.svg'}}" color="#be1e2d">
+        -->
+        <meta name="theme-color" content="#ffffff">
+        <!-- end -->
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <script>
+            {{!-- Change document class from no-js to js so we can detect this in css --}}
+            document.documentElement.className = document.documentElement.className.replace('no-js', 'js'); 
+        </script>
+
+        {{> components/common/polyfill-script }}
+        <script>window.consentManagerTranslations = `{{{langJson 'consent_manager'}}}`;</script>
+
+        {{!-- Load Lazysizes script ASAP so images will appear --}}
+        <script>
+            {{!-- Only load visible elements until the onload event fires, after which preload nearby elements. --}}
+            window.lazySizesConfig = window.lazySizesConfig || {};
+            window.lazySizesConfig.loadMode = 1;
+        </script>
+        <script async src="{{cdn 'assets/dist/theme-bundle.head_async.js' resourceHint='preload' as='script'}}"></script>
+        
+        <link
+          rel="preconnect"
+          href="https://fonts.googleapis.com"
+        >
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin
+        >
+        <link
+          rel="preload"
+          as="style"
+          href="https://fonts.googleapis.com/css?family=Open+Sans:700,600,400&display=swap"
+        >
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Open+Sans:700,600,400&display=swap"
+          media="print"
+          onload="this.media='all'"
+        >
+        <noscript>
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css?family=Open+Sans:700,600,400&display=swap"
+          >
+        </noscript>
+
+        {{getFontsCollection font-display='block'}}
+        
+        <script async src="{{cdn 'assets/dist/theme-bundle.font.js' resourceHint='preload' as='script'}}"></script>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" type="text/css">
+
+        {{{stylesheet '/assets/css/theme.css'}}}
+        
+        
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-JL34PPN1G8"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        
+          gtag('config', 'G-JL34PPN1G8');
+        </script>
+        
+        <!-- Google Tag Manager 05-02-2025 -->
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-M6NBZP');</script>
+        <!-- End Google Tag Manager -->
+
+        {{{head.scripts}}}
+        {{{head.rsslinks}}}
+
+        {{inject 'themeSettings' theme_settings}}
+
+        {{~inject 'zoomSize' theme_settings.zoom_size}}
+        {{~inject 'productSize' theme_settings.product_size}}
+        {{~inject 'genericError' (lang 'common.generic_error')}}
+        {{~inject 'urls' urls}}
+        {{~inject 'secureBaseUrl' settings.secure_base_url}}
+        {{~inject 'cartId' cart_id}}
+        {{~inject 'template' template}}
+        {{~inject 'validationDictionaryJSON' (langJson 'validation_messages')}}
+        {{~inject 'validationFallbackDictionaryJSON' (langJson 'validation_fallback_messages')}}
+        {{~inject 'validationDefaultDictionaryJSON' (langJson 'validation_default_messages')}}
+        {{~inject 'carouselArrowAndDotAriaLabel' (lang 'carousel.arrow_and_dot_aria_label')}}
+        {{~inject 'carouselActiveDotAriaLabel' (lang 'carousel.active_dot_aria_label')}}
+        {{~inject 'carouselContentAnnounceMessage' (lang 'carousel.content_announce_message')}}
+        
+        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+        
+        <script>
+            (() => {
+                if (
+                    location.pathname.replace(/\/+$/, '') !==
+                    '/the-original-stormy-kromer-cap'
+                ) return;
+            
+                document.documentElement.classList.add(
+                    'aoc-pdp-cls-125'
+                );
+            
+                const style = document.createElement('style');
+            
+                style.textContent = `
+                    .aoc-pdp-cls-125 .cap-layout {
+                        align-items: flex-start !important;
+                        align-content: flex-start !important;
+                    }
+            
+                    .aoc-pdp-cls-125 .productView {
+                        align-self: flex-start !important;
+                    }
+            
+                    .aoc-pdp-cls-125
+                    .productView > .aoc-grid.aoc-grid-2 {
+                        align-items: start !important;
+                        align-content: start !important;
+                    }
+            
+                    .aoc-pdp-cls-125
+                    .productView-product > ._second_row {
+                        min-height: 26px;
+                        box-sizing: border-box;
+                    }
+            
+                    .aoc-pdp-cls-125
+                    .container-check-circle {
+                        min-height: 24px;
+                        box-sizing: border-box;
+                    }
+            
+                    .aoc-pdp-cls-125
+                    .productView-options
+                    form[data-cart-item-add]
+                    > [data-product-option-change] {
+                        min-height: 219px;
+                        box-sizing: border-box;
+                    }
+            
+                    .aoc-pdp-cls-125
+                    .form-wishlist
+                    .dropdown-menu-button {
+                        min-height: 48px;
+                        box-sizing: border-box;
+                    }
+                `;
+            
+                document.head.appendChild(style);
+            })();
+        </script>
+    
+    </head> 
+    <body>
+
+        <!-- Google Tag Manager (noscript) 05-02-2025 -->
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M6NBZP"
+        height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+        <!-- End Google Tag Manager (noscript) -->
+        
+        <svg data-src="{{cdn 'img/icon-sprite.svg'}}" class="icons-svg-sprite"></svg>
+
+        {{inject "stringBasedKey" page}}
+
+        {{> components/common/header }}
+        <main>
+            {{> components/common/body }}
+        </main>
+        {{> components/common/footer }}
+
+        <script>window.__webpack_public_path__ = "{{cdn 'assets/dist/'}}";</script>
+        <script>
+            {{!-- Exported in app.js --}}
+            function onThemeBundleMain() {
+                window.stencilBootstrap("{{page_type}}", {{jsContext}}).load();
+
+                function browserSupportsFormData() {
+                    return typeof FormData !== 'undefined' 
+                        && !!FormData.prototype.keys;
+                }
+                function loadFormDataPolyfillScript(src) {
+                    var formDataPolyfillScript = document.createElement('script');
+                    formDataPolyfillScript.src = src;
+                    formDataPolyfillScript.onerror = function () {
+                        console.error('Failed to load formData polyfill script ' + src);
+                    };
+                    document.body.appendChild(formDataPolyfillScript);
+                }
+
+                if (!browserSupportsFormData()) {
+                    loadFormDataPolyfillScript('{{cdn 'assets/dist/theme-bundle.polyfill_form_data.js'}}');
+                }
+            }
+        </script>
+        <script async defer src="{{cdn 'assets/dist/theme-bundle.main.js' resourceHint='preload' as='script'}}" onload="onThemeBundleMain()"></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.5/ScrollMagic.min.js"></script>
+
+        <script>
+            cartItems = [];
+            {{#each cart.items}}
+                cartItems.push({ pid: parseInt({{product_id}}), sku: '{{sku}}', name: '{{name}}' });
+            {{/each}}
+            cartSubtotal = {{cart.sub_total.value}};
+        </script>
+
+        <script>
+            // Exported in app.js
+            window.stencilBootstrap("{{page_type}}", {{jsContext}}).load();
+        </script>
+        
+        <script>
+            function enhanceCookieBannerADA() {
+            const interval = setInterval(() => {
+                const banner = document.getElementById('consent-manager');
+                const messageSpan = banner?.querySelector('p span');
+
+                if (banner && messageSpan) {
+                clearInterval(interval);
+
+                // Set accessibility attributes
+                banner.setAttribute('tabindex', '0');
+                banner.setAttribute('role', 'region');
+                banner.setAttribute(
+                    'aria-label',
+                    'This site uses cookies to collect data for a better experience. By using it, you agree to our Privacy Policy.'
+                );
+
+                // Add hidden heading for screen reader context
+                if (!banner.querySelector('h2.sr-only')) {
+                    const srHeading = document.createElement('h2');
+                    srHeading.textContent = 'Cookie Consent Notice';
+                    srHeading.className = 'sr-only';
+                    banner.prepend(srHeading);
+                }
+
+                // Focus the banner so screen readers announce it
+                banner.focus();
+
+                // Inject .sr-only CSS if not already present
+                if (!document.querySelector('#sr-only-style')) {
+                    const style = document.createElement('style');
+                    style.id = 'sr-only-style';
+                    style.innerHTML = `
+                    .sr-only {
+                        position: absolute !important;
+                        width: 1px !important;
+                        height: 1px !important;
+                        padding: 0 !important;
+                        margin: -1px !important;
+                        overflow: hidden !important;
+                        clip: rect(0, 0, 0, 0) !important;
+                        white-space: nowrap !important;
+                        border: 0 !important;
+                    }
+                    `;
+                    document.head.appendChild(style);
+                }
+
+                // Create or update the live region
+                let liveRegion = document.getElementById('cookie-live-region');
+                if (!liveRegion) {
+                    liveRegion = document.createElement('div');
+                    liveRegion.id = 'cookie-live-region';
+                    liveRegion.setAttribute('aria-live', 'polite');
+                    liveRegion.className = 'sr-only';
+                    document.body.appendChild(liveRegion);
+                }
+
+                // Trigger the screen reader to read the message
+                setTimeout(() => {
+                    liveRegion.textContent = '';
+                    liveRegion.textContent = messageSpan.textContent;
+                }, 1000); // delay helps screen readers treat it as new content
+                }
+            }, 5000); // checks every 5s if the banner has loaded
+            }
+
+            window.addEventListener('load', enhanceCookieBannerADA);
+        </script>
+        
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const input = document.getElementById("giftcertificatecode");
+                const submitBtn = document.querySelector(".form-prefixPostfix-button--postfix");
+            
+                // Select the existing span for the error message
+                const errorSpan = input.parentElement.querySelector("span.form-inlineMessage");
+                if (!errorSpan) return;
+            
+                // Apply ARIA live region
+                errorSpan.setAttribute("role", "alert");
+                errorSpan.setAttribute("aria-live", "polite");
+            
+                // Associate input with error
+                input.setAttribute("aria-describedby", errorSpan.id || "giftcertificate-error");
+                if (!errorSpan.id) errorSpan.id = "giftcertificate-error";
+            
+                submitBtn.addEventListener("click", function (e) {
+                    e.preventDefault(); // prevent form submission
+                    const value = input.value.trim();
+            
+                    // Clear previous message
+                    errorSpan.textContent = "";
+            
+                    // Minimal validation for audit
+                    if (value === "") {
+                        errorSpan.textContent = "Please enter your valid certificate code.";
+                        input.focus();
+                    }
+                }); 
+            });
+        </script>      
+
+        <script>
+        document.addEventListener('DOMContentLoaded', () => {
+        // Select only semantic landmark elements
+        const landmarks = document.querySelectorAll('header, nav, main, aside, footer'); 
+
+        landmarks.forEach(el => {
+            if (el.hasAttribute('aria-label')) return; // don't overwrite existing labels
+
+            const tag = el.tagName.toLowerCase();
+            const html = el.innerHTML.toLowerCase();
+            const cls = el.className.toLowerCase();
+            let label = '';
+
+            // ---- NAV landmarks ----
+            if (tag === 'nav') {
+            if (html.includes('breadcrumb')) {
+                label = 'Breadcrumb navigation';
+            } else if (html.includes('gift certificate')) {
+                label = 'Gift certificate navigation';
+            } else if (html.includes('faq')) {
+                label = 'FAQ topics navigation';
+            } else if (cls.includes('navuser') || html.includes('account') || html.includes('cart')) {
+                label = 'User account navigation';
+            } else if (cls.includes('navpages') || html.includes('category') || html.includes('home')) {
+                label = 'Main site navigation';
+            } else {
+                label = 'Additional navigation';
+            }
+            }
+
+            // ---- HEADER ----
+            else if (tag === 'header') {
+            label = 'Header banner';
+            }
+
+            // ---- MAIN ----
+            else if (tag === 'main') {
+            if (html.includes('gift certificate')) {
+                label = 'Gift certificate content';
+            } else if (html.includes('faq')) {
+                label = 'FAQ main content';
+            } else {
+                label = 'Main content';
+            }
+            }
+
+            // ---- ASIDE ----
+            else if (tag === 'aside') {
+            if (html.includes('filter')) {
+                label = 'Filter sidebar';
+            } else if (html.includes('related')) {
+                label = 'Related content sidebar';
+            } else {
+                label = 'Sidebar section';
+            }
+            }
+
+            // ---- FOOTER ----
+            else if (tag === 'footer') {
+            label = 'Footer content';
+            }
+
+            // Apply label if one was determined
+            if (label) {
+            el.setAttribute('aria-label', label);
+            console.log(`Added aria-label="${label}"`, el);
+            }
+        });
+
+        // Optional: watch for dynamically added landmarks
+        const observer = new MutationObserver(mutations => {
+            mutations.forEach(m => {
+            m.addedNodes.forEach(node => {
+                if (node.nodeType === 1 && node.matches && node.matches('header, nav, main, aside, footer')) {
+                node.removeAttribute('data-landmark-processed');
+                // Run labeling logic again for this new node
+                document.dispatchEvent(new Event('DOMContentLoaded'));
+                }
+            });
+            });
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+        });
+        </script> 
+        
+        <script>
+            setTimeout(() => {
+                const popUpImgs = document.querySelectorAll('img.kl-private-reset-css-Xuajs1');
+                
+                if (popUpImgs.length > 1) {
+                    console.log(popUpImgs[1]); 
+                    popUpImgs[1].setAttribute('alt','man at winter'); // The second image in the NodeList
+                } else {
+                    console.log("Second image not found.");  
+                }
+            }, 5000);
+        </script>
+        
+        <script>
+            setTimeout(() => {
+                const adabundleImg = document.querySelector('.adabundle-branding a img'); 
+                if(adabundleImg) adabundleImg.setAttribute('alt', 'adabundle-icon');   
+            }, 5000);
+        </script>  
+
+        <script>
+          document.addEventListener("keydown", function (event) {
+            if (event.key !== "Enter" && event.key !== " ") return;
+        
+            const activeElement = document.activeElement;
+            const consentLink = document.querySelector(
+              "#consent-manager-update-banner a"
+            );
+        
+            // Only fire if the consent link is focused
+            if (activeElement === consentLink) {
+              event.preventDefault();
+              window.consentManager.openConsentManager();
+            }
+          });
+        </script>
+        
+        <script>
+            (function() {
+              const giftInput = document.getElementById('giftcertificatecode');
+              const form = document.getElementById('gift-certificate-balance');
+              if (!form || !giftInput) return;
+            
+              let liveRegion = document.getElementById('gc-validation-announce');
+              if (!liveRegion) {
+                liveRegion = document.createElement('div');
+                liveRegion.id = 'gc-validation-announce';
+                liveRegion.setAttribute('aria-live', 'polite');
+                liveRegion.setAttribute('aria-atomic', 'true');
+                liveRegion.setAttribute('role', 'alert');
+                liveRegion.style.cssText = 'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;';
+                form.appendChild(liveRegion);
+              }
+            
+              giftInput.setAttribute('required', '');
+              giftInput.setAttribute('aria-required', 'true');
+              giftInput.setAttribute('aria-describedby', 'gc-validation-announce');
+            
+              // Strip role="alert" from platform-injected spans to avoid duplicate announcements
+              // and pipe their message into the controlled live region instead
+              function sanitizeInlineMessages() {
+                const inlineMessages = form.querySelectorAll('.form-inlineMessage');
+                let messageText = '';
+                inlineMessages.forEach(function(el) {
+                  el.removeAttribute('role'); // prevent double-announcement
+                  if (!messageText && el.textContent.trim()) {
+                    messageText = el.textContent.trim();
+                  }
+                });
+                if (messageText) {
+                  liveRegion.textContent = '';
+                  requestAnimationFrame(function() {
+                    liveRegion.textContent = messageText;
+                  });
+                }
+              }
+            
+              form.addEventListener('submit', function(e) {
+                if (!giftInput.value.trim()) {
+                  e.preventDefault();
+                  liveRegion.textContent = '';
+                  requestAnimationFrame(function() {
+                    liveRegion.textContent = 'Gift Certificate Code is required. Please enter your code.';
+                  });
+                  giftInput.focus();
+                } else {
+                  liveRegion.textContent = '';
+                }
+              });
+            
+              const observer = new MutationObserver(function(mutations) {
+                let shouldCheck = false;
+                mutations.forEach(function(mutation) {
+                  mutation.addedNodes.forEach(function(node) {
+                    if (node.nodeType === 1 && (
+                      node.classList.contains('form-inlineMessage') ||
+                      node.classList.contains('alertBox--error') ||
+                      node.classList.contains('form-field--error')
+                    )) {
+                      shouldCheck = true;
+                    }
+                  });
+                  // Also catch attribute changes (e.g. style toggling display)
+                  if (mutation.type === 'attributes' && mutation.target.classList.contains('form-inlineMessage')) {
+                    shouldCheck = true;
+                  }
+                });
+                if (shouldCheck) sanitizeInlineMessages();
+              });
+            
+              observer.observe(form.closest('main') || form, {
+                childList: true,
+                subtree: true,
+                attributes: true,
+                attributeFilter: ['style', 'class']
+              });
+            
+              // Run once on load in case errors are already in the DOM (as seen in your current HTML)
+              sanitizeInlineMessages();
+            })();
+        </script>
+        
+        <script>
+            (() => {
+                if (
+                    window.location.pathname !==
+                    '/the-original-stormy-kromer-cap/'
+                ) return;
+            
+                const STOCK_HEIGHT = 24;
+                const OPTIONS_HEIGHT = 219;
+            
+                function init() {
+                    const price = document.querySelector('.productView-price');
+            
+                    const optionsForm = document.querySelector(
+                        '.productView-options form[data-cart-item-add]'
+                    );
+            
+                    if (!price || !optionsForm) return false;
+            
+                    let stockPlaceholder =
+                        document.querySelector('.aoc-stock-placeholder');
+            
+                    if (!stockPlaceholder) {
+                        stockPlaceholder = document.createElement('div');
+                        stockPlaceholder.className = 'aoc-stock-placeholder';
+                        stockPlaceholder.style.height = `${STOCK_HEIGHT}px`;
+                        stockPlaceholder.style.minHeight = `${STOCK_HEIGHT}px`; 
+            
+                        price.insertAdjacentElement(
+                            'afterend',
+                            stockPlaceholder
+                        );
+                    }
+            
+                    let optionsPlaceholder =
+                        document.querySelector('.aoc-options-placeholder');
+            
+                    if (!optionsPlaceholder) {
+                        optionsPlaceholder = document.createElement('div');
+                        optionsPlaceholder.className = 'aoc-options-placeholder';
+                        optionsPlaceholder.style.height = `${OPTIONS_HEIGHT}px`;
+                        optionsPlaceholder.style.minHeight = `${OPTIONS_HEIGHT}px`;
+            
+                        const productId = optionsForm.querySelector(
+                            'input[name="product_id"][value="125"]'
+                        );
+            
+                        if (!productId) return false;
+            
+                        productId.insertAdjacentElement(
+                            'afterend',
+                            optionsPlaceholder
+                        );
+                    }
+            
+                    syncElements();
+            
+                    return true;
+                }
+            
+                function syncElements() {
+                    const stock = document.querySelector(
+                        '.container-check-circle'
+                    );
+            
+                    const stockPlaceholder = document.querySelector(
+                        '.aoc-stock-placeholder'
+                    );
+            
+                    if (stock) {
+                        stock.style.minHeight = `${STOCK_HEIGHT}px`;
+            
+                        if (stockPlaceholder) {
+                            stockPlaceholder.remove();
+                        }
+                    }
+            
+                    const options = document.querySelector(
+                        '[data-product-option-change]'
+                    );
+            
+                    const optionsPlaceholder = document.querySelector(
+                        '.aoc-options-placeholder'
+                    );
+            
+                    if (options) {
+                        options.style.minHeight = `${OPTIONS_HEIGHT}px`;
+            
+                        if (optionsPlaceholder) {
+                            optionsPlaceholder.remove();
+                        }
+                    }
+                }
+            
+                if (!init()) {
+                    const initObserver = new MutationObserver(() => {
+                        if (init()) {
+                            initObserver.disconnect();
+                        }
+                    });
+            
+                    initObserver.observe(document.documentElement, {
+                        childList: true,
+                        subtree: true
+                    });
+                }
+            
+                const dynamicObserver = new MutationObserver(() => {
+                    syncElements();
+                });
+            
+                dynamicObserver.observe(document.documentElement, {
+                    childList: true,
+                    subtree: true
+                });
+            })();
+        </script>
+        
+        <script>
+            (() => {
+                if (
+                    window.location.pathname !==
+                    '/the-original-stormy-kromer-cap/'
+                ) return;
+            
+                const style = document.createElement('style');
+            
+                style.textContent = `
+                    .aoc-cls-stock-reserve {
+                        min-height: 24px;
+                    }
+            
+                    .aoc-cls-options-reserve {
+                        min-height: 219px;
+                    }
+                `;
+            
+                document.head.appendChild(style);
+            
+                const applyFix = () => {
+                    const stock = document.querySelector(
+                        '.container-check-circle'
+                    );
+            
+                    const options = document.querySelector(
+                        '[data-product-option-change]'
+                    );
+            
+                    if (stock) {
+                        stock.classList.add('aoc-cls-stock-reserve');
+                    }
+            
+                    if (options) {
+                        options.classList.add('aoc-cls-options-reserve');
+                    }
+            
+                    return stock && options;
+                };
+            
+                if (applyFix()) return;
+            
+                const observer = new MutationObserver(() => {
+                    if (applyFix()) {
+                        observer.disconnect();
+                    }
+                });
+            
+                observer.observe(document.documentElement, {
+                    childList: true,
+                    subtree: true
+                });
+            })();
+        </script>
+        
+        <script>
+            (() => {
+                if (
+                    location.pathname !==
+                    '/the-original-stormy-kromer-cap/'
+                ) return;
+            
+                const style = document.createElement('style');
+            
+                style.textContent = `
+                    .aoc-cls-product-options {
+                        min-height: 219px;
+                    }
+                `;
+            
+                document.head.appendChild(style);
+            
+                const apply = () => {
+                    const options = document.querySelector(
+                        '.productView-options form[data-cart-item-add]'
+                    );
+            
+                    if (!options) return false;
+            
+                    options.classList.add(
+                        'aoc-cls-product-options'
+                    );
+            
+                    return true;
+                };
+            
+                if (apply()) return;
+            
+                const observer = new MutationObserver(() => {
+                    if (apply()) {
+                        observer.disconnect();
+                    }
+                });
+            
+                observer.observe(document.documentElement, {
+                    childList: true,
+                    subtree: true
+                });
+            })();
+        </script> 
+
+        {{{footer.scripts}}}
+        {{{snippet 'footer'}}}   
+ 
+        <div id="added-to-cart">Product Added to Cart!</div>      
+        
+        <!--
+        <div id="lootly-custom-widget-mobile" style="display:none;">
+            <a>
+                <span class="btn-icon"><img src="https://s3.us-east-1.amazonaws.com/lootly-custom-icons/3630_1707_1723754541_1774483992.jpg" alt="lootly icon"></span> 
+                <span class="btn-text" style="display: none;">Rewards</span>
+            </a>
+        </div>
+        -->
+ 
+    </body>
+</html>        

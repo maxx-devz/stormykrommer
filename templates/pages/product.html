@@ -1,0 +1,110 @@
+---
+product:
+    videos:
+        limit: {{theme_settings.productpage_videos_count}}
+    reviews:
+        limit: {{theme_settings.productpage_reviews_count}}
+    related_products:
+        limit: {{theme_settings.productpage_related_products_count}}
+    similar_by_views:
+        limit: {{theme_settings.productpage_similar_by_views_count}}
+gql: "query productById($productId: Int!) {
+  site {
+    product(entityId: $productId) {
+      categories{
+        edges{
+          node{
+            entityId
+          }
+        }
+      }
+     
+    }
+  }
+}"
+---
+{{inject 'productId' product.id}}
+
+{{#partial "page"}}
+
+    <script type="text/javascript"> var _learnq = _learnq || []; var item = { Name: "{{product.title}}", ProductID: "{{product.id}}", ImageURL: "{{getImage product.main_image 'product_size' (cdn theme_settings.default_image_product)}}", URL: "{{product.url}}", Brand: "{{product.brand.name}}", Price: "{{product.price.without_tax.value}}", CompareAtPrice:"{{product.price.rrp_without_tax.value}}" }; _learnq.push(['track', 'Viewed Product', item]); _learnq.push(['trackViewedItem', { Title: item.Name, ItemId: item.ProductID, Categories: item.Categories, ImageUrl: item.ImageURL, Url: item.URL, Metadata: { Brand: item.Brand, Price: item.Price, CompareAtPrice: item.CompareAtPrice } }]); </script>
+    
+    <!-- Global site tag (gtag.js) - Google Ads Tag Created By FeedArmy V2.01 for product page -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-917657712"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-917657712');
+    </script>
+    <script>
+      gtag('event', 'view_item', {
+        'send_to': 'AW-917657712',
+        'value': '{{product.price.with_tax.value}}',
+        'items': [{
+          'id': '{{ product.id }}',
+          'google_business_vertical': 'retail'
+        }]
+      });
+    </script>
+
+    {{#each product.shipping_messages}}
+        {{> components/common/alert/alert-info message}}
+    {{/each}}
+
+    <div itemscope itemtype="http://schema.org/Product">
+
+        <!-- {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}} -->
+        {{> components/products/usp}}  
+        {{> components/products/product-view gql=gql}}
+
+        {{{region name="product_below_content"}}}
+
+        {{#all settings.show_product_reviews theme_settings.show_product_reviews}}
+            {{> components/products/reviews reviews=product.reviews product=product urls=urls}}
+        {{/all}}
+
+
+        <!-- THIS -->
+        {{#if product.related_products}}
+            <section class="aoc-section product-relate-carousel-dekstop" id="related-products">
+            <h2 class="text-center black-text strong-h mb-15">MORE FROM THIS COLLECTION</h2>
+            {{> components/products/carousel products=product.related_products columns=4 list="Related Products"}}
+            </section>
+        {{/if}}
+        
+    </div>
+     <script>
+                document.addEventListener('DOMContentLoaded',function(){
+                    console.log(true);
+                    var stock = BCData.product_attributes.instock;
+                    if(stock == true){
+                        var elem = document.querySelector('#bcdata-instock');
+                        elem.style.display = "flex";
+                        
+                    }
+            
+                    var productCategoryIds = [
+                        {{#each gql.data.site.product.categories.edges}}
+                        {{this.node.entityId}}{{#unless @last}},{{/unless}}
+                        {{/each}}
+                    ];
+        
+                     var matchedId = productCategoryIds.find(id => couponByCategory[id]);
+                    if (matchedId) {
+                        var couponText = couponByCategory[matchedId];
+                        var text = couponText.split("|");
+                        var blurb_tag = document.querySelector('.blurb-tag');
+                        var l_tag = document.querySelector('.l-tag');
+                        blurb_tag.textContent = text[0];
+                        l_tag.textContent = text[1];
+         
+                    }else{
+                        const c = document.querySelector('.container-anniversary-sale');
+                        c.remove();
+                    }
+                }); 
+        </script>  
+    {{> components/products/schema}}
+{{/partial}}
+{{> layout/listing-base}}  

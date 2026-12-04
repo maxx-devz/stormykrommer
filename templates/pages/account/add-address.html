@@ -1,0 +1,98 @@
+{{#partial "page"}}
+<section class="page your-account account-addresses account-page setBackground" data-background="{{cdn '/assets/img/bg-account-pages.jpg'}}">
+
+    <div class="page-header">
+
+        <div class="page-title">
+
+            {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+
+            {{#if forms.address.address_id}}
+                <h2 class="h1">{{lang 'forms.address.edit.heading'}}</h2>
+            {{else}}
+                <h2 class="h1">{{lang 'forms.address.add.heading'}}</h2>
+            {{/if}}
+
+        </div>
+
+    </div>
+
+    <div class="aoc-container">
+
+        <div class="content">
+
+            <button class="account-toggle">Account Menu <svg class="icon icon-caret-down"><use xlink:href="#icon-caret-down"></use></svg></button>
+
+            <div class="nav-account">
+
+                {{> components/account/navigation account_page='addresses'}}
+
+            </div>
+
+            <div class="account-content-wrapper">
+
+                <div class="account">
+
+                    {{#if forms.address.error}}
+                        {{> components/common/alert/alert-error forms.address.error}}
+                    {{/if}}
+
+                    <div class="account-body">
+
+                        <form action="{{forms.address.action}}" data-address-form class="form" method="post">
+                            {{#if forms.address.address_id }}
+                                <input type="hidden" name="shipid" value="{{forms.address.address_id}}">
+                            {{/if}}
+                            <fieldset class="form-fieldset">
+                                <div class="form-row form-row--half">
+                                    {{#each forms.address.shipping_fields }}
+                                        {{{dynamicComponent 'components/common/forms'}}}
+                                    {{/each}}
+                                </div>
+                            </fieldset>
+                            <div class="submit-wrapper">
+                                <input type="submit" class="button button--primary" value="{{lang 'forms.address.submit_value'}}">
+                                <a href="{{urls.account.addresses}}" class="button--text button--text-red">{{lang 'common.cancel'}}</a>
+                                {{inject 'required' (lang 'common.required')}}
+                                {{inject 'state_error' (lang 'errors.state_error')}}
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+    ol.breadcrumbs {
+        text-align: center;
+    }
+    .login-row {
+        margin-top: 1rem;
+    }
+    .login-form {
+        margin-top: 0;
+    }
+    div.default-body {
+        padding-bottom: 0;
+    }
+    section.page.account-page.setBackground {
+        padding: 5rem 0;
+    }
+    a.button--text.button--text-red {
+        color: #AD1A2E;
+        font-size: 16px;
+        font-weight: 600;
+    }
+    a.button--text.button--text-red:hover {
+        color: #931627;
+    }
+</style>
+{{/partial}}
+{{> layout/base}}

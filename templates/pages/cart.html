@@ -1,0 +1,327 @@
+---
+cart: true
+---
+{{inject 'cancelButtonText' (lang 'common.cancel')}}
+
+<!-- Global site tag (gtag.js) - Google Ads Tag Created By FeedArmy V2.01 for cart page -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-917657712"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-917657712');
+</script>
+<script>
+  gtag('event', 'add_to_cart', {
+    'send_to': 'AW-917657712',
+    'value': '{{cart.grand_total.value}}',
+	{{#each cart.items}}
+    'items': [{
+      'id': '{{product.id}}',
+      'google_business_vertical': 'retail'
+    }],
+	{{/each}}
+  });
+</script>
+
+{{#partial "page"}}
+{{inject 'invalidEntryMessage' (lang 'cart.invalid_entry_message')}}
+<div class="cart-wrapper aoc-container">
+
+    <div data-cart>
+
+        {{#if cart.items.length}}
+            <div class="cart-header">
+                <div class="cart-title">
+
+                    {{> components/cart/page-title}}
+                    {{#if cart.show_primary_checkout_button}}
+                        <a class="checkout-button-absolute" href="{{urls.checkout.single_address}}" title="{{lang 'cart.checkout.title'}}">{{lang 'cart.checkout.button'}}</a>
+                    {{else}}
+                        <a class="checkout-button-absolute" href="{{urls.home}}" title="{{lang 'cart.continue_shopping'}}">{{lang 'cart.continue_shopping'}}</a>
+                    {{/if}}
+                    <div class="cart-overview-wrapper">
+                        <div class="cart-items">{{cart.quantity}} item(s)</div> <span>|</span> <div class="cart-sub-value">Subtotal: <strong>{{cart.sub_total.formatted}}</strong></div>
+                    </div>
+
+                </div>
+
+                <div class="add-to-cart">
+                    <a href="/" class="continue-shopping-btn">Continue Shopping</a>
+
+                    {{#if cart.show_primary_checkout_button}}
+                        <a class="button button--primary button--large checkout-button" href="{{urls.checkout.single_address}}" title="{{lang 'cart.checkout.title'}}">{{lang 'cart.checkout.button'}}</a>
+                    {{else}}
+                        <a class="button--text" href="{{urls.home}}" title="{{lang 'cart.continue_shopping'}}">{{lang 'cart.continue_shopping'}}</a>
+                    {{/if}}
+                </div>
+
+            </div>
+
+            <div data-cart-status>
+                {{> components/cart/status-messages}}
+                {{#lt cart.sub_total.value 100}}
+                    {{> components/common/alert/alert-info (concat "You are $" (concat (toFixed (subtract 75 cart.sub_total.value) 2) " away from free ground shipping."))}}
+                {{else}}
+                    {{> components/common/alert/alert-info "Congrats, you've qualified for free ground shipping!"}}
+                {{/lt}}
+            </div>
+
+            <div class="loadingOverlay"></div>
+
+            <div data-cart-content>
+                {{> components/cart/content}}
+            </div>
+
+            <div class="cart-footer">
+
+                <div class="left-col">
+
+                    <h3>You might be interested in:</h3>
+
+                    <ul class="productGrid"></ul>
+
+                    <div class="contact-block">
+
+                        <div class="contact-title">
+
+                            <h2>Need help with ordering?</h2>
+
+                            <a href="tel:18884552253"><svg class="icon icon-phone"><use xlink:href="#icon-phone"></use></svg> 888.455.2253</a>
+
+                        </div>
+
+                        <div class="contact-details">
+
+                            <div class="address-details">
+
+                                <p><strong>Stormy Kromer</strong><br/>
+                                1238 Wall Street<br/>
+                                Ironwood, MI 49938</p>
+                                <br/>
+                                <a href="email:info@stormykromer.com">info@stormykromer.com</a>
+
+                            </div>
+
+                            <div class="message-details">
+                                <p>Questions about a product or placing an order?<br/>
+                                Give us a call or send us a message!</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="right-col">
+
+                    <h2>Order Summary</h2>
+
+                    <div data-cart-totals>
+                        {{> components/cart/totals}}
+                    </div>
+
+                    {{#if cart.show_primary_checkout_button}}
+                        <div class="cart-actions">
+                            <a class="button button--primary button--large button--center checkout-button" href="{{urls.checkout.single_address}}" title="{{lang 'cart.checkout.title'}}">{{lang 'cart.checkout.button'}}<span class="dashed-rect-btn"></span></a>
+                            {{#if cart.show_multiple_address_shipping}}
+                                <a class="checkoutMultiple" href="{{urls.checkout.multiple_address}}">
+                                    {{lang 'cart.preview.checkout_multiple'}}
+                                </a>
+                            {{/if}}
+                        </div>
+                    {{else}}
+                        <div class="cart-actions">
+                            <a class="button" href="{{urls.home}}" title="{{lang 'cart.continue_shopping'}}">{{lang 'cart.continue_shopping'}}</a>
+                        </div>
+                    {{/if}}
+
+                    {{#if cart.additional_checkout_buttons}}
+                        <div class="cart-additionalCheckoutButtons">
+                            {{#each cart.additional_checkout_buttons}}
+                                {{{this}}}
+                            {{/each}}
+                        </div>
+                    {{/if}}
+                {{else}}
+
+                    <div class="continue-shopping">
+                        <h3 class="h1">{{lang 'cart.checkout.empty_cart'}}</h3>
+                        <br/>
+                        <a class="button button--primary button--large" href="/shop">Continue Shopping<span class="dashed-rect-btn"></span></a>
+                    </div>
+
+                {{/if}}
+
+                {{{snippet 'cart'}}}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function updateCartUIFromDOM() {
+        const cartRows = document.querySelectorAll('table.cart tr.cart-item');
+    
+        let totalItems = 0;
+    
+        cartRows.forEach(row => {
+            const input = row.querySelector('.form-input--incrementTotal');
+    
+            if (!input) return;
+    
+            const value = parseInt(input.value, 10);
+    
+            if (!isNaN(value)) {
+                totalItems += value;
+            }
+        });
+    
+        // Update item count
+        const itemText = document.querySelector('.cart-items');
+        if (itemText) {
+            itemText.textContent = `${totalItems} item(s)`;
+        }
+    
+        // Subtotal (unchanged)
+        const subtotalEl = document.querySelector('.cart-total-grandTotal span');
+        const subtotalText = document.querySelector('.cart-sub-value strong');
+    
+        if (subtotalEl && subtotalText) {
+            subtotalText.textContent = subtotalEl.textContent.trim();
+        }
+    }
+    
+    document.addEventListener('DOMContentLoaded', updateCartUIFromDOM);
+    
+    function initCartObserver() {
+        const cartContainer = document.querySelector('[data-cart-content]');
+    
+        if (!cartContainer) {
+            return setTimeout(initCartObserver, 300);
+        }
+    
+        let timeout;
+    
+        const cartObserver = new MutationObserver(() => {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => {
+                updateCartUIFromDOM();
+            }, 100);
+        });
+    
+        cartObserver.observe(cartContainer, {
+            childList: true,
+            subtree: true
+        });
+    
+        // run once on init
+        updateCartUIFromDOM();
+    }
+    
+    document.addEventListener('DOMContentLoaded', initCartObserver);
+</script>
+
+<script>
+    function removeDuplicateProducts() {
+        const products = document.querySelectorAll('.productGrid .product');
+        const seen = new Set();
+    
+        products.forEach(product => {
+            const pid = product.querySelector('[data-pid]')?.getAttribute('data-pid');
+    
+            if (!pid) return;
+    
+            if (seen.has(pid)) {
+                product.remove();
+            } else {
+                seen.add(pid);
+            }
+        });
+    }
+    
+    // run cleanup
+    function runCleanup() {
+        removeDuplicateProducts();
+    }
+    
+    // observer handler
+    function observeProductGrid() {
+        let grid = document.querySelector('.productGrid');
+    
+        if (!grid) {
+            return setTimeout(observeProductGrid, 300);
+        }
+    
+        let timeout;
+    
+        const prodObserver = new MutationObserver(() => {
+            clearTimeout(timeout);
+    
+            timeout = setTimeout(() => {
+                runCleanup();
+            }, 100);
+        });
+    
+        prodObserver.observe(grid, {
+            childList: true,
+            subtree: true
+        });
+    
+        // EXTRA: detect if grid gets replaced entirely
+        const bodyObserver = new MutationObserver(() => {
+            const newGrid = document.querySelector('.productGrid');
+    
+            if (newGrid && newGrid !== grid) {
+                grid = newGrid;
+                observeProductGrid(); // re-bind observer
+            }
+        });
+    
+        bodyObserver.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+    
+    // init
+    document.addEventListener('DOMContentLoaded', () => {
+        runCleanup();
+        observeProductGrid();
+    });
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const continueBtn = document.querySelector(".continue-shopping-btn");
+
+    if (continueBtn) {
+        continueBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            let previousPage = document.referrer;
+
+            // Make sure we are not redirecting to /cart itself
+            if (previousPage && !previousPage.includes("/cart")) {
+                // Small delay to make it feel smooth
+                setTimeout(() => {
+                    window.location.href = previousPage;
+                }, 150);
+            } else {
+                // Fallback if referrer is empty or cart itself 
+                window.location.href = "/";
+            }
+        });
+    }
+
+});
+</script>
+
+{{/partial}}
+{{> layout/base}}

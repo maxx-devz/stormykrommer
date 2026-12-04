@@ -1,0 +1,27 @@
+<ul class="swatch-options swatch-ajax">
+    {{#each product.options}}
+        {{#forEach (limit this.values 20)}}
+
+            {{#if image}}
+
+                {{#if index '==' 20}}
+                <li>
+                    <span class="form-option-swatch">
+                        <span class="form-option-variant form-option-variant--pattern form-option-variant--more" >
+                            <span class="plus">+</span>
+                        </span>
+                    </span>
+                </li>
+                {{else}}
+                <li>
+                    <span class="form-option-swatch">
+                        <span class='form-option-variant form-option-variant--pattern' title="{{this.label}}" style="background-image: url('{{getImage image "swatch_option_size"}}');"></span>
+                    </span>
+                </li>
+                {{/if}}
+
+            {{/if}}
+
+        {{/forEach}}
+    {{/each}}
+</ul>

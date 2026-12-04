@@ -1,0 +1,56 @@
+article.card {
+
+    .card-img-container {
+
+        img {
+            width: 280px;
+            height: 280px;
+        }
+
+        &:after {
+            padding-bottom: 100%;
+        }
+    }
+
+    figcaption.card-figcaption {
+        .card-figcaption-body {
+            .button {
+                background: #AD1A2E;
+                color: #fff;
+                border-radius: 0;
+                width: 100%;
+                text-transform: uppercase;
+                font-size: 14px;
+                font-weight: 500;
+                font-family: 'Inter';
+                padding: 12px 30px;
+
+                &:hover {
+                    background: #fff;
+                    opacity: 85%;
+                    color: #AD1A2E;
+                }
+            }
+        }
+    }
+
+    .card-text .price-section {
+        text-align: center;
+    
+        span.price {
+            color: #AD1A2E;
+            font-weight: 700;
+            font-size: 15px;
+        }
+    }
+
+    .cardColorCtr {
+        color: #888888;
+        font-size: 12px;
+    }
+
+    .card-title > a:hover {
+        color: #333333;
+        text-decoration: underline;
+    }
+}

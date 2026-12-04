@@ -1,0 +1,90 @@
+---
+category:
+    shop_by_price: true
+    products:
+        limit: 20
+---
+{{inject "categoryProductsPerPage" theme_settings.categorypage_products_per_page}}
+{{#partial "head"}}
+    {{#if pagination.category.previous}}
+        <link rel="prev" href="{{pagination.category.previous}}">
+    {{/if}}
+    {{#if pagination.category.next}}
+        <link rel="next" href="{{pagination.category.next}}">
+    {{/if}}
+{{/partial}}
+
+{{#partial "page"}}
+
+{{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+<!--
+{{#if category.image}}
+    {{> components/common/responsive-img
+        image=category.image
+        fallback_size=theme_settings.zoom_size
+        lazyload=theme_settings.lazyload_mode
+        class="category-header-image"
+    }}
+{{/if}}
+-->
+{{#unless theme_settings.hide_category_page_heading }}
+    {{{region name="category_below_header"}}}
+{{/unless}}
+<!--{{{category.description}}}-->
+<div class="page">
+    {{#if category.faceted_search_enabled}}
+        <aside class="page-sidebar" id="faceted-search-container">
+            {{> components/category/sidebar}}
+        </aside>
+    {{else if category.subcategories}}
+        <aside class="page-sidebar" id="faceted-search-container">
+            {{> components/category/sidebar}}
+        </aside>
+    {{else if theme_settings.shop_by_price_visibility}}
+        <aside class="page-sidebar" id="faceted-search-container">
+            {{> components/category/sidebar}}
+        </aside>
+    {{/if}}
+
+    <main class="page-content" id="product-listing-container">
+        {{> components/category/product-listing}}
+    </main>
+
+    <div class="page-region">
+        {{{region name="category_below_content"}}}
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>  
+<script>
+    $( document ).ready(function() {
+        if( $('#facetedSearch-content--categorySub').length == 0 ) {
+            $('.accordion-block:first-child button.accordion-navigation').addClass('is-open');
+            $('.accordion-block:first-child div.accordion-content').addClass('is-open');
+        }
+        
+        /*
+        $('#facetedSearch-navList .accordion-content a.toggleLink').click(function(e) {
+            setTimeout(function(){
+                
+                var facetQuickHeading = $('.facet-quick-heading').text().replace(/\s/g,'');
+            
+                if( facetQuickHeading === "MergeColor" ){
+                    $('.facet-quick-heading').text("Color");
+                    $('.facet-quick-heading').show();
+                } else {
+                    $('.facet-quick-heading').show();
+                }
+        
+            console.log('timeout click');
+            },2000);
+            
+            console.log('clicked');
+        });
+        */
+        
+    });
+</script>
+
+{{/partial}}
+{{> layout/listing-base}}
+  

@@ -1,0 +1,66 @@
+{{#if page_type '==' 'product'}}
+    {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+{{/if}}
+
+<!-- floating gift app -->
+<a href="/giftcertificates.php">
+    <div class="gift-parent-container">
+        <img src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/featured-seasonal-and-gifts-24dp-e3e3e3-fill0-wght400-grad0-opsz24-3x.png?t=1750686248"/>
+    </div>
+</a>
+
+<div class="body default-body listing-body {{#or (if settings.request.absolute_path '===' '/caps/') (if settings.request.absolute_path '===' '/mens/') (if settings.request.absolute_path '===' '/womens/') (if settings.request.absolute_path '===' '/new/') }}main-category-body{{/or}}" id="main-content" data-currency-code="{{currency_selector.active_currency_code}}">
+    {{#block "hero"}} {{/block}}
+    
+    {{!-- Displays banners for main category pages | Schema ready --}}
+    {{#if settings.request.absolute_path '===' '/caps/'}}
+        <!-- <div class="category-banner" aria-label="category banner background" role="img" style="background-image: url('https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_banner_cap }}');"></div> -->
+        <div class="category-banner" aria-label="category banner background" role="img" style="background-image: url('https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/headercapsfw26.jpg?t=1786672196');"></div>
+    {{else if settings.request.absolute_path '===' '/mens/'}}
+        <!-- <div class="category-banner" aria-label="category banner background" role="img" style="background-image: url('https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_banner_men }}');"></div> -->
+        <div class="category-banner" aria-label="category banner background" role="img" style="background-image: url('https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/headermensfw26.jpg?t=1786672145');"></div>
+    {{else if settings.request.absolute_path '===' '/womens/'}}
+        <!-- <div class="category-banner" aria-label="category banner background" role="img" style="background-image: url('https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_banner_women }}');"></div> -->
+        <div class="category-banner" aria-label="category banner background" role="img" style="background-image: url('https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/headerwomenfw26.jpg?t=1786672168');"></div>
+    {{else if settings.request.absolute_path '===' '/new/'}}
+        <!-- <div class="category-banner" aria-label="category banner background" role="img" style="background-image: url('https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_banner_new }}');"></div> -->
+        <div class="category-banner" aria-label="category banner background" role="img" style="background-image: url('https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/headernewfw26.jpg?t=1786672098');"></div>
+    {{/if}}
+
+    <div class="aoc-container">
+
+        {{#block "page"}} {{/block}}
+    </div>
+    {{> components/common/modal/modal}}
+    {{> components/common/alert/alert-modal}}  
+    {{#if template_file '==' 'pages/product'}}  
+        {{{region name="product_footer"}}}
+        <style>
+            .body.default-body.listing-body{
+                padding-bottom:0 !important;
+            }
+        </style>
+    {{/if}}
+
+    <div class="container-footer-product-editable">
+           <div id="bg-foot-product-image" class="bg-foot-product"></div>
+            <div class="pdp-foot-content">
+                <div class="col-pdp-foot pdp-foot-first pdp-foot-first-desktop">
+                    <img src="{{cdn 'img/loading.svg'}}" class="lazyload p-foot" alt="craftsmanship caps" data-src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/group-512.png?t=1749708014"/>
+                </div>
+                <div class="col-pdp-foot pdp-foot-second">
+                    <span class="title-pdp-foot">
+                        A CENTURY OF CRAFTSMANSHIP
+                    </span>
+                    <div class="col-pdp-foot pdp-foot-first pdp-foot-first-mobile">
+                        <img src="{{cdn 'img/loading.svg'}}" class="lazyload p-foot" data-src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/group-512.png?t=1749708014"/>
+                    </div>
+                    <span class="pdp-body-foot">
+Stormy Kromer has been handcrafting durable hats and apparel since 1903. It all started with a wool cap made to handle Midwest winters, and today we carry on that tradition - creating reliable outdoor gear with skill, care, and a deep sense of pride. 
+                    </span>
+                    <a href="/our-story/" class="btn-pdp-foot">ABOUT US</a>
+                </div>
+            </div>  
+    </div>
+</div>
+

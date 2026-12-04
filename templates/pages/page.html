@@ -1,0 +1,93 @@
+{{#if settings.request.absolute_path '===' '/our-story/'}}
+{{> pages/custom/page/about }}
+{{else if settings.request.absolute_path '===' '/know-your-cap-size/'}}
+{{> pages/custom/page/cap-sizing }}
+{{else if settings.request.absolute_path '===' '/register-your-cap/'}}
+{{> pages/custom/page/register-cap }}
+{{else if settings.request.absolute_path '===' '/retail-finder/'}}
+{{> pages/custom/page/retailers }}
+{{else if settings.request.absolute_path '===' '/custom-cap/'}}
+{{> pages/custom/page/custom-cap }}
+{{else if settings.request.absolute_path '===' '/factory-tour/'}}
+{{> pages/custom/page/factory-tour }}
+{{else if settings.request.absolute_path '===' '/faq/'}}
+{{> pages/custom/page/faq }}
+{{else if settings.request.absolute_path '===' '/stormy-kromer-pet/'}}
+{{> pages/custom/page/pets }}
+{{else if settings.request.absolute_path '===' '/corporatesales'}}
+{{> pages/custom/page/corporate-sales }}
+{{else if settings.request.absolute_path '===' '/newarrivals/'}}
+{{> pages/custom/page/new-arrivals-pb }}
+{{else if settings.request.absolute_path '===' '/embroidery-program/'}}
+{{> pages/custom/page/embroidery-program }}
+{{else if settings.request.absolute_path '===' '/holiday-shopping-guide/'}}
+{{> pages/custom/page/landing-holiday-2020 }}
+{{else if settings.request.absolute_path '===' '/rewards/'}}
+{{> pages/custom/page/lootly-rewards-page }}
+{{else}}
+
+
+{{#partial "page"}}
+
+<main class="page page-hero page-{{get 'pageid' (last breadcrumbs) }}"
+    data-pageid="{{get 'pageid' (last breadcrumbs) }}">
+
+    <section>
+
+        <div class="page-header setBackground" data-background="{{cdn '/assets/img/bg-internal.jpg'}}">
+            <div class="color-overlay"></div>
+
+            {{#unless theme_settings.hide_page_heading }}
+            <div class="page-title">
+                <h1 class="h1">{{ page.title }}</h1>
+            </div>
+            {{/unless}}
+        </div>
+
+        <div class="content aocInnerpage">
+
+            <div class="container w1280">
+
+                {{#if page.sub_pages}}
+                <nav class="navBar navBar--sub">
+                    <ul class="navBar-section account-navigation">
+                        {{#each page.sub_pages}}
+                        <li class="navBar-item"><a class="navBar-action" href="{{url}}">{{title}}</a></li>
+                        {{/each}}
+                    </ul>
+                </nav>
+                {{/if}}
+
+                {{{region name="page_builder_content"}}}
+
+                <div>
+                    {{#replace '%%Syndicate%%' page.content}}
+                    {{> components/page/rss_feed}}
+                    {{else}}
+                    <p>{{{page.content}}}</p>
+                    {{/replace}}
+                </div>
+
+                {{#if page.feed}}
+                <ul>
+                    {{#each page.feed}}
+                    <li>
+                        <h6><a href="{{url}}" target="_blank">{{title}}</a></h6>
+                        <p>{{content}}</p>
+                    </li>
+                    {{/each}}
+                </ul>
+                {{/if}}
+
+            </div>
+
+        </div>
+
+    </section>
+</main>
+
+{{/partial}}
+
+{{> layout/base}}
+
+{{/if}}

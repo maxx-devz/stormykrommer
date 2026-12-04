@@ -1,0 +1,560 @@
+<!-- Global site tag (gtag.js) - Google Ads Tag Created By FeedArmy V2.01 for cart page -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-917657712"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-917657712');
+</script>
+<script>
+  gtag('event', 'add_to_cart', {
+    'send_to': 'AW-917657712',
+    'value': '{{cart.grand_total.value}}',
+	{{#each cart.items}}
+    'items': [{
+      'id': '{{product_id}}',
+      'google_business_vertical': 'retail'
+    }],
+	{{/each}}
+  });
+</script>
+
+<table class="cart" data-cart-quantity="{{cart.quantity}}">
+    <thead class="cart-header hide-mobile">
+        <tr>
+            <th class="cart-header-item" colspan="2">{{lang 'cart.checkout.item'}}</th>
+            <th class="cart-header-item">Options</th>
+            <th class="cart-header-item">{{lang 'cart.checkout.price'}}</th>
+            <th class="cart-header-item cart-header-quantity">{{lang 'cart.checkout.quantity'}}</th>
+            <th class="cart-header-item">{{lang 'cart.checkout.total'}}</th>
+        </tr>
+    </thead>
+    <tbody class="cart-list">
+        {{#each cart.items}}
+            <tr class="cart-item" data-item-row>
+                <td class="cart-item-block cart-item-figure">
+                    {{#if type '==' 'GiftCertificate'}}
+                        <a href="{{url}}"><img class="cart-item-fixed-image lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}" data-src="{{cdn ../../theme_settings.default_image_gift_certificate}}" alt="GiftCertificate" title="GiftCertificate"></a>
+                    {{else}}
+                        <a href="{{url}}"><img class="cart-item-image lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}" data-src="{{getImage image 'productthumb_size' (cdn ../../theme_settings.default_image_product)}}" alt="{{image.alt}}" title="{{image.alt}}"></a>
+                    {{/if}}
+                </td>
+
+                <td class="cart-item-block cart-item-title">
+
+                    <div class="mobile-cart-item-image">
+                        {{#if type '==' 'GiftCertificate'}}
+                            <a href="{{url}}"><img class="cart-item-fixed-image" src="{{cdn ../../theme_settings.default_image_gift_certificate}}" alt="GiftCertificate" title="GiftCertificate"></a>
+                        {{else}}
+                            <a href="{{url}}"><img class="cart-item-image" src="{{getImage image 'productthumb_size' (cdn ../../theme_settings.default_image_product)}}" alt="{{image.alt}}" title="{{image.alt}}"></a>
+                        {{/if}}
+                    </div>
+
+                    <div class="item-description-wrapper">
+                        {{#if brand.name}}
+                            <p class="cart-item-brand">{{brand.name}}</p>
+                        {{/if}}
+                        {{#if product_id}}
+                            <p class="cart-product-id" style="display: none;">{{product_id}}</p>
+                        {{/if}}
+                        <h4 class="cart-item-name"><a href="{{url}}">{{name}}</a></h4>
+                        {{#if sku}}
+                        <div class="productView-sku"><strong>SKU:</strong> {{sku}}</div>
+                        {{/if}}
+                        {{#if release_date}}
+                            <p>({{release_date}})</p>
+                        {{/if}}
+
+                        <div class="show-mobile">
+                            {{#if configurable_fields}}
+                                <div class="definitionList">
+                                    {{#each configurable_fields}}
+                                        <div class="definitionList-key">{{name}}:</div>
+                                        <div class="definitionList-value">
+                                            {{#if is_file}}
+                                                <a href="/viewfile.php?prodfield={{../id}}&cartitem={{../../id}}">{{{value}}}</a>
+                                            {{else}}
+                                                {{{value}}}
+                                            {{/if}}
+                                        </div>
+                                    {{/each}}
+                                </div>
+                            {{/if}}
+
+                            {{#if options}}
+                                <div class="definitionList">
+                                    {{#each options}}
+                                        <div class="definitionList-key">{{name}}:</div>
+                                        <div class="definitionList-value">
+                                            {{#if is_file}}
+                                                <a href="/viewfile.php?attributeId={{../id}}&cartitem={{../../id}}">{{{value}}}</a>
+                                            {{else}}
+                                                {{{value}}}
+                                            {{/if}}
+                                        </div>
+                                    {{/each}}
+                                </div>
+                            {{/if}}
+
+                            {{> components/cart/item-giftwrap this}}
+                            {{#if event_date}}
+                                <div class="cart-item-options">
+                                    <div class="cart-item-option-title">
+                                        {{event_date.name}}
+                                    </div>
+
+                                    <div class="cart-item-option-description">
+                                        {{event_date.date}}
+                                    </div>
+                                </div>
+                            {{/if}}
+                            <label class="form-label cart-item-label" for="qty-{{id}}">{{lang 'products.quantity'}}</label>
+                            <div class="form-increment">
+                                {{# if can_modify}}
+                                    <button class="button--incre button--decrease" data-cart-update data-cart-itemid="{{id}}" data-action="dec">
+                                        <span class="is-srOnly">{{lang 'products.quantity_decrease'}}</span>
+                                        <span aria-hidden="true">-</span>
+                                    </button>
+                                {{/if}}
+                                <input class="form-input form-input--incrementTotal"
+                                       id="qty-{{id}}"
+                                       name="qty-{{id}}"
+                                       type="tel"
+                                       value="{{quantity}}"
+                                       data-quantity-min="{{min_purchase_quantity}}"
+                                       data-quantity-max="{{max_purchase_quantity}}"
+                                       data-quantity-min-error="{{lang 'products.quantity_min' quantity=min_purchase_quantity}}"
+                                       data-quantity-max-error="{{lang 'products.quantity_max' quantity=max_purchase_quantity}}"
+                                       min="1"
+                                       pattern="[0-9]*"
+                                       aria-live="polite"{{#unless can_modify}} disabled{{/unless}}>
+                                {{# if can_modify}}
+                                    <button class="button--incre button--increase" data-cart-update data-cart-itemid="{{id}}" data-action="inc">
+                                        <span class="is-srOnly">{{lang 'products.quantity_increase'}}</span>
+                                        <span aria-hidden="true">+</span>
+                                    </button>
+                                {{/if}}
+                            </div>
+
+                            <span class="cart-item-label">{{lang 'cart.checkout.total'}}</span>
+                            {{#or ../customer (if ../theme_settings.restrict_to_login '!==' true)}}
+                                <strong class="cart-item-value {{#if total_discounted}}price--discounted{{/if}}">{{total.formatted}}</strong>
+                                {{#if total_discounted}}
+                                    <strong class="cart-item-value price--sale">{{total_discounted.formatted}}</strong>
+                                {{/if}}
+                            {{else}}
+                                {{> components/common/login-for-pricing}}
+                            {{/or}}
+
+                        </div>
+
+                        <!-- custom wrapper here (don't remove)-->
+                        <div class="custom-cart-wrapper">
+                        </div>
+
+                        <!-- mobile pricing duplicate container (don't remove) -->
+                        <div class="item-value-duplicate-container" style="display: none;">
+                        </div>
+
+                        <!-- mobile quantity duplicate container (don't remove) -->
+                        <div class="item-quantity-duplicate-container" style="display: none;">
+                        </div>
+
+                        <div class="mod-item-wrapper">
+
+                            {{#if type '==' 'GiftCertificate'}}
+                                <a class="change-item" href="{{edit_url}}">{{lang 'Change'}}</a>
+                            {{/if}}
+
+                            {{#or options configurable_fields}}
+                                <a class="change-item" href="#" data-item-edit="{{id}}">{{lang 'Change'}}</a> <span>|</span>
+                            {{/or}}
+                            {{# if can_modify}}
+                                <a class="cart-remove icon" data-cart-itemid="{{id}}" href="#" data-confirm-delete="{{lang 'cart.confirm_delete'}}">
+                                    Remove
+                                </a>
+                            {{else}}
+                                {{#if type '==' 'GiftCertificate'}}
+                                    <a class="cart-remove icon" data-cart-itemid="{{id}}" href="#" data-confirm-delete="{{lang 'cart.confirm_delete'}}">
+                                        Remove
+                                    </a>
+                                {{/if}}
+                            {{/if}}
+
+                        </div>
+                        
+                    </div>
+
+                </td>
+                <td class="cart-item-block cart-item-info cart-item-info-options hide-mobile">
+                    
+                    {{#if configurable_fields}}
+                        <div class="definitionList">
+                            {{#each configurable_fields}}
+                                <div class="definitionList-key">{{name}}:</div>
+                                <div class="definitionList-value">
+                                    {{#if is_file}}
+                                        <a href="/viewfile.php?prodfield={{../id}}&cartitem={{../../id}}">{{{value}}}</a>
+                                    {{else}}
+                                        {{{value}}}
+                                    {{/if}}
+                                </div>
+                            {{/each}}
+                        </div>
+                    {{/if}}
+
+                    {{#if options}}
+                        <div class="definitionList">
+                            {{#each options}}
+                                <div class="definitionList-key">{{name}}:</div>
+                                <div class="definitionList-value">
+                                    {{#if is_file}}
+                                        <a href="/viewfile.php?attributeId={{../id}}&cartitem={{../../id}}">{{{value}}}</a>
+                                    {{else}}
+                                        {{{value}}}
+                                    {{/if}}
+                                </div>
+                            {{/each}}
+                        </div>
+                    {{else}}
+                    Default
+                    {{/if}}
+
+                    {{> components/cart/item-giftwrap this}}
+                    {{#if event_date}}
+                        <div class="cart-item-options">
+                            <div class="cart-item-option-title">
+                                {{event_date.name}}
+                            </div>
+
+                            <div class="cart-item-option-description">
+                                {{event_date.date}}
+                            </div>
+                        </div>
+                    {{/if}}
+                </td>                
+                <td class="cart-item-block cart-item-info hide-mobile">
+                    <span class="cart-item-label">{{lang 'cart.checkout.price'}}</span>
+                    {{#or ../customer (if ../theme_settings.restrict_to_login '!==' true)}}
+                        <span class="cart-item-value {{#if price_discounted}}price--discounted{{/if}}">{{price.formatted}}</span>
+                        {{#if price_discounted}}
+                            <span class="cart-item-value price--sale">{{price_discounted.formatted}}</span>
+                        {{/if}}
+                    {{else}}
+                        {{> components/common/login-for-pricing}}
+                    {{/or}}
+                </td>
+
+                <td class="cart-item-block cart-item-info cart-item-quantity hide-mobile">
+
+                    <label class="form-label cart-item-label" for="qty-{{id}}">{{lang 'products.quantity'}}</label>
+                    <div class="form-increment">
+                        {{# if can_modify}}
+                            <button class="button--incre button--decrease" data-cart-update data-cart-itemid="{{id}}" data-action="dec">
+                                <span class="is-srOnly">{{lang 'products.quantity_decrease'}}</span>
+                                <span aria-hidden="true">-</span>
+                            </button>
+                        {{/if}}
+                        <input class="form-input form-input--incrementTotal"
+                               id="qty-{{id}}"
+                               name="qty-{{id}}"
+                               type="tel"
+                               value="{{quantity}}"
+                               data-quantity-min="{{min_purchase_quantity}}"
+                               data-quantity-max="{{max_purchase_quantity}}"
+                               data-quantity-min-error="{{lang 'products.quantity_min' quantity=min_purchase_quantity}}"
+                               data-quantity-max-error="{{lang 'products.quantity_max' quantity=max_purchase_quantity}}"
+                               min="1"
+                               pattern="[0-9]*"
+                               aria-live="polite"{{#unless can_modify}} disabled{{/unless}}>
+                        {{# if can_modify}}
+                            <button class="button--incre button--increase" data-cart-update data-cart-itemid="{{id}}" data-action="inc">
+                                <span class="is-srOnly">{{lang 'products.quantity_increase'}}</span>
+                                <span aria-hidden="true">+</span>
+                            </button>
+                        {{/if}}
+                    </div>
+
+                </td>
+
+                <td class="cart-item-block cart-item-info hide-mobile">
+                    <span class="cart-item-label">{{lang 'cart.checkout.total'}}</span>
+                    {{#or ../customer (if ../theme_settings.restrict_to_login '!==' true)}}
+                        <strong class="cart-item-value {{#if total_discounted}}price--discounted{{/if}}">{{total.formatted}}</strong>
+                        {{#if total_discounted}}
+                            <strong class="cart-item-value price--sale">{{total_discounted.formatted}}</strong>
+                        {{/if}}
+                    {{else}}
+                        {{> components/common/login-for-pricing}}
+                    {{/or}}
+                </td>
+            </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+<!-- <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // Step 1: Collect all SKUs from the cart DOM
+        const skus = [...document.querySelectorAll('.item-description-wrapper')].map(wrapper => {
+            const skuEl = wrapper.querySelector('.productView-sku');
+            return skuEl ? skuEl.textContent.replace('SKU:', '').trim() : null;
+        }).filter(Boolean);
+
+        console.log('Cart SKUs:', skus);
+
+        if (!skus.length) return;
+
+        // Step 2: Fetch each product by SKU in one query using aliases
+        const skuQueries = skus.map((sku, i) => `
+            product${i}: product(sku: "${sku}") {
+                entityId
+                customFields(first: 20) {
+                    edges {
+                        node {
+                            name
+                            value
+                        }
+                    }
+                }
+            }
+        `).join('');
+
+        fetch('/graphql', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Content-type': 'application/json',
+                'Authorization': 'Bearer {{ settings.storefront_api.token }}'
+            },
+            body: JSON.stringify({
+                query: `
+                    query ProductCustomFields {
+                        site {
+                            ${skuQueries}
+                        }
+                    }
+                `
+            })
+        })
+        .then(res => res.json())
+        .then(json => {
+            console.log('GraphQL response:', json);
+
+            const products = Object.values(json?.data?.site || {}).filter(Boolean);
+            console.log('Products:', products);
+
+            document.querySelectorAll('.item-description-wrapper').forEach(wrapper => {
+                const productIdEl = wrapper.querySelector('.cart-product-id');
+                if (!productIdEl) return;
+
+                const productId = parseInt(productIdEl.textContent.trim(), 10);
+                const matchedProduct = products.find(p => p.entityId === productId);
+
+                console.log('productId:', productId, '| matched?', !!matchedProduct);
+
+                if (!matchedProduct) return;
+                if (wrapper.querySelector('.item-custom-fields')) return;
+
+                const customFields = matchedProduct.customFields.edges.map(edge => edge.node);
+
+                // Check if "Made To Order" exists and its value is "true"
+                const isMadeToOrder = customFields.some(
+                    ({ name, value }) => name === 'Made To Order' && value.toLowerCase() === 'true'
+                );
+
+                const checkIcon = `<svg id="instock-check-cart" aria-hidden="true" role="img" aria-label="check"><use xlink:href="#icon-check-circle"></use></svg>`;
+
+                const customFieldsDiv = document.createElement('div');
+                customFieldsDiv.className = 'item-custom-fields';
+                customFieldsDiv.innerHTML = `
+                    <div class="custom-fields-wrapper">
+                        <span class="check-blurb">${checkIcon} ${isMadeToOrder ? 'Made to Order' : 'In Stock!'}</span>
+                        <span class="check-blurb">
+                            ${checkIcon} ${isMadeToOrder ? 'Leaves Warehouse in 4-5 days' : 'Leaves Warehouse in 1-2 Days'}
+                        </span>
+                    </div>
+                `;
+
+                // Append inside .custom-cart-wrapper if it exists, otherwise fallback
+                const customCartWrapper = wrapper.closest('.cart-item')?.querySelector('.custom-cart-wrapper');
+                if (customCartWrapper) {
+                    customCartWrapper.appendChild(customFieldsDiv);
+                } else {
+                    wrapper.insertAdjacentElement('afterend', customFieldsDiv);
+                }
+            });
+        })
+        .catch(err => console.error('Fetch error:', err));
+
+    });
+</script> -->
+
+<script>
+    function injectCustomFields() {
+        const skus = [...document.querySelectorAll('.item-description-wrapper')].map(wrapper => {
+            const skuEl = wrapper.querySelector('.productView-sku');
+            return skuEl ? skuEl.textContent.replace('SKU:', '').trim() : null;
+        }).filter(Boolean);
+
+        if (!skus.length) return;
+
+        const skuQueries = skus.map((sku, i) => `
+            product${i}: product(sku: "${sku}") {
+                entityId
+                customFields(first: 20) {
+                    edges {
+                        node {
+                            name
+                            value
+                        }
+                    }
+                }
+            }
+        `).join('');
+
+        fetch('/graphql', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Content-type': 'application/json',
+                'Authorization': 'Bearer {{ settings.storefront_api.token }}'
+            },
+            body: JSON.stringify({
+                query: `
+                    query ProductCustomFields {
+                        site {
+                            ${skuQueries}
+                        }
+                    }
+                `
+            })
+        })
+        .then(res => res.json())
+        .then(json => {
+            const products = Object.values(json?.data?.site || {}).filter(Boolean);
+
+            document.querySelectorAll('.item-description-wrapper').forEach(wrapper => {
+                const productIdEl = wrapper.querySelector('.cart-product-id');
+                if (!productIdEl) return;
+
+                const productId = parseInt(productIdEl.textContent.trim(), 10);
+                const matchedProduct = products.find(p => p.entityId === productId);
+
+                if (!matchedProduct) return;
+
+                // Remove existing before re-injecting to ensure fresh render
+                const existing = wrapper.querySelector('.item-custom-fields')
+                    || wrapper.closest('.cart-item')?.querySelector('.item-custom-fields');
+                if (existing) existing.remove();
+
+                const customFields = matchedProduct.customFields.edges.map(edge => edge.node);
+
+                const isMadeToOrder = customFields.some(
+                    ({ name, value }) => name === 'Made To Order' && value.toLowerCase() === 'true'
+                );
+
+                const checkIcon = `<svg id="instock-check-cart" aria-hidden="true" role="img" aria-label="check"><use xlink:href="#icon-check-circle"></use></svg>`;
+
+                const customFieldsDiv = document.createElement('div');
+                customFieldsDiv.className = 'item-custom-fields';
+                customFieldsDiv.innerHTML = `
+                    <div class="custom-fields-wrapper">
+                        <span class="check-blurb">${checkIcon} ${isMadeToOrder ? 'Made to Order' : 'In Stock!'}</span>
+                        <span class="check-blurb">
+                            ${checkIcon} ${isMadeToOrder ? 'Leaves Warehouse in 4-5 days' : 'Leaves Warehouse in 1-2 Days'}
+                        </span>
+                    </div>
+                `;
+
+                const customCartWrapper = wrapper.closest('.cart-item')?.querySelector('.custom-cart-wrapper');
+                if (customCartWrapper) {
+                    customCartWrapper.appendChild(customFieldsDiv);
+                } else {
+                    wrapper.insertAdjacentElement('afterend', customFieldsDiv);
+                }
+            });
+        })
+        .catch(err => console.error('Fetch error:', err));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Initial injection
+        injectCustomFields();
+
+        // --- cart.quantity watcher ---
+        let lastKnownQuantity = {{cart.quantity}};  // Handlebars renders the initial value
+
+        setInterval(() => {
+            // Read the live count from the cart badge/counter in the DOM
+            const cartCountEl = document.querySelector('[data-cart-quantity], .cart-quantity, #cart-quantity-count');
+            const currentQuantity = cartCountEl ? parseInt(cartCountEl.textContent.trim(), 10) : lastKnownQuantity;
+
+            if (currentQuantity !== lastKnownQuantity) {
+                console.log(`cart.quantity changed: ${lastKnownQuantity} → ${currentQuantity}`);
+                lastKnownQuantity = currentQuantity;
+                injectCustomFields();
+            }
+        }, 300); // polls every 300ms — lightweight and responsive
+
+        // Re-inject after BigCommerce cart events
+        document.body.addEventListener('cart-quantity-update', injectCustomFields);
+
+        // Fallback MutationObserver
+        const cartContainer = document.querySelector('.cart-list') || document.body;
+        let debounceTimer;
+
+        const observer = new MutationObserver(() => {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                injectCustomFields();
+            }, 500);
+        });
+
+        observer.observe(cartContainer, { childList: true, subtree: true });
+    });
+</script>
+
+<script>
+    cartItems = [];
+    {{#each cart.items}}
+        cartItems.push({ pid: parseInt({{product_id}}), sku: '{{sku}}', name: '{{name}}' });
+    {{/each}}
+    cartSubtotal = {{cart.sub_total.value}};
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Select all cart rows
+    const cartRows = document.querySelectorAll(".cart-item");
+
+    cartRows.forEach(function(row) {
+
+        // Select the 6th td inside .cart-item
+        const originalElement = row.querySelector("td:nth-child(6)");
+
+        // Select the duplicate container inside the same row
+        const targetContainer = row.querySelector(".item-value-duplicate-container");
+
+        if (originalElement && targetContainer) {
+
+            // Clone the element (deep clone)
+            const clonedElement = originalElement.cloneNode(true);
+
+            // Optional: remove inline styles if needed
+            // clonedElement.removeAttribute("style");
+
+            // Append to container
+            targetContainer.appendChild(clonedElement);
+
+            // Show container
+            targetContainer.style.display = "block";
+        }
+
+    });
+
+});
+</script>
+

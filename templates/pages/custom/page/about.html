@@ -1,0 +1,251 @@
+{{#partial "page"}}
+
+<main class="about-page page-{{get 'pageid' (last breadcrumbs) }}" data-pageid="{{get 'pageid' (last breadcrumbs) }}">
+  {{> components/sk/story-hero}}
+
+  <div
+    class="about-page__main_section"
+  >
+    <div
+      class="about-page__main_section_bg"
+    ></div>
+    <div class="container w1640">
+      <div class="about-page__our-company">
+        <div class="about-page__our-company__left">
+          <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/product_images/uploaded_images/sk-large-hats.png" alt="Shop Kids">
+        </div>
+
+        <div class="about-page__our-company__right">
+          <h3>What We're Doing Today</h3>
+          <h2>Our Company Now</h2>
+          <p>Since 1903, the Stormy Kromer brand has come to embody the independence, wit and grit of the upper Midwest.</p>
+          <p>It all started with a cap. George “Stormy” Kromer, a semi-pro baseball player and railroad engineer, kept losing his hat on the train. He asked his wife, Ida, to sew an earband on his favorite ball cap to keep his ears warm and the hat snug. It worked.</p>
+          <p>Over the past century, many brands have come and gone, yet we’ve survived and thrived — thanks to the adventurers, the workers, the dreamers, and all the excellent people who value style, durability, and a sense of fun.</p>
+          <p>You turned a simple wool cap into an icon and the cornerstone of a brand that remains fresh and authentic more than a century after Ida’s very first stitch.</p>
+          </p>
+        </div>
+      </div><!-- about-page__our-company -->
+
+      <!-- Row 1 -->
+      <div class="about-page__three-col about-page__three-col--row1">
+        <!-- Card One -->
+        <div class="about-page__col">
+          <a href="/our-story/family/">
+            <div class="about-page__card-image setBackground" data-background="{{cdn 'img/about-lander/about-lander-family.png' }}">
+              <h3 class="h3 about-page__card-heading">Family</h3>
+            </div>
+          </a>
+
+          <div class="about-page__card-content">
+            Because Stormy Kromer is family owned and operated, we have a personal stake in making sure that our products are well made, our employees are well treated, and that our company reflects our values of authenticity, quality and integrity.
+          </div>
+        </div>
+
+        <!-- Card Two -->
+        <div class="about-page__col">
+          <a href="/our-story/team/">
+            <div class="about-page__card-image setBackground" data-background="{{cdn 'img/about-lander/about-lander-team.png' }}">
+              <h3 class="h3 about-page__card-heading">Team</h3>
+            </div>
+          </a>
+
+          <div class="about-page__card-content">
+            At the heart of Stormy Kromer is our hardworking team. They’re bright, committed, fun, and they tend to stick around. Half have been with us more than a decade. More than a dozen have been with us for two decades. And two hearty souls have been with us for more than 40 years.
+          </div>
+        </div>
+
+        <!-- Card Three -->
+        <div class="about-page__col">
+          <a href="/our-story/values/">
+            <div class="about-page__card-image setBackground" data-background="{{cdn 'img/about-lander/about-lander-values.png' }}">
+              <h3 class="h3 about-page__card-heading">Values</h3>
+            </div>
+          </a>
+
+          <div class="about-page__card-content">
+            We think a company’s identity is about more than what you do or make — it’s about what you believe in and how you operate. Our company nurtures a culture of equality, inclusion, and respect, and rewards hard work, dedication, and talent.
+          </div>
+        </div>
+
+        <!-- Card Four -->
+        <div class="about-page__col">
+          <a href="/our-story/community/">
+            <div class="about-page__card-image setBackground" data-background="{{cdn 'img/about-lander/about-lander-community.png' }}">
+              <h3 class="h3 about-page__card-heading">Community</h3>
+            </div>
+          </a>
+
+          <div class="about-page__card-content">
+            We’re proud to be headquartered in Ironwood, the western gateway to Michigan, nestled in the Upper Peninsula. The UP is quirky, friendly and beautiful, with miles of pristine forest, apple-pie small towns, and some of the most innovative, hardest working people you’ll ever meet.
+          </div>
+        </div>
+
+        <!-- Card Five -->
+        <div class="about-page__col">
+          <a href="/our-story/manufacturing/">
+            <div class="about-page__card-image setBackground" data-background="{{cdn 'img/about-lander/about-lander-manufacturing.png' }}">
+              <h3 class="h3 about-page__card-heading">Manufacturing</h3>
+            </div>
+          </a>
+
+          <div class="about-page__card-content">
+            When you pop a Stormy Kromer cap on your head, you’re supporting American workers. Nearly all of our manufacturing is done in the USA. Those few items that aren’t created here are made by carefully chosen partners who share our high standards for quality and ethics.
+          </div>
+        </div>
+
+        <!-- Card Six -->
+        <div class="about-page__col">
+          <a href="/our-story/sustainability/">
+            <div class="about-page__card-image setBackground" data-background="{{cdn 'img/about-lander/about-lander-sustainability.png' }}">
+              <h3 class="h3 about-page__card-heading">Sustainability</h3>
+            </div>
+          </a>
+
+          <div class="about-page__card-content">
+            We’re proud to invest in a sustainable future. We believe that our impact and success are measured in part by how we treat people and the planet. That’s why we’re always working to reduce our environmental footprint and increase our positive community impact.
+          </div>
+        </div>
+
+      </div><!-- .about-page__three-col  -->
+    </div><!-- container -->
+  </div> <!-- end .page__main_section -->
+
+  <section class="employee-videos">
+
+    <h2>Employee Videos</h2>
+
+    <div class="about-page__video-three-col">
+
+      <div class="about-page__col-video">
+
+        <div class="about-page__card-video setBackground" data-background="{{cdn 'img/about-lander/jamie.png' }}">
+          <a href="#" data-reveal-id="modal-employee-one" class="button--video-small" aria-label="Play employee one video"><span class="play"></span></a>
+        </div>
+
+        <h3>
+          Jamie LaBo
+          <span>Product Design & Development Manager</span>
+        </h3>
+        
+      </div><!-- end .page__col -->
+
+      <div class="about-page__col-video">
+
+        <div class="about-page__card-video setBackground" data-background="{{cdn 'img/about-lander/jeremy.png' }}">
+          <a href="#" data-reveal-id="modal-employee-two" class="button--video-small" aria-label="Play employee one video"><span class="play"></span></a>
+        </div>
+
+        <h3>
+          Jeremy Spencer
+          <span>IT & Monogramming</span>
+        </h3>
+        
+      </div><!-- end .page__col -->
+
+      <div class="about-page__col-video">
+
+        <div class="about-page__card-video setBackground" data-background="{{cdn 'img/about-lander/tiffany.png' }}">
+          <a href="#" data-reveal-id="modal-employee-three" class="button--video-small" aria-label="Play employee one video"><span class="play"></span></a>
+        </div>
+
+        <h3>
+          Tiffany Roberts
+          <span>Customer Service</span>
+        </h3>
+        
+      </div><!-- end .page__col -->
+
+      <div class="about-page__col-video">
+
+        <div class="about-page__card-video setBackground" data-background="{{cdn 'img/about-lander/josh.png' }}">
+          <a href="#" data-reveal-id="modal-employee-four" class="button--video-small" aria-label="Play employee one video"><span class="play"></span></a>
+        </div>
+
+        <h3>
+          Josh Esse
+          <span>Dometic Manager</span>
+        </h3>
+        
+      </div><!-- end .page__col -->
+
+      <div class="about-page__col-video">
+
+        <div class="about-page__card-video setBackground" data-background="{{cdn 'img/about-lander/karen.png' }}">
+          <a href="#" data-reveal-id="modal-employee-five" class="button--video-small" aria-label="Play employee one video"><span class="play"></span></a>
+        </div>
+
+        <h3>
+          Karen Palmquist
+          <span>Sales Manager</span>
+        </h3>
+        
+      </div><!-- end .page__col -->
+
+      <div class="about-page__col-video">
+
+        <div class="about-page__card-video setBackground" data-background="{{cdn 'img/about-lander/coming-soon.png' }}">
+        </div>
+
+        <h3>
+          Coming Soon
+        </h3>
+        
+      </div><!-- end .page__col -->
+
+    </div><!-- end .about-page__video-three-col -->
+
+</section>
+
+  <div id="modal-employee-one" class="modal modal--large modal--video" data-reveal>
+    <a href="#" class="modal-close" aria-label="{{lang 'common.close'}}" role="button">
+        <span aria-hidden="true">&#215;</span>
+    </a>
+    <div class="modal-content">
+        <iframe width="1280" height="720" src="https://www.youtube.com/embed/rxBjM9fZewQ?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <div class="loadingOverlay"></div>
+  </div>
+  <div id="modal-employee-two" class="modal modal--large modal--video" data-reveal>  
+    <a href="#" class="modal-close" aria-label="{{lang 'common.close'}}" role="button">
+        <span aria-hidden="true">&#215;</span>
+    </a>
+    <div class="modal-content">
+        <iframe width="1280" height="720" src="https://www.youtube.com/embed/2S_Enh4SADU?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <div class="loadingOverlay"></div>
+  </div>
+  <div id="modal-employee-three" class="modal modal--large modal--video" data-reveal>
+    <a href="#" class="modal-close" aria-label="{{lang 'common.close'}}" role="button">
+        <span aria-hidden="true">&#215;</span>
+    </a>
+    <div class="modal-content">
+        <iframe width="1280" height="720" src="https://www.youtube.com/embed/vH2PNcRMHrE?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <div class="loadingOverlay"></div>
+  </div>
+
+  <div id="modal-employee-four" class="modal modal--large modal--video" data-reveal>
+    <a href="#" class="modal-close" aria-label="{{lang 'common.close'}}" role="button">
+        <span aria-hidden="true">&#215;</span>
+    </a>
+    <div class="modal-content">
+        <iframe width="1280" height="720" src="https://www.youtube.com/embed/wp0ANrkueVA?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <div class="loadingOverlay"></div>
+  </div>
+
+  <div id="modal-employee-five" class="modal modal--large modal--video" data-reveal>
+    <a href="#" class="modal-close" aria-label="{{lang 'common.close'}}" role="button">
+        <span aria-hidden="true">&#215;</span>
+    </a>
+    <div class="modal-content">
+        <iframe width="1280" height="720" src="https://www.youtube.com/embed/cFbTkOCoaJQ?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <div class="loadingOverlay"></div>
+  </div>
+
+</main>
+
+{{/partial}}
+
+{{> layout/base}}

@@ -1,0 +1,219 @@
+<style>
+    .navPage-subMenu[aria-hidden="true"] {
+        display: none;
+    }
+
+    .navPage-subMenu[aria-hidden="false"] {
+        display: block;
+    }
+</style>
+
+
+<nav class="navPages" role="navigation" aria-label="main menu" style="font-size: 11px;">
+    <div class="navPages-quickSearch">
+        {{> components/common/quick-search name='nav-menu-quick-search'}}
+    </div>
+    <ul class="navPages-list">
+        <li class="navPages-item" id="exploreNew">
+            <a title="New listings link" class="navPages-action" href="/newarrivals/" aria-label="New" tabindex="0">
+                New
+            </a>
+        </li>
+
+        <li class="navPages-item" id="exploreMen">
+            <a title="Men listings link" class="navPages-action has-subMenu" aria-label="Men" tabindex="0" aria-controls="navPages-29" aria-expanded="false" aria-haspopup="true" role="button">
+                Men
+                <i class="icon navPages-action-moreIcon" aria-hidden="true" data-collapsible="navPages-29">
+                    <svg><use href="#icon-chevron-down"></use></svg>
+                </i>
+            </a>
+            <div class="navPage-subMenu" id="navPages-29" aria-hidden="true" tabindex="-1">
+                <div id="triangle-up"></div>
+                <div class="aoc-grid aoc-grid-2">
+                    <div class="aoc-col">
+                        <span class="menu-title">Men</span>
+                        <ul class="navPage-subMenu-list">
+                            <li class="navPage-subMenu-item"><a title="All Men's listing link" class="navPage-subMenu-action navPages-action" href="/mens/" aria-label="All Men Products">All Products</a></li>
+                            <li class="navPage-subMenu-item"><a title="Men's Caps link"  class="navPage-subMenu-action navPages-action" href="/mens-caps/" aria-label="Caps">Caps</a></li>
+                            <li class="navPage-subMenu-item"><a title="Men's Coats & Jackets link" class="navPage-subMenu-action navPages-action" href="/mens-coats-jackets/" aria-label="Coats &amp; Jackets">Coats &amp; Jackets</a></li>
+                            <li class="navPage-subMenu-item"><a title="Men's Vests link" class="navPage-subMenu-action navPages-action" href="/mens-vests/" aria-label="Vests">Vests</a></li>
+                            <li class="navPage-subMenu-item"><a title="Men's Shirts link" class="navPage-subMenu-action navPages-action" href="/mens-shirts/" aria-label="Shirts">Shirts</a></li>
+                            <li class="navPage-subMenu-item"><a title="Men's Accessories link" class="navPage-subMenu-action navPages-action" href="/mens-accessories/" aria-label="Accessories">Accessories</a></li>
+                        </ul>
+                    </div>
+                    <div class="aoc-col nav-img-container">
+                        <a title="Caps navigation image" href="{{{ theme_settings.sk_nav_men_link }}}">
+                            <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{ theme_settings.sk_nav_men_img }}" alt="Men's caps, guaranteed for life.">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+        <li class="navPages-item" id="exploreWomen">
+            <a title="Women listings link" class="navPages-action has-subMenu" aria-label="Women" tabindex="0" aria-controls="navPages-30" aria-expanded="false" aria-haspopup="true" role="button">
+                Women
+                <i class="icon navPages-action-moreIcon" aria-hidden="true" data-collapsible="navPages-30">
+                    <svg><use href="#icon-chevron-down"></use></svg>
+                </i>
+            </a>
+            <div class="navPage-subMenu" id="navPages-30" aria-hidden="true" tabindex="-1">
+                <div id="triangle-up"></div>
+                <div class="aoc-grid aoc-grid-2">
+                    <div class="aoc-col">
+                        <span class="menu-title">Women</span>
+                        <ul class="navPage-subMenu-list">
+                            <li class="navPage-subMenu-item"><a title="All Women's listing link"  class="navPage-subMenu-action navPages-action" href="/womens/" aria-label="All Women Products">All Products</a></li>
+                            <li class="navPage-subMenu-item"><a title="All Women's Caps link" class="navPage-subMenu-action navPages-action" href="/womens-caps/" aria-label="Caps">Caps</a></li>
+                            <li class="navPage-subMenu-item"><a title="All Women's Apparel link" class="navPage-subMenu-action navPages-action" href="/womens-apparel/" aria-label="Apparel">Apparel</a></li>
+                            <li class="navPage-subMenu-item"><a title="All Women's Accessories link"class="navPage-subMenu-action navPages-action" href="/womens-accessories/" aria-label="Accessories">Accessories</a></li>
+                        </ul>
+                    </div>
+                    <div class="aoc-col nav-img-container">
+                        <a title="Caps navigation image" href="{{{ theme_settings.sk_nav_women_link }}}">
+                            <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-3vdgh6wtox/images/stencil/original/image-manager/{{{ theme_settings.sk_nav_women_img }}}" alt="Women's caps, guaranteed for life.">
+                        </a>
+                    </div>
+                </div> 
+            </div>
+        </li>
+
+        <li class="navPages-item" id="collegiateNav">
+            <a title="Collegiate listings link" class="navPages-action has-subMenu" aria-label="Collegiate" tabindex="0" aria-controls="navPages-33" aria-expanded="false" aria-haspopup="true" role="button">
+                Collegiate
+                <i class="icon navPages-action-moreIcon" aria-hidden="true" data-collapsible="navPages-33">
+                    <svg><use href="#icon-chevron-down"></use></svg>
+                </i>
+            </a>
+            <div class="navPage-subMenu" id="navPages-33" aria-hidden="true" tabindex="-1">
+                <div id="triangle-up"></div>
+                <ul class="navPage-subMenu-list">
+                    <li class="navPage-subMenu-item"><a title="All Collegiate listings link" class="navPage-subMenu-action navPages-action" href="/collegiate/">All Products</a></li>
+                    <li class="navPage-subMenu-item"><a title="Collegiate caps listings link" class="navPage-subMenu-action navPages-action" href="/collegiate-caps/">Caps</a></li>
+                    <li class="navPage-subMenu-item"><a title="Collegiate vests link" class="navPage-subMenu-action navPages-action" href="/collegiate-vests/">Vests</a></li>
+                </ul>
+            </div>
+        </li>
+
+        <li class="navPages-item" id="exploreKids">
+            <a title="Kids listings link" class="navPages-action" tabindex="0" href="/kids/" aria-label="Kids">
+                Kids
+            </a>
+        </li>
+
+        <li class="navPages-item" id="homeGiftsNav">
+            <a title="Home & Gifts listings link" class="navPages-action has-subMenu" href="/gift-home/" aria-label="Home &amp; Gifts" tabindex="0" aria-controls="navPages-32" aria-expanded="false" aria-haspopup="true" role="button">
+                Home &amp; Gifts
+                <i class="icon navPages-action-moreIcon" aria-hidden="true" data-collapsible="navPages-32">
+                    <svg><use href="#icon-chevron-down"></use></svg>
+                </i>
+            </a>
+            <div class="navPage-subMenu" id="navPages-32" aria-hidden="true" tabindex="-1">
+                <div id="triangle-up"></div>
+                <ul class="navPage-subMenu-list">
+                    <li class="navPage-subMenu-item"><a title="All Home & Gifts listings link" class="navPage-subMenu-action navPages-action" href="/gift-home/">All Products</a></li>
+                    <li class="navPage-subMenu-item"><a title="Pet listings link" class="navPage-subMenu-action navPages-action" href="/pet/">Pet</a></li>
+                    <li class="navPage-subMenu-item"><a title="Brands We Love link" class="navPage-subMenu-action navPages-action" href="/brands-we-love/">Brands We Love</a></li>
+                </ul>
+            </div>
+        </li>
+
+        <li class="navPages-item" id="exploreOutlet">
+            <a title="Outlet listings link" class="navPages-action" href="/sale/" aria-label="Outlet" tabindex="0">
+                Outlet
+            </a>
+        </li>
+
+        <li class="navPages-item" id="exploreNav">
+            <a role="button" class="navPages-action has-subMenu" aria-label="Explore" tabindex="0" aria-controls="navPages-31" aria-haspopup="true" aria-expanded="false">
+                Explore
+                <i class="icon navPages-action-moreIcon" aria-hidden="true" data-collapsible="navPages-31">
+                    <svg><use href="#icon-chevron-down"></use></svg>
+                </i>
+            </a>
+            <div class="navPage-subMenu" id="navPages-31" aria-hidden="true" tabindex="-1">  
+                <div id="triangle-up"></div>
+                <ul class="navPage-subMenu-list">
+                    <li class="navPage-subMenu-item"><a title="About Us link" class="navPage-subMenu-action navPages-action" href="/our-story/" aria-label="About Us">About Us</a></li>
+                    <!--<li class="navPage-subMenu-item newPageLink">-->
+                    <!--    <a title="Kromer Country link" class="navPage-subMenu-action navPages-action" href="https://kromercountry.com/" target="_blank" aria-label="Kromer Country">-->
+                    <!--        Kromer Country-->
+                    <!--        <i class="fa-solid fa-arrow-up-right-from-square"></i>-->
+                    <!--    </a>-->
+                    <!--</li>-->
+                    <li class="navPage-subMenu-item"><a title="FAQ link" class="navPage-subMenu-action navPages-action" href="/faq/" aria-label="FAQ">FAQ</a></li>
+                    <li class="navPage-subMenu-item"><a title="Cap Size link" class="navPage-subMenu-action navPages-action" href="/know-your-cap-size/" aria-label="What's My Cap Size">What's My Cap Size</a></li>
+                </ul>
+            </div>
+        </li>
+
+        <li class="navPages-item navPages-item-hidden">
+            {{#if customer}}
+                <a  title="Account page link" class="navUser-action" href="{{urls.account.index}}" aria-label="{{lang 'common.account'}}">
+                    {{lang 'common.account'}}
+                </a>
+                <a  title="Account logout link" class="navUser-action" href="{{urls.auth.logout}}" aria-label="{{lang 'common.logout'}}">
+                    {{lang 'common.logout'}}
+                </a>
+            {{else}}
+                <a  title="Account login link" class="navUser-action" href="{{urls.auth.login}}" aria-label="{{lang 'common.login'}}">
+                    Login / Register
+                </a>
+            {{/if}}
+        </li>
+    </ul>  
+</nav>
+
+<script>
+document.querySelectorAll('.navPages-action.has-subMenu').forEach(item => {
+    let lastKeyPress = 0;
+
+    item.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space') {
+            e.preventDefault();
+
+            const expanded = item.getAttribute('aria-expanded') === 'true';
+            const href = item.getAttribute('href');
+            const hasLink = href && href !== '#' && href.trim() !== '';
+            const now = Date.now();
+
+            if (expanded && hasLink && (now - lastKeyPress < 1000)) {
+                window.location.href = href;
+                return;
+            }
+
+            toggleDropdown(item);
+            lastKeyPress = now;
+        }
+    });
+
+    item.addEventListener('click', function (e) {
+        const expanded = item.getAttribute('aria-expanded') === 'true';
+        const href = item.getAttribute('href');
+        const hasLink = href && href !== '#' && href.trim() !== '';
+
+        if (expanded && hasLink) return;
+
+        e.preventDefault();
+        toggleDropdown(item);
+    });
+});
+
+function toggleDropdown(item) {
+    const submenuId = item.getAttribute('aria-controls');
+    const submenu = document.getElementById(submenuId);
+    const expanded = item.getAttribute('aria-expanded') === 'true';
+
+    // Close all other open dropdowns
+    document.querySelectorAll('.navPages-action.has-subMenu').forEach(other => {
+        if (other === item) return;
+        const otherId = other.getAttribute('aria-controls');
+        const otherSubmenu = document.getElementById(otherId);
+        other.setAttribute('aria-expanded', 'false');
+        if (otherSubmenu) otherSubmenu.setAttribute('aria-hidden', 'true');
+    });
+
+    item.setAttribute('aria-expanded', !expanded);
+    if (submenu) submenu.setAttribute('aria-hidden', expanded ? 'true' : 'false');
+}
+</script>

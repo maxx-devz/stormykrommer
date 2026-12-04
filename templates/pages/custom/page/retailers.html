@@ -1,0 +1,102 @@
+{{#partial "page"}}
+
+{{!> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+
+{{inject 'breadcrumbs' breadcrumbs}}
+{{inject 'page' page}}
+
+<main class="page page-{{get 'pageid' (last breadcrumbs) }}" data-pageid="{{get 'pageid' (last breadcrumbs) }}">
+
+    <div id="retailerMap" data-retailers="{{cdn '/assets/data/retailer-min.json'}}"></div>
+
+    <div class="retailers">
+
+        <div class="pac-card" id="pac-card">
+            <div id="pac-container">
+                <input id="pac-input" type="text" placeholder="City, State, Zip">
+            </div>
+        </div>
+
+        <div id="facetedSearch" class="facetedSearch">
+            <div class="accordion accordion--navList">
+                <div class="accordion-block" style="width: 100%;">
+                    <div class="accordion-navigation toggleLink is-open isOffline" role="button" data-collapsible="#facetedSearch-content--Color" style="padding: 0; margin: 0 !important;">
+                        <h5 class="accordion-title" style="margin: 0;">Retailers</h5>
+                        <div class="accordion-navigation-actions" style="display: none;">
+                            <span class="icon accordion-indicator toggleLink-text toggleLink-text--off">+</span>
+                            <span class="icon accordion-indicator toggleLink-text toggleLink-text--on">-</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-block" style="display: none;">
+                    <div class="accordion-navigation toggleLink isOnline" role="button" data-collapsible="#facetedSearch-content--Size">
+                        <h5 class="accordion-title">Online</h5>
+                        <div class="accordion-navigation-actions">
+                            <span class="icon accordion-indicator toggleLink-text toggleLink-text--off">+</span>
+                            <span class="icon accordion-indicator toggleLink-text toggleLink-text--on">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="offline">
+            <div class="location"></div>
+            <p class="nearby">Retailers near <strong class="locale">Ironwood, MI</strong></p>
+            <ul></ul>
+        </div>
+
+        <div class="online" style="display:none;">
+            <h2>Visit one of our Legendary Dealers</h2>
+            <ul>
+                <li class="hasImage getzs">
+                    <a href="http://www.getzs.com/browse/Stormy%20Kromer/products.html?sort=bs&" target="_blank"><img src="{{cdn '/assets/img/retailers/getzs.png'}}" alt="Getz's Clothiers"></a>
+                </li>
+                <li class="hasImage backcountry">
+                    <a href="http://www.backcountry.com/" target="_blank"><img src="{{cdn '/assets/img/retailers/backcountry.png'}}" alt="Backcountry"></a>
+                </li>
+                <li class="hasImage north37">
+                    <a href="http://www.the37north.com/" target="_blank"><img src="{{cdn '/assets/img/retailers/37-North.png'}}" alt="37 North"></a>
+                </li>
+                <li class="hasImage duluthpack">
+                    <a href="http://www.duluthpack.com/catalogsearch/result/?q=Stormy+Kromer" target="_blank"><img src="{{cdn '/assets/img/retailers/duluth_pack.png'}}" alt="Duluth Pack"></a>
+                </li>
+                <li class="hasImage murdochs">
+                    <a href="http://www.murdochs.com/" target="_blank"><img src="{{cdn '/assets/img/retailers/Murdochs.png'}}" alt="Murdoch's Ranch Supply"></a>
+                </li>
+                <li class="hasImage diversions">
+                    <a href="http://www.hatsearch.com/brand/Stormy-Kromer/" target="_blank"><img src="{{cdn '/assets/img/retailers/diversions.png'}}" alt="Diversions"></a>
+                </li>
+                <li class="hasImage edrehmmans">
+                    <a href="https://www.edrehmanns.com/" target="_blank"><img src="{{cdn '/assets/img/retailers/edrehmann.jpg'}}" alt="Ed Rehmann and Sons"></a>
+                </li>
+                <li class="hasImage scheels">
+                  <a href="https://www.scheels.com/" target="_blank"><img src="{{cdn '/assets/img/retailers/scheels.jpg'}}" alt="Scheels"></a>
+                </li>
+                <li class="hasImage moosejaw">
+                  <a href="https://www.moosejaw.com/" target="_blank"><img src="{{cdn '/assets/img/retailers/moosejaw.png'}}" alt="Moosejaw"></a>
+                </li>
+                <li class="hasImage outlandusa">
+                  <a href="https://www.outlandusa.com" target="_blank"><img src="{{cdn '/assets/img/retailers/outland.jpg'}}" alt="Outland"></a>
+                </li>
+                <li class="hasImage jays">
+                  <a href="https://www.jayssportinggoods.com" target="_blank"><img src="{{cdn '/assets/img/retailers/jays.jpg'}}" alt="Jay's Sporting Goods"></a>
+                </li>
+                <li class="hasImage shiptons">
+                  <a href="https://shiptonsbigr.com" target="_blank"><img src="{{cdn '/assets/img/retailers/shiptons.png'}}" alt="Shiptons Big R "></a>
+                </li>
+            </ul>
+            <h2>Stormy Kromer products can also be found at these online retailers:</h2>
+            <ul>
+                <li><a href="http://www.hats.com">hats.com</a></li>
+                <li><a href="https://www.moosejaw.com/search/Stormy-Kromer?cm_mmc=P2P-_-Stormy-Kromer-_-na-_-BuyNow&ad_id=StormyKromerSite">moosejaw.com</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+</main>
+
+{{/partial}}
+
+{{> layout/base}}

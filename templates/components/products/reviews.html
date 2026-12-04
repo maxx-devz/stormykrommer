@@ -1,0 +1,1253 @@
+{{#if reviews.total}}
+    {{#if template_file '==' 'pages/product'}}
+        {{{region name="product_reviews"}}}
+    {{/if}}
+
+
+{{inject "product_description" product.description}}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    var jsContext = JSON.parse({{jsContext}});
+    var rawDesc = jsContext.product_description;
+
+    var delimiter = '<p style="display: none;">&nbsp;</p>';
+    var parts = rawDesc.split(delimiter);
+    var lastPart = parts[parts.length - 1];
+
+    var tempDiv = document.createElement('div');
+    tempDiv.innerHTML = lastPart;
+
+    var bgDesktop = tempDiv.querySelector('#background-image-desktop')?.textContent.trim();
+    var bgMobile = tempDiv.querySelector('#background-image-mobile')?.textContent.trim();
+    var star = tempDiv.querySelector('#star-admin')?.textContent.trim();
+    var rating = tempDiv.querySelector('#rating-admin')?.textContent.trim();
+    var comment = tempDiv.querySelector('#comment-admin')?.textContent.trim();
+    var author = tempDiv.querySelector('#author-admin')?.textContent.trim();
+
+    if (star && rating && comment && author && bgDesktop) {
+        // Show the review box
+        document.getElementById('manual-review-box').style.display = 'block';
+
+        // Inject rating stars
+        var starsHtml = '';
+        for (var i = 0; i < parseInt(star); i++) {
+            starsHtml += '<svg><use xlink:href="#icon-star"></use></svg>';
+        }
+        document.getElementById('custom-rating-stars').insertAdjacentHTML('afterbegin', starsHtml);
+
+        // Inject other info
+        document.getElementById('custom-rating-text').textContent = rating;
+        document.getElementById('custom-comment').textContent = comment;
+        document.getElementById('custom-author').textContent = author;
+
+        // Update background based on screen width
+        const screenWidth = window.innerWidth;
+        const backgroundElement = document.getElementById('custom-background-reviews');
+
+        if (screenWidth <= 550) {
+            if (bgMobile) {
+                backgroundElement.setAttribute('src', bgMobile);
+            } else {
+                backgroundElement.setAttribute('src', bgDesktop); // Fallback to desktop if mobile is not available
+            }
+        } else {
+            backgroundElement.setAttribute('src', bgDesktop);
+        }
+    }
+});
+
+</script>
+
+<!-- product FAQ -->
+<div class="aoc-custom-faq">
+    <h2>Frequently Asked Questions</h2>
+    <div>
+        
+            {{#if product.sku '==' '50010'}}
+              <ul class="faq-accordion">
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I determine my Stormy Kromer cap size?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Use a soft tape measure to measure around your head where you like your hat to sit. Divide that measurement by 3.14 (π), then round up to the nearest 1/8. This is your Stormy Kromer hat size. If you don't have a tape measure, you can also use a piece of string and measure it against a ruler. Please remember that these hats generally do not stretch over time. If your measurement falls between sizes, or if you prefer a looser fit, we recommend sizing up.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How warm is the Original Stormy Kromer Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Original Stormy Kromer Cap is designed for cold-weather comfort, but how warm it feels depends on the person and the conditions. Wool provides natural warmth while remaining breathable, making it a great choice for cool to cold weather. If you regularly spend extended time outdoors in extreme cold, consider one of our insulated styles or hats with longer earbands for additional warmth.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    I don't like wool on my skin. Is the wool on the inside of the cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>No. The Original Stormy Kromer Cap is lined with soft cotton flannel, and the sweatband is made from a comfortable polycotton blend. The wool outer shell provides warmth and durability, while the materials against your skin are designed for everyday comfort.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How does the earband work?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Simply slide your thumb between the earband and the cap, then pull the earband down over your ears. There's no need to untie or unfold anything. When you're ready, just pull it back up into place for the classic Stormy Kromer look.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Does the earband cover your entire ear?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>For most people, the Original Stormy Kromer Cap's earband covers about one-half to two-thirds of the ear. Because everyone's head shape and ear placement are different, coverage will vary. If you're looking for more coverage or added warmth in extreme cold, Stormy Kromer also offers styles with longer earbands and additional insulation.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I care for my Original Stormy Kromer Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Dry cleaning is the best way to care for your Original Stormy Kromer Cap. For small spills or stains, spot cleaning is often enough. If your cap gets wet from rain or snow, let it air dry naturally away from direct heat or sunlight. Never put your wool cap in the dryer, as the heat can cause it to shrink.</p>
+                  </div>
+                </li>
+              </ul>
+        
+            {{else if product.sku '==' '50500'}}
+              <ul class="faq-accordion">
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How warm is the Rancher Cap compared with the Original Stormy Kromer Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Rancher Cap is our warmest traditional wool cap, built for serious winter weather. Compared with the Original Stormy Kromer Cap, it features 200-gram Thinsulate™ insulation in the crown and longer fleece-lined earbands for added warmth and coverage. When the earbands are pulled down, they fully cover your ears and extend farther down the neck.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Does the Rancher Cap cover your ears?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Yes. The Rancher Cap's extended earbands fully cover your ears when pulled down and provide additional coverage at the back of the neck.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Who is the Rancher Cap designed for?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Rancher Cap is built for people who put warmth and function first. With 200-gram Thinsulate™ insulation, fleece-lined earbands, and extended coverage, it's made for those who spend real time outdoors in the cold. Whether you're ice fishing, snow blowing, working outside, or simply refuse to let winter slow you down, the Rancher is built to keep you comfortable in harsh conditions.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    I don't like wool on my skin. Is there wool on the inside of the Rancher Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>No. The Rancher Cap is lined with soft cotton flannel, and the sweatband is made from a comfortable polycotton blend. The earbands are lined with fleece, so the wool outer shell never sits directly against your skin.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I determine my Rancher Cap size?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Use a soft tape measure to measure around your head where you like your hat to sit. Divide that measurement by 3.14 (π), then round up to the nearest 1/8. This is your Stormy Kromer hat size. If you don't have a tape measure, you can also use a piece of string and measure it against a ruler. Please remember that these hats generally do not stretch over time. If your measurement falls between sizes, or if you prefer a looser fit, we recommend sizing up.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I care for my Rancher Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Dry cleaning is the best way to care for your Rancher Cap. For small spills or stains, spot cleaning is often enough. If your cap gets wet from rain or snow, let it air dry naturally away from direct heat or sunlight. Never put your wool cap in the dryer, as the heat can cause it to shrink.</p>
+                  </div>
+                </li>
+              </ul>
+        
+            {{else if product.sku '==' '51490'}}
+              <ul class="faq-accordion">
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Is the Waxed Rancher Cap waterproof?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Waxed Rancher Cap is water-resistant, not waterproof. Its paraffin-treated waxed cotton shell sheds rain and snow in most conditions, but because the seams aren't sealed, it's not designed for prolonged exposure to heavy rain.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How warm is the Waxed Rancher Cap compared with the Rancher Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Waxed Rancher Cap offers warmth comparable to the Rancher Cap. Instead of Thinsulate™, it uses Lamilite® insulation in the crown along with the same extended, fleece-lined earbands.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Why should I choose the Waxed Rancher Cap over the Rancher Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Choose the Waxed Rancher Cap if you expect wet conditions. Its paraffin-treated waxed cotton shell sheds rain and wet snow while developing a distinctive weathered look over time. If you prefer the classic look and feel of wool, choose the Rancher Cap.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Does the Waxed Rancher Cap cover your ears?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Yes. The Waxed Rancher Cap's extended earbands fully cover your ears and provide added protection at the back of the neck, making it a great choice for cold, wet, and windy conditions.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I determine my Waxed Rancher Cap size?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Use a soft tape measure to measure around your head where you like your hat to sit. Divide that measurement by 3.14 (π), then round up to the nearest 1/8. This is your Stormy Kromer hat size. If you don't have a tape measure, you can also use a piece of string and measure it against a ruler. Please remember that these hats generally do not stretch over time. If your measurement falls between sizes, or if you prefer a looser fit, we recommend sizing up.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I care for my Waxed Rancher Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Spot clean with cold water whenever possible. If needed, use a gentle castile soap. Avoid hot water, laundry detergent, and dish soap, as they can damage the waxed finish. Over time, you may need to rewax your cap to restore its water resistance. We offer wax tins for that purpose.</p>
+                  </div>
+                </li>
+              </ul>
+        
+            {{else if product.sku '==' '60450-109'}}
+              <ul class="faq-accordion">
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Is this an officially licensed University of Michigan™ product?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Yes. The Original Benchwarmer Cap – Michigan® is an officially licensed product featuring authentic University of Michigan™ colors and logos.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I determine my cap size?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Use a soft tape measure to measure around your head where you like your hat to sit. Divide that measurement by 3.14 (π), then round up to the nearest 1/8. This is your Stormy Kromer hat size. If you don't have a tape measure, you can also use a piece of string and measure it against a ruler. Please remember that these hats generally do not stretch over time. If your measurement falls between sizes, or if you prefer a looser fit, we recommend sizing up.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How warm is this cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Original Benchwarmer Cap is designed for cold-weather comfort, but how warm it feels depends on the person and the conditions. Wool provides natural warmth while remaining breathable, making it a great choice for cool to cold weather. If you regularly spend extended time outdoors in extreme cold, consider one of our insulated styles or hats with longer earbands for additional warmth.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How does the earband work?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Simply slide your thumb between the earband and the cap, then pull the earband down over your ears. There's no need to untie or unfold anything. When you're ready, just pull it back up into place for the classic Stormy Kromer look.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Does the earband cover your entire ear?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>For most people, the Original Benchwarmer Cap's earband covers about one-half to two-thirds of the ear. Because everyone's head shape and ear placement are different, coverage will vary. If you're looking for more coverage or added warmth in extreme cold, Stormy Kromer also offers styles with longer earbands and additional insulation.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I clean my officially licensed University of Michigan™ cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Dry cleaning is the best way to care for your Original Benchwarmer Cap. For small spills or stains, spot cleaning is often enough. If your cap gets wet from rain or snow, let it air dry naturally away from direct heat or sunlight. Never put your wool cap in the dryer, as the heat can cause it to shrink.</p>
+                  </div>
+                </li>
+              </ul>
+        
+            {{else if product.sku '==' '50010-IR'}}
+              <ul class="faq-accordion">
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    What makes this version of the Original Stormy Kromer Cap different?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Our Isle Royale Collection uses the same construction as the Original Stormy Kromer Cap but features premium wool from American Woolen Company in Connecticut. The fabric is more heavily brushed than our traditional melton wool, giving it a loftier, softer feel.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I determine my Stormy Kromer cap size?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Use a soft tape measure to measure around your head where you like your hat to sit. Divide that measurement by 3.14 (π), then round up to the nearest 1/8. This is your Stormy Kromer hat size. If you don't have a tape measure, you can also use a piece of string and measure it against a ruler. Please remember that these hats generally do not stretch over time. If your measurement falls between sizes, or if you prefer a looser fit, we recommend sizing up.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How warm is the Original Stormy Kromer Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Original Stormy Kromer Cap is designed for cold-weather comfort, but how warm it feels depends on the person and the conditions. Wool provides natural warmth while remaining breathable, making it a great choice for cool to cold weather. If you regularly spend extended time outdoors in extreme cold, consider one of our insulated styles or hats with longer earbands for additional warmth.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How does the earband work?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Simply slide your thumb between the earband and the cap, then pull the earband down over your ears. There's no need to untie or unfold anything. When you're ready, just pull it back up into place for the classic Stormy Kromer look.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Does the earband cover your entire ear?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>For most people, the earband covers about one-half to two-thirds of the ear. Because everyone's head shape and ear placement are different, coverage will vary. If you're looking for more coverage or added warmth in extreme cold, Stormy Kromer also offers styles with longer earbands and additional insulation.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I clean my Original Stormy Kromer Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Dry cleaning is the best way to care for your Original Stormy Kromer Cap. For small spills or stains, spot cleaning is often enough. If your cap gets wet from rain or snow, let it air dry naturally away from direct heat or sunlight. Never put your wool cap in the dryer, as the heat can cause it to shrink.</p>
+                  </div>
+                </li>
+              </ul>
+        
+            {{else if product.sku '==' '50220'}}
+              <ul class="faq-accordion">
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I choose the right Lil' Stormy Kromer Cap size?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>We recommend measuring your child's head for the best fit. While our sizes are labeled Newborn, Infant, Toddler, and Child as a general guide, children's head sizes can vary quite a bit. Measure your child's head where the cap will sit, divide that measurement by 3.14 (π), then round up to the nearest 1/8 to determine the correct hat size.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How warm is the Lil' Stormy Kromer Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Lil' Stormy Kromer Cap is designed for cool-weather adventures and everyday wear. While it provides light warmth, it isn't intended as a heavily insulated winter hat. Its biggest appeal is giving kids their own Stormy Kromer to match Mom, Dad, Grandpa, Grandma, or another favorite grown-up.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Is there wool against my child's skin inside the Lil' Stormy Kromer Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>No. The Lil' Stormy Kromer Cap is lined with soft cotton flannel, and the sweatband is made from a comfortable polycotton blend. The wool outer shell provides warmth and durability, while the materials against your child's skin are designed for everyday comfort.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How does the earband work on the Lil' Stormy Kromer Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The earband moves up and down like our adult caps, but because of the smaller size, it's attached differently. It adds to the classic Stormy Kromer look but isn't designed to provide significant ear coverage or protection in harsh winter weather.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I clean my Lil' Stormy Kromer Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Dry cleaning is the best way to care for your Lil' Stormy Kromer Cap. For small spills or stains, spot cleaning is often enough. If your cap gets wet from rain or snow, let it air dry naturally away from direct heat or sunlight. Never put your wool cap in the dryer, as the heat can cause it to shrink.</p>
+                  </div>
+                </li>
+              </ul>
+        
+            {{else if product.sku '==' '50070'}}
+              <ul class="faq-accordion">
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    What makes the Mackinaw Cap different from the Original Stormy Kromer Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Mackinaw Cap uses premium 26-ounce, 100% wool from American Woolen Company in Connecticut. It's slightly heavier than the wool blend used in the Original Stormy Kromer Cap and matches the wool used in our Button Vest, Mackinaw Coat, and Double Mackinaw Coat.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I determine my Stormy Kromer cap size?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Use a soft tape measure to measure around your head where you like your hat to sit. Divide that measurement by 3.14 (π), then round up to the nearest 1/8. This is your Stormy Kromer hat size. If you don't have a tape measure, you can also use a piece of string and measure it against a ruler. Please remember that these hats generally do not stretch over time. If your measurement falls between sizes, or if you prefer a looser fit, we recommend sizing up.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How warm is the Mackinaw Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Mackinaw Cap is designed for cold-weather comfort, but how warm it feels depends on the person and the conditions. Wool provides natural warmth while remaining breathable, making it a great choice for cool to cold weather. If you regularly spend extended time outdoors in extreme cold, consider one of our insulated styles or hats with longer earbands for additional warmth.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How does the earband work?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Simply slide your thumb between the earband and the cap, then pull the earband down over your ears. There's no need to untie or unfold anything. When you're ready, just pull it back up into place for the classic Stormy Kromer look.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Does the earband cover your entire ear?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>For most people, the Mackinaw Cap's earband covers about one-half to two-thirds of the ear. Because everyone's head shape and ear placement are different, coverage will vary. If you're looking for more coverage or added warmth in extreme cold, Stormy Kromer also offers styles with longer earbands and additional insulation.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I clean my Mackinaw Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Dry cleaning is the best way to care for your Mackinaw Cap. For small spills or stains, spot cleaning is often enough. If your cap gets wet from rain or snow, let it air dry naturally away from direct heat or sunlight. Never put your wool cap in the dryer, as the heat can cause it to shrink.</p>
+                  </div>
+                </li>
+              </ul>
+        
+            {{else if product.sku '==' '51210'}}
+              <ul class="faq-accordion">
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How warm is the Northwoods Trapper Hat?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Northwoods Trapper Hat is one of our warmest hats, with warmth comparable to our Rancher Cap. It features Lamilite® insulation and faux rabbit fur-lined earflaps that fully cover your ears and provide added protection around the neck.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I wear the earflaps on the Northwoods Trapper Hat?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The earflaps can be worn three ways. Snap them under your chin for maximum warmth, leave them down, or snap them on top of the hat when you don't need the extra coverage. Two snap positions under the chin let you adjust the fit for comfort.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    I see this hat is sized S-2X. How do I determine my size in this style?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>First, determine your traditional hat size, then use our size chart to find the corresponding S-XXL size. Because of the trapper hat's design, the fit is more forgiving than our fitted caps while still providing excellent comfort and warmth.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    I don't like wool on my skin. Is there wool on the inside of the cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>No. The crown of the Northwoods Trapper Hat has a quilted nylon lining, and the earflaps are lined with soft faux rabbit fur. The wool outer shell provides warmth and durability, while the materials against your skin are designed for everyday comfort.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I clean my Northwoods Trapper Hat?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Dry cleaning is the best way to care for your Northwoods Trapper Hat. For small spills or stains, spot cleaning is often enough. If your hat gets wet from rain or snow, let it air dry naturally away from direct heat or sunlight. Never put your hat in the dryer, as the heat can cause the wool to shrink.</p>
+                  </div>
+                </li>
+              </ul>
+        
+            {{else if product.sku '==' '60450-105'}}
+              <ul class="faq-accordion">
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Is this an officially licensed Michigan State University® product?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Yes. The Original Benchwarmer Cap – Michigan State® is an officially licensed product featuring authentic Michigan State University® colors and logos.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I determine my cap size?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Use a soft tape measure to measure around your head where you like your hat to sit. Divide that measurement by 3.14 (π), then round up to the nearest 1/8. This is your Stormy Kromer hat size. If you don't have a tape measure, you can also use a piece of string and measure it against a ruler. Please remember that these hats generally do not stretch over time. If your measurement falls between sizes, or if you prefer a looser fit, we recommend sizing up.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How warm is this cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Original Benchwarmer Cap is designed for cold-weather comfort, but how warm it feels depends on the person and the conditions. Wool provides natural warmth while remaining breathable, making it a great choice for cool to cold weather. If you regularly spend extended time outdoors in extreme cold, consider one of our insulated styles or hats with longer earbands for additional warmth.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How does the earband work?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Simply slide your thumb between the earband and the cap, then pull the earband down over your ears. There's no need to untie or unfold anything. When you're ready, just pull it back up into place for the classic Stormy Kromer look.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Does the earband cover your entire ear?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>For most people, the Original Benchwarmer Cap's earband covers about one-half to two-thirds of the ear. Because everyone's head shape and ear placement are different, coverage will vary. If you're looking for more coverage or added warmth in extreme cold, Stormy Kromer also offers styles with longer earbands and additional insulation.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I clean my officially licensed Michigan State University® cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Dry cleaning is the best way to care for your Original Benchwarmer Cap. For small spills or stains, spot cleaning is often enough. If your cap gets wet from rain or snow, let it air dry naturally away from direct heat or sunlight. Never put your wool cap in the dryer, as the heat can cause it to shrink.</p>
+                  </div>
+                </li>
+              </ul>
+        
+            {{else if product.sku '==' '52150'}}
+              <ul class="faq-accordion">
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How does the Mackinaw Coat fit?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Mackinaw Coat has a generous fit designed for layering. Order your usual size if you plan to wear it over sweaters, flannels, or other cold-weather layers. If you prefer a trimmer, more fashion-forward fit, consider sizing down. If you are 6' or taller, you might consider our tall sizes.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How warm is the Mackinaw Coat?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Mackinaw Coat is made from heavy, densely woven 26-ounce wool that naturally blocks wind, insulates, and breathes. Because it isn't insulated, warmth will vary depending on your activity level and what you wear underneath. For many people, it's one of their warmest coats. If you're looking for maximum warmth, consider our Double Mackinaw Coat, which adds a second layer of 26-ounce wool across the chest.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Is the Mackinaw Coat lined?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>No. The Mackinaw Coat is intentionally unlined, following the design of traditional wool coats. Instead, it relies on heavy 26-ounce, 100% wool to provide warmth, breathability, and long-lasting durability.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    What's the difference between the Mackinaw Coat and the Double Mackinaw Coat?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Both coats are made from the same premium 26-ounce, 100% wool from American Woolen Company. The Double Mackinaw Coat features a second layer of wool across the chest for added warmth in extreme cold. If you prefer a lighter, less bulky coat with room for layering, the Mackinaw Coat is an excellent choice.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Can I wear the Mackinaw Coat in rain or snow?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Yes, especially in snow. Wool can absorb up to 35% of its weight in moisture while still providing warmth, making the Mackinaw Coat an excellent choice for heavy, wet snow and cold outdoor activities like hunting, ice fishing, or snow blowing. It isn't waterproof, however, so it's not intended for prolonged exposure to heavy rain.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I care for my Mackinaw Coat?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Dry cleaning is the best way to care for your Mackinaw Coat. Spot cleaning can work for small stains as needed. If the coat becomes wet, allow it to air dry away from direct heat or sunlight. Never machine dry your wool coat.</p>
+                  </div>
+                </li>
+              </ul>
+        
+            {{else if product.sku '==' '52510'}}
+              <ul class="faq-accordion">
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    What's the difference between the Button Vest and the Ironwood Vest?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Both are classic Stormy Kromer wool vests, but they offer different looks and features. The Button Vest has a traditional design with a button front, V-neck, and slightly heavier 26-ounce, 100% wool that matches our Mackinaw Coat. The Ironwood Vest has a more modern look with a full-length zipper, stand-up collar, and slightly lighter wool for everyday versatility.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How does the Button Vest fit?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Button Vest fits true to size and is designed to layer comfortably over a flannel shirt or sweater. We recommend ordering based on the chest measurement in our sizing chart. If you are 6' or taller, you might consider our tall sizes.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Why should I choose a vest instead of a jacket?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>A wool vest keeps your core warm while giving your arms full freedom of movement. It's a great choice for working outdoors, running errands, or layering when a full coat feels like too much. Many people find a vest to be one of the most versatile pieces in their cold-weather wardrobe.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How warm is the Button Vest?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Button Vest is designed to keep your core warm without restricting movement. Its heavy 26-ounce wool makes it a great outer layer in cool weather or an excellent mid-layer under a coat in colder conditions. The V-neck design also layers comfortably over hoodies, flannels, and sweaters without adding bulk around your neck.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Can I wear the Button Vest in rain or snow?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Yes, especially in snow. Wool can absorb up to 35% of its weight in moisture while still providing warmth, making the Button Vest an excellent choice for cold, damp conditions. It isn't waterproof, however, so while it will handle light precipitation well, it's not designed for prolonged exposure to heavy rain.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I care for my Button Vest?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Dry cleaning is the best way to care for your Button Vest. Spot cleaning can work for small stains as needed. If the coat becomes wet, allow it to air dry away from direct heat or sunlight. Never machine dry your wool coat.</p>
+                  </div>
+                </li>
+              </ul>
+        
+            {{else if product.sku '==' '52140'}}
+              <ul class="faq-accordion">
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How does the Ironwood Vest fit?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Ironwood Vest fits true to size and is designed to layer comfortably over a flannel, sweater, or sweatshirt. We recommend ordering based on the chest measurement in our sizing chart. If you are 6' or taller, you might consider our tall sizes.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How warm is the Ironwood Vest?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Ironwood Vest is designed to keep your core warm while allowing full freedom of movement. It's warm enough to wear as an outer layer in cool weather and layers comfortably under a coat when temperatures drop. The wool blend makes it a versatile choice for everyday wear throughout the colder months.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Why should I choose a vest instead of a jacket?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>A wool vest keeps your core warm while giving your arms full freedom of movement. It's a great choice for working outdoors, running errands, or layering when a full coat feels like too much. Many people find a vest to be one of the most versatile pieces in their cold-weather wardrobe.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    What's the difference between the Ironwood Vest and the Button Vest?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Ironwood Vest has a cleaner, more modern look with a full-length zipper, stand-up collar, and side welt pockets. The Button Vest has a more traditional design with a button front, V-neck, large patch pockets, and slightly heavier 26-ounce wool. Both are designed for layering, so the choice mostly comes down to styling and how you prefer to wear your vest.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I care for my Ironwood Vest?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Dry cleaning is the best way to care for your Ironwood Vest. Spot cleaning can work for small stains as needed. If the coat becomes wet, allow it to air dry away from direct heat or sunlight. Never machine dry your wool coat.</p>
+                  </div>
+                </li>
+              </ul>
+        
+            {{else if product.sku '==' '52790'}}
+              <ul class="faq-accordion">
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    What makes the Mackinaw Rancher different from the Rancher Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Mackinaw Rancher uses premium 26-ounce, 100% wool from American Woolen Company while keeping the same proven Rancher design. It also uses shearling to line the earbands instead of fleece.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How warm is the Mackinaw Rancher?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Mackinaw Rancher is one of the warmest caps we make. It combines premium 26-ounce, 100% wool with Thinsulate™ insulation in the crown and shearling-lined earbands for exceptional warmth in the coldest winter conditions. If you spend long days outdoors in extreme cold, this cap was built for it.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Is there wool against my skin inside the Mackinaw Rancher?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The crown of the Mackinaw Rancher is lined with soft cotton flannel and features a comfortable polycotton sweatband, so there is no wool against your forehead. The pull-down earbands, however, are lined with shearling, which naturally contains wool. If you have a sensitivity to wool on your skin, keep this in mind when choosing a hat.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Does the Mackinaw Rancher Cap cover your ears?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Yes. The Mackinaw Rancher Cap's extended earbands fully cover your ears when pulled down and provide additional coverage at the back of the neck. If you're spending long days outdoors in cold or windy conditions, it offers significantly more protection than the Original Stormy Kromer Cap.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I determine my Mackinaw Rancher Cap size?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Use a soft tape measure to measure around your head where you like your hat to sit. Divide that measurement by 3.14 (π), then round up to the nearest 1/8. This is your Stormy Kromer hat size. If you don't have a tape measure, you can also use a piece of string and measure it against a ruler. Please remember that these hats generally do not stretch over time. If your measurement falls between sizes, or if you prefer a looser fit, we recommend sizing up.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I clean my Mackinaw Rancher Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Dry cleaning is the best way to care for your Mackinaw Rancher Cap. For small spills or stains, spot cleaning is often enough. If your cap gets wet from rain or snow, let it air dry naturally away from direct heat or sunlight. Never put your wool cap in the dryer, as the heat can cause it to shrink.</p>
+                  </div>
+                </li>
+              </ul>
+        
+            {{else if product.sku '==' '52810'}}
+              <ul class="faq-accordion">
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    What's the difference between the Equinox Cap and the Sidekick Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Equinox Cap builds on the Sidekick design with added warmth and ear coverage. Both feature the same wool crown and shorter brim, but the Equinox has a longer sherpa-lined earband to better protect your ears in colder weather.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How warm is the Equinox Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Equinox Cap is designed for the days when one of our traditional caps isn't quite enough, but an insulated crown is more than you need. Its longer sherpa-lined earband provides additional coverage while the uninsulated crown keeps it comfortable through changing conditions.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Does the Equinox Cap provide more ear coverage than the Sidekick or Petal Pusher Caps?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Yes. The Equinox features a longer sherpa-lined earband that provides more ear coverage and warmth than the Sidekick while maintaining the same shorter brim and uninsulated design.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I determine my Equinox Cap size?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Use a soft tape measure to measure around your head where you like your hat to sit. Divide that measurement by 3.14 (π), then round up to the nearest 1/8. This is your Stormy Kromer hat size. If you don't have a tape measure, you can also use a piece of string and measure it against a ruler. Please remember that these hats generally do not stretch over time. If your measurement falls between sizes, or if you prefer a looser fit, we recommend sizing up.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I clean my Equinox Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Dry cleaning is the best way to care for your Equinox Cap. For small spills or stains, spot cleaning is often enough. If your cap gets wet from rain or snow, let it air dry naturally away from direct heat or sunlight. Never put your wool cap in the dryer, as the heat can cause it to shrink.</p>
+                  </div>
+                </li>
+              </ul>
+        
+            {{else if product.sku '==' '51450'}}
+              <ul class="faq-accordion">
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    What's the difference between the Sidekick Cap and the Original Stormy Kromer Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Sidekick Cap is built with the same wool, construction, and classic pull-down earband as the Original Stormy Kromer Cap. The main differences are its shorter brim for a more flattering fit and an offset earband tie that sits to the side instead of the center front.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How warm is the Sidekick Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Sidekick Cap is designed for cold-weather comfort, but how warm it feels depends on the person and the conditions. Wool provides natural warmth while remaining breathable, making it a great choice for cool to cold weather. If you regularly spend extended time outdoors in extreme cold, consider one of our insulated styles or hats with longer earbands for additional warmth.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    I don't like wool on my skin. Is the wool on the inside of the cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>No. The Sidekick Cap is lined with soft cotton flannel, and the sweatband is made from a comfortable polycotton blend. The wool outer shell provides warmth and durability, while the materials against your skin are designed for everyday comfort.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How does the earband work?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Just like the Original Stormy Kromer Cap, the Sidekick's earband pulls down to provide extra warmth when you need it. Simply slide your thumb between the earband and the cap, then pull it down over your ears. There's no need to untie or unfold anything. The tie is positioned to the side, but the earband functions exactly the same.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Does the earband cover your entire ear?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>For most people, the Sidekick Cap's earband covers about one-half to two-thirds of the ear. Because everyone's head shape and ear placement are different, coverage will vary. If you're looking for more coverage or added warmth in extreme cold, Stormy Kromer also offers styles with longer earbands and additional insulation.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I clean my Sidekick Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Dry cleaning is the best way to care for your Sidekick Cap. For small spills or stains, spot cleaning is often enough. If your cap gets wet from rain or snow, let it air dry naturally away from direct heat or sunlight. Never put your wool cap in the dryer, as the heat can cause it to shrink.</p>
+                  </div>
+                </li>
+              </ul>
+        
+            {{else if product.sku '==' '50360'}}
+              <ul class="faq-accordion">
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    What's the difference between the Petal Pusher Cap and the Sidekick Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Petal Pusher Cap is built on the same design as the Sidekick Cap, with the same shorter brim, offset pull-down earband, and classic Stormy Kromer construction. The difference is its signature wool flower, which adds a fun, eye-catching look.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Can I remove the flower from the Petal Pusher Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Yes. The wool flower is removable, allowing you to change the look of your cap. With the flower removed, the Petal Pusher has the same classic silhouette as the Sidekick Cap. Just keep in mind that the three flower petals are separate pieces rather than sewn together, so take care not to misplace them when removing or reattaching the flower.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How warm is the Petal Pusher Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Petal Pusher Cap is designed for cold-weather comfort, but how warm it feels depends on the person and the conditions. Wool provides natural warmth while remaining breathable, making it a great choice for cool to cold weather. If you regularly spend extended time outdoors in extreme cold, consider one of our insulated styles or hats with longer earbands for additional warmth.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How does the earband work?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Just like the Original Stormy Kromer Cap, the Petal Pusher's earband pulls down to provide extra warmth when you need it. Simply slide your thumb between the earband and the cap, then pull it down over your ears. There's no need to untie or unfold anything. The tie is positioned to the side, but the earband functions exactly the same.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Does the earband cover your entire ear?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>For most people, the Petal Pusher Cap's earband covers about one-half to two-thirds of the ear. Because everyone's head shape and ear placement are different, coverage will vary. If you're looking for more coverage or added warmth in extreme cold, Stormy Kromer also offers styles with longer earbands and additional insulation.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I clean my Petal Pusher Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Dry cleaning is the best way to care for your Petal Pusher Cap. For small spills or stains, spot cleaning is often enough. If your cap gets wet from rain or snow, let it air dry naturally away from direct heat or sunlight. Never put your wool cap in the dryer, as the heat can cause it to shrink.</p>
+                  </div>
+                </li>
+              </ul>
+
+            {{else if product.sku '==' '53360'}}
+              <ul class="faq-accordion">
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    What makes the Midway Cap different from the Original and Rancher Caps?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Midway Cap fills the gap between the Original and the Rancher. Like the Original, it's uninsulated. Like the Rancher, it has longer, fleece-lined earbands for added coverage. It's the perfect choice for those who want more ear coverage than the Original without stepping up to an insulated Rancher.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How warm is the Midway Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Just as the name suggests, the Midway Cap offers warmth between the Original and the Rancher. It isn't insulated, but its longer, fleece-lined earbands provide more coverage than the Original without the added warmth of the Rancher.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Does the Midway Cap cover my ears better than the Original?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Yes. The Midway's longer, fleece-lined earbands provide more ear coverage than the Original while maintaining a lighter, uninsulated design.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I determine my Midway Cap size?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Use a soft tape measure to measure around your head where you like your hat to sit. Divide that measurement by 3.14 (π), then round up to the nearest 1/8. This is your Stormy Kromer hat size. If you don't have a tape measure, you can also use a piece of string and measure it against a ruler. Please remember that these hats generally do not stretch over time. If your measurement falls between sizes, or if you prefer a looser fit, we recommend sizing up.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I clean my Midway Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Dry cleaning is the best way to care for your Midway Cap. For small spills or stains, spot cleaning is often enough. If your cap gets wet from rain or snow, let it air dry naturally away from direct heat or sunlight. Never put your wool cap in the dryer, as the heat can cause it to shrink.</p>
+                  </div>
+                </li>
+              </ul>
+
+            {{else if product.sku '==' '50420'}}
+              <ul class="faq-accordion">
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How warm is the Waxed Cotton Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Waxed Cotton Cap is designed for cool, wet weather—not extreme cold. It's uninsulated, making it best suited for fall, spring, and other cool, wet days. In milder climates, it may work well as a winter cap, but in colder regions it won't provide the same warmth as the Original or Rancher.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Why should I choose the Waxed Cotton Cap over the Original Stormy Kromer Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Choose the Waxed Cotton Cap when you expect wet weather and want added water resistance. Its waxed canvas shell sheds rain while developing a distinctive weathered look over time.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    Is the Waxed Cotton Cap waterproof?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>The Waxed Cotton Cap is water-resistant, not waterproof. Its paraffin-treated waxed cotton shell sheds rain and snow in most conditions, but because the seams aren't sealed, it's not designed for prolonged exposure to heavy rain.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I determine my Stormy Kromer cap size?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Use a soft tape measure to measure around your head where you like your hat to sit. Divide that measurement by 3.14 (π), then round up to the nearest 1/8. This is your Stormy Kromer hat size. If you don't have a tape measure, you can also use a piece of string and measure it against a ruler. Please remember that these hats generally do not stretch over time. If your measurement falls between sizes, or if you prefer a looser fit, we recommend sizing up.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How does the earband work?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Simply slide your thumb between the earband and the cap, then pull the earband down over your ears. There's no need to untie or unfold anything. When you're ready, just pull it back up into place for the classic Stormy Kromer look.</p>
+                  </div>
+                </li>
+                <li class="faq-item">
+                  <button type="button" class="faq-question" aria-expanded="false">
+                    How do I care for my Waxed Cotton Cap?
+                    <span class="faq-icon" style="color: #ad1a2e; font-size: 20px;"><i class="fa-solid fa-plus"></i></span>
+                  </button>
+                  <div class="faq-answer">
+                    <p>Spot cleaning is the best way to care for your Waxed Cotton Cap. Cold water is often all you need, but if necessary, use a gentle castile soap. Avoid hot water, laundry detergent, and dish soap, as they can damage the waxed finish. Over time, you may need to rewax your cap to restore its water resistance. We offer wax tins specifically for that purpose.</p>
+                  </div>
+                </li>
+              </ul>
+            {{/if}}
+        
+    </div>
+</div>
+
+<div class="product-review-container-up" id="manual-review-box" style="display: none;">
+    <img id="custom-background-reviews" src="{{cdn 'img/loading.svg'}}" alt="reviews background-image">
+    <div class="container-abs-review">
+        <span class="rating" id="custom-rating-stars">
+            <!-- Stars will be injected here -->
+            <span id="custom-rating-text"></span>
+        </span>
+        <p id="custom-comment"></p>
+        <span class="author-review">Posted by <span id="custom-author"></span></span>
+    </div>
+</div>
+
+<section class="productReviews" id="product-reviews" data-product-reviews>
+    <div class="productView-rating productView-rating-main"{{#if schema}} itemprop="aggregateRating" itemscope itemtype="http://schema.org/AggregateRating"{{/if}}>
+        {{#if settings.show_product_rating}}
+            <div class="review-stars">
+            {{#if product.num_reviews '>' 0}}
+                {{#if schema}}
+                    <meta itemprop="ratingValue" content="{{product.rating}}">
+                    <meta itemprop="ratingCount" content="{{product.num_reviews}}">
+                    <meta itemprop="reviewCount" content="{{product.num_reviews}}">
+                {{/if}}
+            {{/if}}
+            {{> components/products/ratings rating=product.rating}}
+            </div>
+        {{/if}}
+        <h2>
+            Product Reviews
+        </h2>
+        <span class="{{#if product.num_reviews '>' 0}}productView-anchor-reviews{{else}}productView-no-reviews{{/if}}">
+            {{#if product.num_reviews '>' 0}}
+              {{lang 'products.reviews.link_to_review' total=product.num_reviews}}
+            {{else}}
+              {{lang 'products.reviews.link_to_review' total=product.num_reviews}}
+            {{/if}}
+        </span>
+        {{#if settings.show_product_reviews}}
+            <span class="review-divider">|</span>
+
+            <span class="productView-reviewLink">
+                <a href="{{product.url}}{{#if is_ajax}}#writeReview{{/if}}"
+                    {{#unless is_ajax }}data-reveal-id="modal-review-form"{{/unless}}>
+                    {{lang 'products.reviews.new'}}
+                </a>
+            </span>
+        {{/if}}
+    </div>
+
+    <div id="productReviews-content" aria-hidden="false">
+        <ul class="productReviews-list" id="productReviews-list">
+            {{#each reviews.list}}
+            <li class="productReview">
+                <article>
+                    <header>
+                        <span class="productReview-rating rating--small">
+                            {{> components/products/ratings rating=rating}}
+                            <span class="productReview-ratingNumber">{{ rating }}</span>
+                        </span>
+                        {{#if name}}
+                            <h5 class="productReview-author">
+                                {{{lang 'products.reviews.post_on_by' date=date name=(sanitize name) }}}
+                            </h5>
+                        {{else}}
+                            <h5 class="productReview-author">
+                                {{lang 'products.reviews.post_on_by' date=date name=(lang 'products.reviews.anonymous_poster')}}
+                            </h5>
+                        {{/if}}
+                        <!--
+                        <h5 class="productReview-title">{{{ sanitize title }}}</h5>
+                        -->
+                    </header>
+                    <p class="productReview-body">{{{ sanitize text }}}</p>
+                </article>
+            </li>
+            {{/each}}
+        </ul>
+        {{> components/common/paginator pagination.reviews reload=true}}
+    </div>
+</section>
+{{/if}}
+
+<!-- checking if specific sku is present -->
+<script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var sku = "{{product.sku}}"; // hardcoded for local preview only
+    
+        var validSkus = [
+          '50010',
+          '50500',
+          '51490',
+          '60450-109',
+          '50010-IR',
+          '50220',
+          '50070',
+          '51210',
+          '60450-105',
+          '52150',
+          '52510',
+          '52140',
+          '52790',
+          '52810',
+          '51450',
+          '50360',
+          '53360',
+          '50420'
+        ];
+    
+        var faqBlock = document.querySelector('.aoc-custom-faq');
+    
+        if (faqBlock) {
+          faqBlock.style.display = validSkus.includes(sku) ? 'block' : 'none';
+        }
+    
+        document.querySelectorAll('.aoc-custom-faq .faq-question').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var answer = btn.nextElementSibling;
+            var isOpen = btn.getAttribute('aria-expanded') === 'true';
+    
+            document.querySelectorAll('.aoc-custom-faq .faq-question').forEach(function (otherBtn) {
+              otherBtn.setAttribute('aria-expanded', 'false');
+              otherBtn.nextElementSibling.style.maxHeight = null;
+            });
+    
+            if (!isOpen) {
+              btn.setAttribute('aria-expanded', 'true');
+              answer.style.maxHeight = answer.scrollHeight + 'px';
+            }
+          });
+        });
+      });
+</script>
+
+<script src="faq-accordion-accessibility.js"></script>
+
+<!-- schema -->
+<script>
+      document.addEventListener('DOMContentLoaded', function () {
+
+        // --- Build FAQPage schema from whatever's actually rendered ---
+        document.querySelectorAll('.aoc-custom-faq').forEach(function (faqBlock) {
+          var items = faqBlock.querySelectorAll('.faq-item');
+          if (items.length === 0) return;
+
+          var mainEntity = [];
+
+          items.forEach(function (item) {
+            var questionEl = item.querySelector('.faq-question');
+            var answerEl = item.querySelector('.faq-answer');
+            if (!questionEl || !answerEl) return;
+
+            // Strip the "+" icon out of the question text
+            var qClone = questionEl.cloneNode(true);
+            var icon = qClone.querySelector('.faq-icon');
+            if (icon) icon.remove();
+
+            var question = qClone.textContent.replace(/\s+/g, ' ').trim();
+            var answer = answerEl.textContent.replace(/\s+/g, ' ').trim();
+
+            mainEntity.push({
+              "@type": "Question",
+              "name": question,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": answer
+              }
+            });
+          });
+
+          if (mainEntity.length === 0) return;
+
+          var schema = {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": mainEntity
+          };
+
+          var schemaTag = document.createElement('script');
+          schemaTag.type = 'application/ld+json';
+          schemaTag.textContent = JSON.stringify(schema);
+          document.head.appendChild(schemaTag);
+        });
+
+      });
+</script>
